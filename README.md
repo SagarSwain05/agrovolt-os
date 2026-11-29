@@ -1,24 +1,42 @@
-# AgroVolt AI — Bio-Solar Intelligence Platform 🌾⚡
+# AgroVolt OS — Bharat's Rural Energy-to-Market Operating System 🌾⚡
 
-*Powering Fields, Feeding Futures.* An agrivoltaic operating system for small farmers: solar panels and shade-tolerant crops on the same land, with live advice in **English, हिन्दी and ଓଡ଼ିଆ** — on screen and by voice.
+*Powering Fields, Feeding Futures.* One app where the same village **generates energy, grows crops, grades and sells produce, processes goods and employs local youth** — piloted in the Indore–Malwa–Pithampur belt, built to scale across India through regional packs. Every screen works in **English, हिन्दी and ଓଡ଼ିଆ**, by voice, and offline where it matters.
 
-**Live:** https://agrovolt-ai.vercel.app · **API:** https://agrovolt-backend.onrender.com/health
+**Live:** https://agrovolt-ai.vercel.app · **API:** https://agrovolt-backend.onrender.com/health · **Plan & progress:** [docs/AGROVOLT_OS_PLAN.md](docs/AGROVOLT_OS_PLAN.md)
 
-Team Quantum Quirtz · AI for Bharat Hackathon
+Team Quantum Quirtz
 
 ---
 
-## Demo accounts
+## Four connected loops
 
-| Role | Email | Password | What to look at |
-|---|---|---|---|
-| Farmer (ଓଡ଼ିଆ) | `farmer@agrovolt.demo` | `Demo@2026` | Khordha, 5 kW over tomato + turmeric; 75 days of ledger, disease alerts, Sahayak in Odia |
-| Farmer (हिन्दी) | `kisan@agrovolt.demo` | `Demo@2026` | Cuttack, 3 kW over rice; Hindi UI and voice |
-| Solar EPC | `epc@agrovolt.demo` | `Demo@2026` | Partner portal with both farms linked (code `EPC-DEMO01`), API keys, webhooks |
+| Loop | For | What it does |
+|---|---|---|
+| **Power & Grow** | Farmers, FPOs | AgriStack ID + Khasra/Khatauni OCR → PM-KUSUM / MP Krishak Mitra Surya feasibility, shadow model, dual-income ROI and an **Auto-DPR PDF**; Malwa crop-shade recommender; wash-water recycling; daily pump schedule; soiling alerts; dMRV carbon wallet; P2P solar sales; parametric climate relief; dual-consent tenancy |
+| **AgroVolt Lens** | Everyone | One camera: crop disease, panel defects, **panels + crop in one photo / drone**, **grain grading → Digital Quality Certificate**, MSME visual QC |
+| **Grade & Sell (MandiLens)** | Farmers, FPOs | Mandi prices (live + farmer-reported arrivals), **Hold-vs-Sell** across storage options, cold-storage / WDRA booking, e-NAM lots, automatic tenant splits |
+| **Process & Comply (UdyogSetu)** | MSMEs, FPO units | Document vault (Udyam, bills, invoices, GST, IEC) → **MP MSME Policy 2025 subsidy matcher** + claim packets, mounted-phone **Visual QC station**, GST invoices, **Green Passport** (CBAM-style footprint) |
+| **Install & Earn (KaushalVerify)** | Rural youth, ITI technicians | Voice micro-labs, **AI-scored 30–60 s video exam**, Green-Tech Skill Passport, nearest-technician dispatch from soiling alerts, MSME hiring board |
 
-Recreate them with `node backend/scripts/seedDemo.js --apply`. The script removes every `@agrovolt.test` account, recreates the demo accounts, and rebuilds their ledgers from real weather. Demo addresses never receive email.
+Shared engines: **Document & Scheme Engine** (Gemini OCR + rules), **Unified Vision Engine** (Roboflow + Gemini), **Vernacular Voice Layer** (Sahayak with tools, Malwi understanding, offline answers, WhatsApp). Every certificate, DPR, passport, consent and trigger is **hash-chained with a QR and a public `/v/<code>` page**.
 
-## What works today
+## Demo accounts (password `Demo@2026`)
+
+| Persona | Email | Try |
+|---|---|---|
+| Malwa farmer (हिन्दी) | `malwa@agrovolt.demo` | Dewas, 3 acres, 5 kW + solar pump, wheat at flowering + garlic: feasibility & DPR, daily feed, Lens, Hold-vs-Sell, carbon wallet, P2P offer |
+| Tenant cultivator | `tenant@agrovolt.demo` | Active 70/30 agreement with the Malwa farmer (CSC-witnessed), shared ledger |
+| FPO | `fpo@agrovolt.demo` | Programme desk: carbon batches, climate triggers, storage requests, assisted onboarding (`FPO-DEMO01`) |
+| MSME | `msme@agrovolt.demo` | UdyogSetu: subsidies & claim packets, QC station, GST invoices, P2P solar demand, hiring |
+| Technician | `tech@agrovolt.demo` | Micro-labs, Skill Passport, nearby jobs |
+| Insurer | `insurer@agrovolt.demo` | Parametric triggers & relief payouts |
+| Odisha farmer (ଓଡ଼ିଆ) | `farmer@agrovolt.demo` | Eastern pack, Odia voice |
+| Hindi farmer | `kisan@agrovolt.demo` | Cuttack, rice |
+| Solar EPC | `epc@agrovolt.demo` | Partner portal, API keys, webhooks |
+
+Recreate with `node backend/scripts/seedDemo.js --apply`.
+
+## Platform modules (all live)
 
 | Module | What it does | Data source |
 |---|---|---|
@@ -115,6 +133,20 @@ Fields: `ambientTempC underCanopyTempC humidityPct panelTempC irradianceWm2 lux 
 - **Agmarknet**: when data.gov.in is unreachable the market page says so and shows the dated snapshot.
 - **Odia voice licensing**: server voices (Bhashini, Gemini TTS) are the default path for paid tiers. The optional offline Meta MMS-TTS model is **CC-BY-NC 4.0** — keep it as a free-tier/offline convenience or replace it before charging for offline voice.
 - Render's free tier sleeps; `.github/workflows/keepalive.yml` pings it every 10 minutes.
+
+## AgroVolt OS API (new)
+
+| Area | Endpoints |
+|---|---|
+| Packs & verification | `GET /api/packs`, `/api/packs/mine`; public `GET /api/verify/:code` (+ `/qr.png`) |
+| Documents & land | `POST /api/docs/extract` (OCR), `/docs/manual`, `PUT /docs/:id` (confirm), `GET /api/land`, `PUT /land/:id/plot` |
+| Feasibility & DPR | `POST /api/feasibility`, public `/feasibility/quick`, `POST /feasibility/dpr`, `GET /feasibility/dpr/:id/pdf` |
+| Daily habit | `GET /api/feed/today`, `/feed/ladder` |
+| Lens & MandiLens | `POST /api/lens/:mode` (panel·dual·grain·qc), `/api/mandi/{prices,hold-sell,report,grades,storage,bookings,lots}` |
+| KaushalVerify | `/api/kaushal/{tracks,profile,attempts,technicians}`, `/api/jobs/*`, `/api/hiring/*` |
+| Climate-fintech | `/api/carbon/{dmrv,tap,batches}`, `/api/tenancy/*` (incl. public invite consent), `/api/passport/*`, `/api/energy/*`, `/api/climate/*` |
+| UdyogSetu | `/api/udyog/{unit,subsidies,claims,qc/batches,invoices}` |
+| Distribution | `POST /api/epc/assist`, `/epc/assisted/:id/session` (audited), `/api/whatsapp/webhook` |
 
 ## Roadmap status (from the pitch deck)
 

@@ -9,6 +9,7 @@ import Sidebar from '@/components/Sidebar';
 import BottomNav from '@/components/BottomNav';
 import Sahayak from '@/components/Sahayak';
 import OfflineBanner from '@/components/OfflineBanner';
+import AssistBanner from '@/components/AssistBanner';
 import { Loader2 } from 'lucide-react';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -50,6 +51,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                             main { margin-left: 0 !important; padding-bottom: 96px !important; }
                         }
                     `}</style>
+                    <AssistBanner />
                     <OfflineBanner />
                     {children}
                 </main>

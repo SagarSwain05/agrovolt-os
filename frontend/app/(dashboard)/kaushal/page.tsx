@@ -4,6 +4,7 @@ import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
+import HabitLadder from '@/components/HabitLadder';
 import VideoRecorder from '@/components/VideoRecorder';
 import { useI18n } from '@/lib/i18n';
 import { kaushalAPI, jobsAPI, hiringAPI, fileToBase64, apiError } from '@/lib/api';
@@ -71,6 +72,7 @@ function KaushalPage() {
         <div>
             <Navbar title={t('nav.kaushal')} subtitle={t('kv.subtitle')} />
             <div className="page-container" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <HabitLadder />
                 {profile && (
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                         <Stat label={t('kv.verified')} value={String(profile.verifiedTracks.length)} />

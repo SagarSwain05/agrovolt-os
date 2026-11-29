@@ -77,76 +77,59 @@ const RESPONSE_SCHEMA = {
   required: ["reply", "language"],
 };
 
+/**
+ * Core answer used by the web chat and the WhatsApp channel.
+ * @returns {{ status?: number, code?: string, message?: string, data?: object }}
+ */
+async function answerFor(user, { message = "", audio, history = [], lang: wanted }) {
+  let lang = i18n.normLang(wanted || user.language);
+  if (!message && !audio?.data) return { status: 400, message: "message or audio is required" };
+  if (audio?.data && Buffer.byteLength(audio.data, "base64") > MAX_AUDIO_BYTES) return { status: 413, message: "Audio too long" };
+  const ctx = await buildContext(user);
+  if (!ctx) return { status: 404, message: "Farm not found. Complete your profile in Settings." };
+  const typedLang = scriptLang(message);
+  if (typedLang) lang = typedLang;
+
+  // 0) Tool intents on typed text (feasibility, technician booking, pump schedule, mandi…)
+  let tool = message ? await runTool(message, user, lang) : null;
+  const toolNote = (t) => (t ? `\n\nTOOL RESULT (${t.intent}): ${JSON.stringify(t.facts)}` : "");
+  const hist = Array.isArray(history) ? history : [];
+
+  // 1) LLM path (Gemini): handles free-form questions and audio in one call
+  let ai = await llm.generate({
+    system: systemPrompt(ctx, lang) + toolNote(tool),
+    history: hist,
+    text: audio?.data ? `The user spoke the attached audio (expected language: ${LANG_NAME[lang]}). Transcribe it, then answer it. ${message}`.trim() : message,
+    audio: audio?.data ? { mimeType: String(audio.mimeType || "audio/webm").split(";")[0], data: audio.data } : undefined,
+    schema: RESPONSE_SCHEMA,
+  });
+  // Spoken question: detect the tool on the transcript and answer again with its result
+  if (ai?.json?.reply && audio?.data && !tool && ai.json.transcript) {
+    tool = await runTool(ai.json.transcript, user, lang);
+    if (tool) {
+      const again = await llm.generate({ system: systemPrompt(ctx, lang) + toolNote(tool), history: hist, text: ai.json.transcript, schema: RESPONSE_SCHEMA });
+      if (again?.json?.reply) ai = { ...again, json: { ...again.json, transcript: ai.json.transcript } };
+    }
+  }
+  if (ai?.json?.reply) {
+    return { data: { reply: ai.json.reply, transcript: audio?.data ? ai.json.transcript || "" : message, lang: scriptLang(ai.json.reply) || lang, source: "gemini", model: ai.model, intent: tool?.intent, actions: tool?.actions || [] } };
+  }
+  // 2) Rule-based path on live data
+  if (!message) return { status: 503, code: "speech_unavailable", message: "Server speech recognition is unavailable. Please type your question or use Chrome/Edge for voice." };
+  const r = tool?.reply ? { reply: tool.reply, intent: tool.intent } : fallback.answer(message, lang, ctx, renderActions);
+  return { data: { reply: r.reply, transcript: message, lang, source: "rules", intent: r.intent, actions: tool?.actions || [] } };
+}
+exports.answerFor = answerFor;
+
 // @route POST /api/assistant/chat
 // body: { message?, audio?: { mimeType, data(base64) }, lang: 'en'|'hi'|'or', history?: [{role,text}] }
 exports.chat = async (req, res) => {
   try {
-    if (!allow(String(req.user._id))) {
-      return res.status(429).json({ success: false, message: "Too many requests, please wait a moment." });
-    }
-    const { message = "", audio, history = [] } = req.body || {};
-    let lang = i18n.normLang(req.body?.lang || req.user.language);
-    if (!message && !audio?.data) return res.status(400).json({ success: false, message: "message or audio is required" });
-    if (audio?.data && Buffer.byteLength(audio.data, "base64") > MAX_AUDIO_BYTES) {
-      return res.status(413).json({ success: false, message: "Audio too long" });
-    }
-
-    const ctx = await buildContext(req.user);
-    if (!ctx) return res.status(404).json({ success: false, message: "Farm not found. Complete your profile in Settings." });
-
-    const typedLang = scriptLang(message);
-    if (typedLang) lang = typedLang;
-
-    // 0) Tool intents on typed text (feasibility, technician booking, pump schedule…)
-    let tool = message ? await runTool(message, req.user, lang) : null;
-    const toolNote = (t) => (t ? `\n\nTOOL RESULT (${t.intent}): ${JSON.stringify(t.facts)}` : "");
-
-    // 1) LLM path (Gemini): handles free-form questions and audio in one call
-    let ai = await llm.generate({
-      system: systemPrompt(ctx, lang) + toolNote(tool),
-      history: Array.isArray(history) ? history : [],
-      text: audio?.data
-        ? `The user spoke the attached audio (expected language: ${LANG_NAME[lang]}). Transcribe it, then answer it. ${message}`.trim()
-        : message,
-      audio: audio?.data ? { mimeType: String(audio.mimeType || "audio/webm").split(";")[0], data: audio.data } : undefined,
-      schema: RESPONSE_SCHEMA,
-    });
-    // Spoken question: detect the tool on the transcript and answer again with its result
-    if (ai?.json?.reply && audio?.data && !tool && ai.json.transcript) {
-      tool = await runTool(ai.json.transcript, req.user, lang);
-      if (tool) {
-        const again = await llm.generate({ system: systemPrompt(ctx, lang) + toolNote(tool), history: Array.isArray(history) ? history : [], text: ai.json.transcript, schema: RESPONSE_SCHEMA });
-        if (again?.json?.reply) ai = { ...again, json: { ...again.json, transcript: ai.json.transcript } };
-      }
-    }
-    if (ai?.json?.reply) {
-      const outLang = scriptLang(ai.json.reply) || lang;
-      if (req.body?.speak !== false) tts.prewarm(ai.json.reply, outLang);
-      return res.json({
-        success: true,
-        data: {
-          reply: ai.json.reply,
-          transcript: audio?.data ? ai.json.transcript || "" : message,
-          lang: outLang,
-          source: "gemini",
-          model: ai.model,
-          intent: tool?.intent,
-          actions: tool?.actions || [],
-        },
-      });
-    }
-
-    // 2) Rule-based path on live data
-    if (!message) {
-      return res.status(503).json({
-        success: false,
-        code: "speech_unavailable",
-        message: "Server speech recognition is unavailable. Please type your question or use Chrome/Edge for voice.",
-      });
-    }
-    const r = tool?.reply ? { reply: tool.reply, intent: tool.intent } : fallback.answer(message, lang, ctx, renderActions);
-    if (req.body?.speak !== false) tts.prewarm(r.reply, lang);
-    res.json({ success: true, data: { reply: r.reply, transcript: message, lang, source: "rules", intent: r.intent, actions: tool?.actions || [] } });
+    if (!allow(String(req.user._id))) return res.status(429).json({ success: false, message: "Too many requests, please wait a moment." });
+    const out = await answerFor(req.user, req.body || {});
+    if (out.status) return res.status(out.status).json({ success: false, ...(out.code ? { code: out.code } : {}), message: out.message });
+    if (req.body?.speak !== false) tts.prewarm(out.data.reply, out.data.lang);
+    res.json({ success: true, data: out.data });
   } catch (e) {
     console.error("[assistant]", e);
     res.status(500).json({ success: false, message: "Assistant error" });

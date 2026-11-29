@@ -17,6 +17,11 @@ exports.protect = async (req, res, next) => {
 
       // Get user from token
       req.user = await User.findById(decoded.id).select("-password");
+      // Assisted session: a CSC / FPO operator acting for a farmer they onboarded (audited)
+      if (req.user && decoded.actor) {
+        req.actorId = decoded.actor;
+        console.log(JSON.stringify({ lvl: "audit", actor: decoded.actor, as: String(decoded.id), m: req.method, p: req.originalUrl.split("?")[0] }));
+      }
 
       if (!req.user) {
         return res.status(401).json({

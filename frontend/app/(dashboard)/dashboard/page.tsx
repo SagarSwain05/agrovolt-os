@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import StatCard from '@/components/StatCard';
 import DailyFeed from '@/components/DailyFeed';
+import HabitLadder from '@/components/HabitLadder';
 import { useRouter } from 'next/navigation';
 import { homeFor } from '@/lib/nav';
 import { useAuth } from '@/lib/auth';
@@ -115,6 +116,7 @@ export default function DashboardPage() {
             />
             <div className="page-container" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 <DailyFeed />
+                <HabitLadder />
                 {error && !data && <div className="card" style={{ color: 'var(--color-red-600)' }}>{t('common.loadError')}: {error}</div>}
                 {loading && !data && (
                     <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-gray-500)' }}>

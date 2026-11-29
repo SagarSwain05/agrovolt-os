@@ -13,6 +13,9 @@ epc.post("/keys", protect, c.createKey);
 epc.put("/keys/:id", protect, c.updateKey);
 epc.delete("/keys/:id", protect, c.deleteKey);
 epc.post("/keys/:id/test", protect, c.testWebhook);
+epc.post("/assist", protect, c.assist);
+epc.get("/assisted", protect, c.assisted);
+epc.post("/assisted/:userId/session", protect, c.assistSession);
 
 // White-label API
 const api = express.Router();

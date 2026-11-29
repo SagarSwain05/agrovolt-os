@@ -197,3 +197,51 @@ function proxyScan(handler) {
 }
 exports.apiPanelDiagnostics = proxyScan(require("./scanController").scanPanelDefect);
 exports.apiCropDiagnostics = proxyScan(require("./scanController").scanCropDisease);
+
+
+// ── Assisted onboarding (CSC / FPO / EPC operators, B2B2C) ─────────────────
+const ASSISTERS = ["csc", "fpo", "epc", "admin"];
+// @route POST /api/epc/assist { name, phone?, email?, district, state, farmSize, language, agristackId?, voice }
+exports.assist = async (req, res) => {
+  if (!ASSISTERS.includes(req.user.role)) return res.status(403).json({ success: false, message: "Only CSC / FPO / EPC operators can register farmers" });
+  const b = req.body || {};
+  if (!b.name || !b.district) return res.status(400).json({ success: false, message: "Farmer name and district are required" });
+  const v = await require("../services/tenancy").checkVoice(b.voice, "hi").catch((e) => ({ error: e.message }));
+  if (v.error) return res.status(400).json({ success: false, message: v.error });
+  if (!v.hash || !v.ok) return res.status(400).json({ success: false, message: "Record the farmer saying they agree to be registered" });
+  const bcrypt = require("bcryptjs");
+  const crypto = require("crypto");
+  const email = b.email ? String(b.email).toLowerCase().trim() : `farmer-${crypto.randomBytes(5).toString("hex")}@assisted.agrovolt.invalid`;
+  if (await User.findOne({ email })) return res.status(409).json({ success: false, message: "An account with this email already exists — ask the farmer to link your code instead" });
+  const geo = await require("../services/geocodeText").geocode([null, null, b.district, b.state]).catch(() => null);
+  const site = await Farm.findOne({ userId: req.user._id }).lean();
+  const user = await User.create({
+    name: String(b.name).slice(0, 80), email, password: await bcrypt.hash(crypto.randomBytes(12).toString("hex"), 10), phone: b.phone ? String(b.phone).slice(0, 20) : undefined,
+    role: "farmer", language: b.language || "hi", assistedBy: req.user._id, assistedConsent: { voiceHash: v.hash, at: new Date(), by: req.user._id },
+    ...(b.agristackId ? { agristackId: String(b.agristackId).toUpperCase().slice(0, 32), agristackVerified: "self_declared" } : {}),
+  });
+  const packs = require("../services/packs");
+  const farm = await Farm.create({
+    userId: user._id, farmName: `${user.name}'s Farm`, farmSize: Number(b.farmSize) > 0 ? Number(b.farmSize) : 2, epcPartnerId: req.user._id,
+    soilType: packs.resolve({ state: b.state, lat: geo?.latitude, lon: geo?.longitude }).soil?.default || "loamy",
+    location: { latitude: geo?.latitude ?? site?.location?.latitude ?? 22.72, longitude: geo?.longitude ?? site?.location?.longitude ?? 75.86, district: String(b.district).slice(0, 60), state: b.state || site?.location?.state || "" },
+  });
+  user.farmId = farm._id;
+  await user.save();
+  res.status(201).json({ success: true, data: { userId: user._id, name: user.name, email: b.email ? email : null, farmId: farm._id } });
+};
+
+// @route GET /api/epc/assisted
+exports.assisted = async (req, res) => {
+  const users = await User.find({ assistedBy: req.user._id }).select("name phone email language createdAt agristackId").sort({ createdAt: -1 }).lean();
+  res.json({ success: true, data: users.map((u) => ({ ...u, email: /@assisted\.agrovolt\.invalid$/.test(u.email) ? null : u.email })) });
+};
+
+// @route POST /api/epc/assisted/:userId/session — 2-hour session to act for a farmer you onboarded (audited)
+exports.assistSession = async (req, res) => {
+  const u = await User.findOne({ _id: req.params.userId, assistedBy: req.user._id, "assistedConsent.voiceHash": { $exists: true } }).select("-password");
+  if (!u) return res.status(404).json({ success: false, message: "Farmer not found among the farmers you registered" });
+  const jwt = require("jsonwebtoken");
+  const token = jwt.sign({ id: u._id, actor: String(req.user._id) }, process.env.JWT_SECRET, { expiresIn: "2h" });
+  res.json({ success: true, data: { token, user: { _id: u._id, name: u.name, email: u.email, role: u.role, language: u.language, farmId: u.farmId }, actor: { name: req.user.organization || req.user.name } } });
+};

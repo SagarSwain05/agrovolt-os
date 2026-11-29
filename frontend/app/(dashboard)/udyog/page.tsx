@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
+import HabitLadder from '@/components/HabitLadder';
 import { useI18n } from '@/lib/i18n';
 import { udyogAPI, downloadFile, apiError } from '@/lib/api';
 import { speak } from '@/lib/speech';
@@ -45,6 +46,7 @@ export default function UdyogPage() {
         <div>
             <Navbar title={t('nav.udyog')} subtitle={t('ud.subtitle')} />
             <div className="page-container" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <HabitLadder />
                 {err && <div style={{ color: 'var(--color-red-600)', fontSize: '0.8125rem' }}>{err}</div>}
                 <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
                     {tools.map((x) => <Link key={x.href} href={x.href} className="card" style={{ padding: '0.75rem', textAlign: 'center', textDecoration: 'none', color: 'var(--color-gray-800)' }}><x.icon size={20} color="var(--color-green-700)" /><div style={{ fontSize: '0.6875rem', fontWeight: 600, marginTop: '0.25rem' }}>{t(x.label)}</div></Link>)}

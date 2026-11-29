@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
+import PackSwitcher from '@/components/PackSwitcher';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { useAuth } from '@/lib/auth';
 import { useFarm, type Farm } from '@/lib/farm';
@@ -86,7 +87,8 @@ export default function SettingsPage() {
         } catch (e) { setS('devices', apiError(e)); }
     };
 
-    if (loading || !farm) return <div><Navbar title={t('nav.settings')} /><div className="page-container"><Loader2 className="animate-spin" size={18} /></div></div>;
+    if (loading || !farm) return <div><Navbar title={t('nav.settings')} /><div className="page-container">
+                <PackSwitcher /><Loader2 className="animate-spin" size={18} /></div></div>;
 
     const num = (k: keyof Farm) => (e: React.ChangeEvent<HTMLInputElement>) => setF((x) => ({ ...x, [k]: e.target.value === '' ? undefined : Number(e.target.value) }));
 

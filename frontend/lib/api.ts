@@ -403,3 +403,10 @@ export const udyogAPI = {
     invoicePdfPath: (id: string) => `/udyog/invoices/${id}/pdf`,
     invoiceStatus: (id: string, status: string) => api.put(`/udyog/invoices/${id}`, { status }),
 };
+
+export const habitAPI = { ladder: (touch = false) => api.get(`/feed/ladder${touch ? '?touch=1' : ''}`) };
+export const assistAPI = {
+    register: (b: Record<string, unknown>) => api.post('/epc/assist', b, { timeout: 60000 }),
+    list: () => api.get('/epc/assisted'),
+    session: (userId: string) => api.post(`/epc/assisted/${userId}/session`),
+};

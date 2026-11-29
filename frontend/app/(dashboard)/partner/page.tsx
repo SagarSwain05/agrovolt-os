@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
+import AssistedOnboarding from '@/components/AssistedOnboarding';
 import StatCard from '@/components/StatCard';
 import { useAuth } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n';
@@ -31,7 +32,8 @@ export default function PartnerPage() {
     useEffect(() => { loadKeys(); }, []);
 
     if (user && !['epc', 'fpo', 'admin'].includes(user.role)) {
-        return <div><Navbar title={t('nav.partner')} /><div className="page-container"><div className="card">{t('partner.onlyPartners')}</div></div></div>;
+        return <div><Navbar title={t('nav.partner')} /><div className="page-container">
+                {user && ['csc', 'fpo', 'epc', 'admin'].includes(user.role) && <AssistedOnboarding />}<div className="card">{t('partner.onlyPartners')}</div></div></div>;
     }
     const f = fleet.data;
 

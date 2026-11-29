@@ -102,6 +102,18 @@ const UserSchema = new mongoose.Schema(
         createdAt: { type: Date, default: Date.now }
       }
     ],
+    // Consent recorded when a CSC / FPO operator registered this farmer
+    assistedConsent: {
+      voiceHash: String,
+      at: Date,
+      by: { type: mongoose.Schema.Types.ObjectId, ref: "User" }
+    },
+    // Daily-habit streak (days in a row the user opened their daily feed)
+    habit: {
+      lastDay: String,
+      streak: { type: Number, default: 0 },
+      best: { type: Number, default: 0 }
+    },
     isActive: {
       type: Boolean,
       default: true
