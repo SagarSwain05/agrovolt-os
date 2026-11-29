@@ -384,3 +384,22 @@ export const climateAPI = {
     partner: () => api.get('/climate/partner'),
     payout: (id: string, b: { status: string; amountInr?: number; ref?: string }) => api.put(`/climate/triggers/${id}/payout`, b),
 };
+
+export const udyogAPI = {
+    unit: () => api.get('/udyog/unit'),
+    updateUnit: (b: Record<string, unknown>) => api.put('/udyog/unit', b),
+    autofill: () => api.post('/udyog/unit/autofill'),
+    subsidies: () => api.get('/udyog/subsidies'),
+    explain: () => api.post('/udyog/subsidies/explain', {}, { timeout: 60000 }),
+    claim: (schemeId: string) => api.post(`/udyog/claims/${schemeId}`),
+    claims: () => api.get('/udyog/claims'),
+    claimPdfPath: (id: string) => `/udyog/claims/${id}/pdf`,
+    startQc: (b: { product: string; qcKind: string; line?: string }) => api.post('/udyog/qc/batches', b),
+    frame: (id: string, image: string) => api.post(`/udyog/qc/batches/${id}/frame`, { image }, { timeout: 60000 }),
+    closeQc: (id: string) => api.put(`/udyog/qc/batches/${id}/close`),
+    qcBatches: () => api.get('/udyog/qc/batches'),
+    createInvoice: (b: Record<string, unknown>) => api.post('/udyog/invoices', b),
+    invoices: () => api.get('/udyog/invoices'),
+    invoicePdfPath: (id: string) => `/udyog/invoices/${id}/pdf`,
+    invoiceStatus: (id: string, status: string) => api.put(`/udyog/invoices/${id}`, { status }),
+};

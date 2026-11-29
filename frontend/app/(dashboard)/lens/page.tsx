@@ -156,6 +156,7 @@ function LensPage() {
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.5rem', fontWeight: 800, color: r.pass ? 'var(--color-green-700)' : 'var(--color-red-600)' }}>{r.pass ? <CheckCircle2 size={26} /> : <XCircle size={26} />} {r.pass ? t('lens.pass') : t('lens.reject')}</div>
                                     {(r.defects || []).map((d, i) => <div key={i} style={{ fontSize: '0.8125rem', marginTop: '0.25rem' }}>• {d.type} <span style={{ color: 'var(--color-gray-500)' }}>({d.severity}{d.where ? ` · ${d.where}` : ''})</span></div>)}
                                     {r.notes && <div style={{ fontSize: '0.75rem', color: 'var(--color-gray-500)', marginTop: '0.5rem' }}>{r.notes}</div>}
+                                    <Link href="/udyog/qc" style={{ display: 'inline-block', marginTop: '0.75rem', fontSize: '0.8125rem', color: 'var(--color-green-700)', fontWeight: 600 }}>{t('lens.qcStation')} →</Link>
                                 </div>
                             )}
                         </div>

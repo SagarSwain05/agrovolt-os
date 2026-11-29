@@ -5,7 +5,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
     LayoutDashboard, Wheat, Zap, BarChart3, Leaf, ScanLine, IndianRupee, FileText, Landmark, Settings, Radar, Building2,
-    Calculator, FolderLock, Aperture, Scale, Wrench, Layers, Factory, GraduationCap, Handshake, ShieldCheck, Briefcase, Store, Plug, CloudLightning, Stamp,
+    Calculator, FolderLock, Aperture, Scale, Wrench, Layers, Receipt, Factory, GraduationCap, Handshake, ShieldCheck, Briefcase, Store, Plug, CloudLightning, Stamp,
 } from 'lucide-react';
 
 export type Role = 'farmer' | 'epc' | 'fpo' | 'csc' | 'msme' | 'technician' | 'insurer' | 'admin';
@@ -63,6 +63,8 @@ export const NAV: NavGroup[] = [
         id: 'comply', label: 'navg.comply', items: [
             { href: '/documents', icon: FolderLock, label: 'nav.documents', short: 'nav.documentsShort' },
             { href: '/passport', icon: Stamp, label: 'nav.passport', short: 'nav.passportShort', roles: ['farmer', 'msme', 'fpo', 'admin'] },
+            { href: '/udyog/qc', icon: ScanLine, label: 'nav.qc', short: 'nav.qcShort', roles: ['msme', 'fpo', 'admin'] },
+            { href: '/udyog/invoices', icon: Receipt, label: 'nav.invoices', short: 'nav.invoicesShort', roles: ['msme', 'fpo', 'admin'] },
         ],
     },
     {
@@ -97,7 +99,7 @@ export function homeFor(role: string | undefined): string {
 /** Five most-used destinations per role for the mobile bottom bar (centre = Lens). */
 export function primaryFor(role: string | undefined): string[] {
     switch (role) {
-        case 'msme': return ['/udyog', '/documents', '/lens', '/settings'];
+        case 'msme': return ['/udyog', '/udyog/invoices', '/lens', '/udyog/qc'];
         case 'technician': return ['/kaushal', '/documents', '/lens', '/settings'];
         case 'epc': case 'fpo': case 'csc': return ['/partner', '/programme', '/lens', '/mandi'];
         case 'insurer': return ['/programme', '/partner', '/documents', '/settings'];

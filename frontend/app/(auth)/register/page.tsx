@@ -74,7 +74,7 @@ export default function RegisterPage() {
                     ))}
                 </div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--color-gray-500)', marginTop: '-0.5rem', marginBottom: '0.75rem' }}>{t('auth.roleHint.' + role)}</div>
-                {['epc', 'fpo', 'csc', 'msme'].includes(role) && (
+                {['epc', 'fpo', 'csc', 'msme', 'insurer'].includes(role) && (
                     <div style={{ marginBottom: '0.75rem' }}><label className="label">{t(role === 'msme' ? 'auth.unitName' : 'auth.organization')}</label><input className="input" value={f.organization} onChange={set('organization')} required /></div>
                 )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

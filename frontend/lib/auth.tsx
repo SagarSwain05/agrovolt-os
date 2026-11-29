@@ -34,7 +34,7 @@ interface RegisterData {
   language?: Lang;
   latitude?: number;
   longitude?: number;
-  role?: 'farmer' | 'epc' | 'fpo' | 'csc' | 'msme' | 'technician';
+  role?: 'farmer' | 'epc' | 'fpo' | 'csc' | 'msme' | 'technician' | 'insurer';
   agristackId?: string;
   organization?: string;
 }

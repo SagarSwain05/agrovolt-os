@@ -173,9 +173,9 @@ Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code 
 
 | ID | Feature | Progress | Status |
 |---|---|---|---|
-| F0.1 | AgroVolt OS shell | `████████░░` 85 % | 🟡 loop-grouped, role-filtered nav live; MSME/technician homes ship in S3/S5 |
+| F0.1 | AgroVolt OS shell | `██████████` 100 % | ✅ loop-grouped, role-filtered nav and a home per role |
 | F0.2 | Regional packs | `██████████` 100 % | ✅ malwa / eastern / western_arid + _base |
-| F0.3 | New roles | `████████░░` 85 % | 🟡 technician live in sign-up; MSME home ships in S5 |
+| F0.3 | New roles | `██████████` 100 % | ✅ farmer, MSME, technician, FPO, CSC, EPC, insurer |
 | F0.4 | Hardening & tests | `█████████░` 90 % | ✅ CORS allow-list, auth+quota on vision/OCR, body limits, request ids, fail-fast DB, 20 tests |
 | F0.5 | Hindi + Malwi first | `█████████░` 90 % | ✅ Hindi default in MP pack, Malwi understood by Sahayak |
 | 1.1 | AgriStack ID | `██████████` 100 % | ✅ self-declared / read from card |
@@ -214,15 +214,15 @@ Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code 
 | G3 | Green Passport (CBAM) | `██████████` 100 % | ✅ scope 1/2/upstream/transport, per-tonne (CBAM format), benchmark, P2P solar auto-fill, QR + PDF |
 | G4 | P2P solar trading | `█████████░` 90 % | ✅ dynamic band pricing, 5 km matching, contracts, metered/estimated settlement, UPI ref, tenant split — physical wheeling needs DISCOM approval |
 | G5 | Parametric climate trigger | `██████████` 95 % | ✅ pack rules, crop-stage aware, observed data only, signed record, FPO + insurer webhooks, payout tracking |
-| 3.1 | MSME unit profile | `░░░░░░░░░░` 0 % | ⬜ |
-| 3.2 | MSME document OCR | `░░░░░░░░░░` 0 % | ⬜ |
-| 3.3 | Subsidy & compliance matcher | `█░░░░░░░░░` 10 % | 🟡 farm scheme checker exists |
-| 3.4 | Claim packet generator | `░░░░░░░░░░` 0 % | ⬜ |
-| 3.5 | Zero-hardware Visual QC | `░░░░░░░░░░` 0 % | ⬜ |
-| 3.6 | GST invoice & billing | `░░░░░░░░░░` 0 % | ⬜ |
-| 3.7 | Green energy for units | `░░░░░░░░░░` 0 % | ⬜ |
+| 3.1 | MSME unit profile | `██████████` 100 % | ✅ auto-filled from Udyam / bill / GST / IEC |
+| 3.2 | MSME document OCR | `██████████` 100 % | ✅ shared Document Engine |
+| 3.3 | Subsidy & compliance matcher | `██████████` 100 % | ✅ MP MSME Policy 2025 + central schemes, ₹ estimates, ODOP, missing docs, spoken explanation |
+| 3.4 | Claim packet generator | `██████████` 100 % | ✅ cover letter, computation, doc hashes, QR |
+| 3.5 | Zero-hardware Visual QC | `██████████` 100 % | ✅ mounted-phone station, pass/reject + beep, counters, reject gallery, batch history |
+| 3.6 | GST invoice & billing | `██████████` 100 % | ✅ CGST+SGST / IGST, FY numbering, monthly register, PDF in words |
+| 3.7 | Green energy for units | `██████████` 100 % | ✅ P2P solar purchase + Green Passport for unit batches |
 | H.1 | Frequency ladder / home | `░░░░░░░░░░` 0 % | ⬜ |
 | H.2 | FPO/CSC multi-farmer dashboard | `███████░░░` 70 % | 🟡 partner portal + Programme desk (carbon batches, triggers), storage desk; assisted onboarding pending |
 | H.3 | National scale (pack switcher) | `░░░░░░░░░░` 0 % | ⬜ |
 
-**Overall: 27 / 51 at 100 %** · S0–S4 deployed. · S0–S3 deployed. · S0, S1, S2 deployed. · S0 Foundation and S1 Hook + Habit deployed.
+**Overall: 36 / 51 at 100 %** · S0–S5 deployed. · S0–S4 deployed. · S0–S3 deployed. · S0, S1, S2 deployed. · S0 Foundation and S1 Hook + Habit deployed.
