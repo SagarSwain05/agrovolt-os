@@ -262,4 +262,10 @@ function when(lang, dayIndex) {
     return t(lang, 'in_days', { n: dayIndex });
 }
 
-module.exports = { t, w, when, normLang, LANGS };
+/** Register additional messages / words from feature modules. */
+function add(messages = {}, words = {}) {
+    Object.assign(M, messages);
+    Object.assign(WORDS, words);
+}
+
+module.exports = { t, w, when, normLang, LANGS, add };

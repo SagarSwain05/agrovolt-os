@@ -8,6 +8,8 @@ import { useI18n, LANGS } from '@/lib/i18n';
 import AuthShell from '@/components/AuthShell';
 import CodeEntry from '@/components/CodeEntry';
 import type { Lang } from '@/lib/api';
+import { REG_ROLES, type RegRole } from '@/lib/roles';
+import { homeFor } from '@/lib/nav';
 import { UserPlus, Loader2, AlertCircle, Crosshair, CheckCircle2 } from 'lucide-react';
 
 export default function RegisterPage() {
@@ -15,8 +17,8 @@ export default function RegisterPage() {
     const [pending, setPending] = useState<string | null>(null);
     const { t, lang, setLang } = useI18n();
     const router = useRouter();
-    const [f, setF] = useState({ name: '', email: '', phone: '', password: '', district: '', state: 'Odisha', farmSize: '2', organization: '' });
-    const [role, setRole] = useState<'farmer' | 'epc' | 'fpo'>('farmer');
+    const [f, setF] = useState({ name: '', email: '', phone: '', password: '', district: '', state: '', farmSize: '2', organization: '', agristackId: '' });
+    const [role, setRole] = useState<RegRole>('farmer');
     const [gps, setGps] = useState<{ latitude: number; longitude: number } | null>(null);
     const [gpsMsg, setGpsMsg] = useState('');
     const [error, setError] = useState('');
@@ -41,7 +43,7 @@ export default function RegisterPage() {
         try {
             const r = await register({ ...f, role, farmSize: parseFloat(f.farmSize) || 2, language: lang, ...(gps || {}) });
             if (r.needsVerification) { setPending(r.email); return; }
-            router.push(role === 'farmer' ? '/settings?welcome=1' : '/partner');
+            router.push(role === 'farmer' ? '/feasibility?welcome=1' : homeFor(role));
         } catch (err) {
             setError((err as Error).message || t('auth.registerFailed'));
         } finally {
@@ -53,7 +55,7 @@ export default function RegisterPage() {
         return (
             <AuthShell title={t('otp.verifyTitle')} subtitle={t('otp.verifySub')}>
                 <CodeEntry email={pending} purpose="verify" onBack={() => setPending(null)}
-                    onSubmit={async (code) => { await verifyEmail(pending, code); router.push(role === 'farmer' ? '/settings?welcome=1' : '/partner'); }} />
+                    onSubmit={async (code) => { await verifyEmail(pending, code); router.push(role === 'farmer' ? '/feasibility?welcome=1' : homeFor(role)); }} />
             </AuthShell>
         );
     }
@@ -62,8 +64,8 @@ export default function RegisterPage() {
         <AuthShell title={t('auth.createAccount')} subtitle={t('auth.createSub')} wide>
             {error && <div style={errBox}><AlertCircle size={16} /> {error}</div>}
             <form onSubmit={submit}>
-                <div role="radiogroup" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.375rem', marginBottom: '0.875rem' }}>
-                    {(['farmer', 'epc', 'fpo'] as const).map((r) => (
+                <div role="radiogroup" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: '0.375rem', marginBottom: '0.875rem' }}>
+                    {REG_ROLES.map((r) => (
                         <button type="button" key={r} role="radio" aria-checked={role === r} onClick={() => setRole(r)} style={{
                             padding: '0.5rem', borderRadius: 'var(--radius-lg)', fontSize: '0.8125rem', fontWeight: 600, cursor: 'pointer',
                             border: role === r ? '2px solid var(--color-green-600)' : '1px solid var(--color-gray-200)',
@@ -71,17 +73,20 @@ export default function RegisterPage() {
                         }}>{t('auth.role.' + r)}</button>
                     ))}
                 </div>
-                {role !== 'farmer' && (
-                    <div style={{ marginBottom: '0.75rem' }}><label className="label">{t('auth.organization')}</label><input className="input" value={f.organization} onChange={set('organization')} required /></div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--color-gray-500)', marginTop: '-0.5rem', marginBottom: '0.75rem' }}>{t('auth.roleHint.' + role)}</div>
+                {['epc', 'fpo', 'csc', 'msme'].includes(role) && (
+                    <div style={{ marginBottom: '0.75rem' }}><label className="label">{t(role === 'msme' ? 'auth.unitName' : 'auth.organization')}</label><input className="input" value={f.organization} onChange={set('organization')} required /></div>
                 )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div><label className="label">{t('settings.name')}</label><input className="input" value={f.name} onChange={set('name')} required /></div>
                     <div><label className="label">{t('settings.phone')}</label><input className="input" type="tel" value={f.phone} onChange={set('phone')} placeholder="+91" /></div>
                     <div><label className="label">{t('settings.email')}</label><input className="input" type="email" value={f.email} onChange={set('email')} required autoComplete="email" /></div>
                     <div><label className="label">{t('auth.password')}</label><input className="input" type="password" value={f.password} onChange={set('password')} required minLength={6} autoComplete="new-password" /></div>
-                    <div><label className="label">{t('settings.district')}</label><input className="input" value={f.district} onChange={set('district')} placeholder="Khordha" required /></div>
-                    <div><label className="label">{t('settings.state')}</label><input className="input" value={f.state} onChange={set('state')} /></div>
-                    <div><label className="label">{t('settings.farmSize')}</label><input className="input" type="number" step="0.1" min="0.1" value={f.farmSize} onChange={set('farmSize')} /></div>
+                    <div><label className="label">{t('settings.district')}</label><input className="input" value={f.district} onChange={set('district')} placeholder="Indore" required /></div>
+                    <div><label className="label">{t('settings.state')}</label><input className="input" list="in-states" value={f.state} onChange={set('state')} placeholder="Madhya Pradesh" required />
+                        <datalist id="in-states">{STATES.map((s) => <option key={s} value={s} />)}</datalist></div>
+                    {role === 'farmer' && <div><label className="label">{t('settings.farmSize')}</label><input className="input" type="number" step="0.1" min="0.1" value={f.farmSize} onChange={set('farmSize')} /></div>}
+                    {role === 'farmer' && <div><label className="label">{t('feas.agristack')}</label><input className="input" value={f.agristackId} onChange={(e) => setF({ ...f, agristackId: e.target.value.toUpperCase() })} placeholder={t('feas.agristackOptional')} /></div>}
                     <div>
                         <label className="label">{t('auth.preferredLang')}</label>
                         <select className="select" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
@@ -105,5 +110,7 @@ export default function RegisterPage() {
         </AuthShell>
     );
 }
+
+const STATES = ['Madhya Pradesh', 'Chhattisgarh', 'Odisha', 'Rajasthan', 'Gujarat', 'Maharashtra', 'Uttar Pradesh', 'Bihar', 'Jharkhand', 'West Bengal', 'Andhra Pradesh', 'Telangana', 'Karnataka', 'Tamil Nadu', 'Kerala', 'Punjab', 'Haryana', 'Assam', 'Himachal Pradesh', 'Uttarakhand'];
 
 const errBox: React.CSSProperties = { padding: '0.75rem', background: 'var(--color-red-50)', borderRadius: 'var(--radius-lg)', color: 'var(--color-red-600)', fontSize: '0.8125rem', marginBottom: '1rem', borderLeft: '3px solid var(--color-red-400)', display: 'flex', alignItems: 'center', gap: '0.5rem' };

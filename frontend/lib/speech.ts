@@ -71,7 +71,8 @@ export function listen(lang: Lang, h: {
 export async function startRecording(maxMs = 15000): Promise<{ stop: () => Promise<{ mimeType: string; data: string } | null> }> {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
     const mimeType = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find((m) => MediaRecorder.isTypeSupported(m)) || '';
-    const rec = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+    // 16 kbps Opus is plenty for speech and keeps a 15 s question under ~30 KB on patchy 4G
+    const rec = new MediaRecorder(stream, { ...(mimeType ? { mimeType } : {}), audioBitsPerSecond: 16000 });
     const chunks: Blob[] = [];
     rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
     rec.start();

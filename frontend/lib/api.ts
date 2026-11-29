@@ -75,7 +75,7 @@ export const authAPI = {
 export const farmAPI = {
     get: () => api.get('/farm'),
     update: (data: Record<string, unknown>) => api.put('/farm', data),
-    updateMe: (data: { name?: string; phone?: string; language?: Lang }) => api.put('/farm/me', data),
+    updateMe: (data: { name?: string; phone?: string; language?: Lang; agristackId?: string }) => api.put('/farm/me', data),
     geocode: (q: string) => api.get(`/farm/geocode?q=${encodeURIComponent(q)}`),
 };
 
@@ -206,4 +206,70 @@ export async function downloadFile(path: string, filename: string) {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+// ============================================
+// AgroVolt OS — shared engines
+// ============================================
+
+export type DocType = 'khasra' | 'agristack' | 'udyam' | 'electricity_bill' | 'invoice' | 'gst' | 'iec' | 'other';
+export interface DocRecord {
+    _id: string; type: DocType; engine: 'gemini' | 'manual'; status: 'extracted' | 'confirmed';
+    fields: Record<string, unknown>; warnings: string[]; confidence?: number; createdAt: string; fileHash: string;
+}
+
+export const packAPI = {
+    list: () => api.get('/packs'),
+    mine: () => api.get('/packs/mine'),
+};
+
+export const docAPI = {
+    extract: (type: DocType, file: { mimeType: string; data: string }) => api.post('/docs/extract', { type, file }, { timeout: 120000 }),
+    manual: (type: DocType, fields: Record<string, unknown>) => api.post('/docs/manual', { type, fields }),
+    confirm: (id: string, data: { fields?: Record<string, unknown>; applyToFarm?: boolean; relation?: string }) => api.put(`/docs/${id}`, data),
+    list: (type?: DocType) => api.get(`/docs${type ? `?type=${type}` : ''}`),
+    remove: (id: string) => api.delete(`/docs/${id}`),
+    lands: () => api.get('/land'),
+    setPlot: (id: string, p: { latitude: number; longitude: number; source: 'gps' | 'manual'; applyToFarm?: boolean }) => api.put(`/land/${id}/plot`, p),
+};
+
+export interface FeasibilityInput {
+    areaAcres?: number; pump?: { source: 'none' | 'diesel' | 'grid' | 'solar'; hp?: number; headM?: number };
+    category?: string; landType?: string; savePump?: boolean; optionId?: string;
+}
+export const feasibilityAPI = {
+    assess: (b: FeasibilityInput) => api.post('/feasibility', b, { timeout: 90000 }),
+    createDpr: (b: FeasibilityInput) => api.post('/feasibility/dpr', b, { timeout: 90000 }),
+    listDpr: () => api.get('/feasibility/dpr'),
+    dprPdfPath: (id: string) => `/feasibility/dpr/${id}/pdf`,
+};
+
+export const feedAPI = {
+    today: (lang: Lang) => api.get(`/feed/today?lang=${lang}`),
+};
+
+export const verifyCodeAPI = {
+    get: (code: string) => api.get(`/verify/${encodeURIComponent(code)}`),
+    qrUrl: (code: string) => `${API_BASE}/verify/${encodeURIComponent(code)}/qr.png`,
+};
+
+/** Read a File as base64 (no data: prefix), downscaling large photos to keep uploads small on 4G. */
+export async function fileToBase64(file: File, maxSide = 2000, quality = 0.85): Promise<{ mimeType: string; data: string }> {
+    if (file.type.startsWith('image/') && typeof document !== 'undefined' && !/heic|heif/i.test(file.type)) {
+        const url = URL.createObjectURL(file);
+        try {
+            const img = await new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+            const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+            c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
+            const dataUrl = c.toDataURL('image/jpeg', quality);
+            return { mimeType: 'image/jpeg', data: dataUrl.split(',')[1] };
+        } finally { URL.revokeObjectURL(url); }
+    }
+    const buf = await file.arrayBuffer();
+    let bin = '';
+    const bytes = new Uint8Array(buf);
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, Array.from(bytes.subarray(i, i + 0x8000)));
+    return { mimeType: file.type || 'application/octet-stream', data: btoa(bin) };
 }

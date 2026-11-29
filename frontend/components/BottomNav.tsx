@@ -4,51 +4,24 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useI18n } from '@/lib/i18n';
-import {
-    LayoutDashboard,
-    ScanLine,
-    BarChart3,
-    User,
-    Wheat,
-    Zap,
-    Leaf,
-    IndianRupee,
-    ChevronUp,
-    ChevronDown,
-    FileText,
-    Landmark,
-    Settings,
-    Radar,
-    Building2,
-} from 'lucide-react';
+import { ChevronUp, ChevronDown } from 'lucide-react';
+import { navFor, primaryFor } from '@/lib/nav';
 import { useAuth } from '@/lib/auth';
-
-/* Primary tabs always visible (5 items) */
-const primaryItems = [
-    { href: '/dashboard', icon: LayoutDashboard, label: 'nav.home' },
-    { href: '/crops', icon: Wheat, label: 'nav.cropsShort' },
-    { href: '/scan', icon: ScanLine, label: 'nav.scanShort', isFab: true },
-    { href: '/solar', icon: Zap, label: 'nav.solarShort' },
-    { href: '/market', icon: BarChart3, label: 'nav.marketShort' },
-];
-
-/* Overflow items that slide up in a drawer */
-const moreItems = [
-    { href: '/carbon', icon: Leaf, label: 'nav.carbonShort' },
-    { href: '/profit', icon: IndianRupee, label: 'nav.profitShort' },
-    { href: '/reports', icon: FileText, label: 'nav.reportsShort' },
-    { href: '/subsidies', icon: Landmark, label: 'nav.subsidies' },
-    { href: '/district', icon: Radar, label: 'nav.districtShort' },
-    { href: '/settings', icon: Settings, label: 'nav.settings' },
-];
 
 export default function BottomNav() {
     const pathname = usePathname();
     const [showMore, setShowMore] = useState(false);
     const { t } = useI18n();
     const { user } = useAuth();
-    const drawerItems = user && ['epc', 'fpo', 'admin'].includes(user.role) ? [{ href: '/partner', icon: Building2, label: 'nav.partner' }, ...moreItems] : moreItems;
-    const isMoreActive = moreItems.some(i => pathname === i.href);
+    const all = navFor(user?.role).flatMap((g) => g.items);
+    const prim = primaryFor(user?.role);
+    const byHref = (h: string) => all.find((i) => i.href === h);
+    const primaryItems = prim.map((h) => byHref(h)).filter(Boolean).map((i) => ({ ...i!, label: i!.short || i!.label, isFab: i!.href === '/scan' || i!.href === '/lens' }));
+    // Centre the camera (Lens) button
+    const fab = primaryItems.findIndex((i) => i.isFab);
+    if (fab >= 0 && fab !== 2 && primaryItems.length >= 3) primaryItems.splice(2, 0, primaryItems.splice(fab, 1)[0]);
+    const drawerItems = all.filter((i) => !prim.includes(i.href)).map((i) => ({ ...i, label: i.short || i.label }));
+    const isMoreActive = drawerItems.some(i => pathname === i.href);
 
     return (
         <>

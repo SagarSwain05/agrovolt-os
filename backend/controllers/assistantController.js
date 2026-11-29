@@ -3,6 +3,23 @@ const fallback = require("../services/assistantFallback");
 const llm = require("../services/llm");
 const tts = require("../services/tts");
 const i18n = require("../services/i18n");
+const intents = require("../services/intents");
+const Farm = require("../models/Farm");
+
+/** Detect a tool intent in the user's words and run it (feasibility, booking, pump…). */
+async function runTool(text, user, lang) {
+  const d = intents.detect(text);
+  if (!d.intent) return null;
+  try {
+    const farm = await Farm.findOne({ userId: user._id });
+    if (!farm) return null;
+    const out = await intents.run(d.intent, d.slots, { user, farm, lang });
+    return out ? { intent: d.intent, ...out } : null;
+  } catch (e) {
+    console.error("[assistant] tool", d.intent, e.message);
+    return null;
+  }
+}
 
 const LANG_NAME = { en: "English", hi: "Hindi (Devanagari script)", or: "Odia (Odia script)" };
 const MAX_AUDIO_BYTES = 6 * 1024 * 1024;
@@ -42,6 +59,8 @@ function systemPrompt(ctx, lang) {
     "Ground every farm-specific claim in the LIVE FARM DATA below. If the data does not contain the answer, say so briefly and give general, safe agronomy advice.",
     "Prefer organic / low-toxicity treatments and always mention safety for any chemical. Never invent prices, subsidies amounts or sensor readings.",
     "The 'sensors' block with source 'virtual' is modelled from live weather, not a physical probe; mention this only if the user asks about sensors.",
+    "The user may speak Malwi, Nimadi or another Hindi dialect (e.g. 'kai'/'काई' = what, 'hau'/'हऊ' = yes, 'mhare'/'म्हारे' = my, 'thari'/'थारी' = your, 'kitro'/'कितरो' = how much, 'jaavo' = go). Understand it and reply in simple standard Hindi.",
+    "If a TOOL RESULT is given, answer from it with its exact rupee figures and mention the next step (e.g. making the DPR or booking the technician).",
     "",
     "LIVE FARM DATA (JSON):",
     JSON.stringify(compactContext(ctx, lang)),
@@ -78,9 +97,13 @@ exports.chat = async (req, res) => {
     const typedLang = scriptLang(message);
     if (typedLang) lang = typedLang;
 
+    // 0) Tool intents on typed text (feasibility, technician booking, pump schedule…)
+    let tool = message ? await runTool(message, req.user, lang) : null;
+    const toolNote = (t) => (t ? `\n\nTOOL RESULT (${t.intent}): ${JSON.stringify(t.facts)}` : "");
+
     // 1) LLM path (Gemini): handles free-form questions and audio in one call
-    const ai = await llm.generate({
-      system: systemPrompt(ctx, lang),
+    let ai = await llm.generate({
+      system: systemPrompt(ctx, lang) + toolNote(tool),
       history: Array.isArray(history) ? history : [],
       text: audio?.data
         ? `The user spoke the attached audio (expected language: ${LANG_NAME[lang]}). Transcribe it, then answer it. ${message}`.trim()
@@ -88,6 +111,14 @@ exports.chat = async (req, res) => {
       audio: audio?.data ? { mimeType: String(audio.mimeType || "audio/webm").split(";")[0], data: audio.data } : undefined,
       schema: RESPONSE_SCHEMA,
     });
+    // Spoken question: detect the tool on the transcript and answer again with its result
+    if (ai?.json?.reply && audio?.data && !tool && ai.json.transcript) {
+      tool = await runTool(ai.json.transcript, req.user, lang);
+      if (tool) {
+        const again = await llm.generate({ system: systemPrompt(ctx, lang) + toolNote(tool), history: Array.isArray(history) ? history : [], text: ai.json.transcript, schema: RESPONSE_SCHEMA });
+        if (again?.json?.reply) ai = { ...again, json: { ...again.json, transcript: ai.json.transcript } };
+      }
+    }
     if (ai?.json?.reply) {
       const outLang = scriptLang(ai.json.reply) || lang;
       if (req.body?.speak !== false) tts.prewarm(ai.json.reply, outLang);
@@ -99,6 +130,8 @@ exports.chat = async (req, res) => {
           lang: outLang,
           source: "gemini",
           model: ai.model,
+          intent: tool?.intent,
+          actions: tool?.actions || [],
         },
       });
     }
@@ -111,9 +144,9 @@ exports.chat = async (req, res) => {
         message: "Server speech recognition is unavailable. Please type your question or use Chrome/Edge for voice.",
       });
     }
-    const r = fallback.answer(message, lang, ctx, renderActions);
+    const r = tool?.reply ? { reply: tool.reply, intent: tool.intent } : fallback.answer(message, lang, ctx, renderActions);
     if (req.body?.speak !== false) tts.prewarm(r.reply, lang);
-    res.json({ success: true, data: { reply: r.reply, transcript: message, lang, source: "rules", intent: r.intent } });
+    res.json({ success: true, data: { reply: r.reply, transcript: message, lang, source: "rules", intent: r.intent, actions: tool?.actions || [] } });
   } catch (e) {
     console.error("[assistant]", e);
     res.status(500).json({ success: false, message: "Assistant error" });

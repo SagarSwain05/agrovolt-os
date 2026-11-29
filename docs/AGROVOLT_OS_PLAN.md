@@ -173,28 +173,28 @@ Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code 
 
 | ID | Feature | Progress | Status |
 |---|---|---|---|
-| F0.1 | AgroVolt OS shell | `░░░░░░░░░░` 0 % | ⬜ |
-| F0.2 | Regional packs | `░░░░░░░░░░` 0 % | ⬜ |
-| F0.3 | New roles | `░░░░░░░░░░` 0 % | ⬜ |
-| F0.4 | Hardening & tests | `░░░░░░░░░░` 0 % | ⬜ |
-| F0.5 | Hindi + Malwi first | `░░░░░░░░░░` 0 % | ⬜ |
-| 1.1 | AgriStack ID | `░░░░░░░░░░` 0 % | ⬜ |
-| 1.2 | Khasra/Khatauni OCR | `░░░░░░░░░░` 0 % | ⬜ |
-| 1.3 | Plot mapping | `░░░░░░░░░░` 0 % | ⬜ |
-| 1.4 | Irradiance + shadow model | `░░░░░░░░░░` 0 % | ⬜ |
-| 1.5 | PM-KUSUM / MP feasibility | `░░░░░░░░░░` 0 % | ⬜ |
-| 1.6 | Dual-income ROI | `░░░░░░░░░░` 0 % | ⬜ |
-| 1.7 | Auto-DPR PDF | `░░░░░░░░░░` 0 % | ⬜ |
-| 1.8 | Malwa crop-shade recommender | `░░░░░░░░░░` 0 % | ⬜ |
-| 1.9 | Wash-water recycling calculator | `░░░░░░░░░░` 0 % | ⬜ |
-| 1.10 | Solar pump & irrigation schedule | `░░░░░░░░░░` 0 % | ⬜ |
-| 1.11 | Soiling alert → technician | `░░░░░░░░░░` 0 % | ⬜ |
+| F0.1 | AgroVolt OS shell | `████████░░` 85 % | 🟡 loop-grouped, role-filtered nav live; MSME/technician homes ship in S3/S5 |
+| F0.2 | Regional packs | `██████████` 100 % | ✅ malwa / eastern / western_arid + _base |
+| F0.3 | New roles | `████████░░` 75 % | 🟡 API supports msme/technician/csc; sign-up shows csc now, msme/technician with their homes |
+| F0.4 | Hardening & tests | `█████████░` 90 % | ✅ CORS allow-list, auth+quota on vision/OCR, body limits, request ids, fail-fast DB, 20 tests |
+| F0.5 | Hindi + Malwi first | `█████████░` 90 % | ✅ Hindi default in MP pack, Malwi understood by Sahayak |
+| 1.1 | AgriStack ID | `██████████` 100 % | ✅ self-declared / read from card |
+| 1.2 | Khasra/Khatauni OCR | `██████████` 100 % | ✅ Gemini OCR + manual fallback, area conversion, warnings |
+| 1.3 | Plot mapping | `█████████░` 90 % | ✅ village geocode + phone GPS per plot |
+| 1.4 | Irradiance + shadow model | `██████████` 100 % | ✅ shadow model + PVGIS resource |
+| 1.5 | PM-KUSUM / MP feasibility | `██████████` 100 % | ✅ MP 90 % pump, KUSUM A/B/C, state-restricted schemes |
+| 1.6 | Dual-income ROI | `██████████` 100 % | ✅ capex, subsidy, loan/EMI, payback, IRR, NPV, 25-yr cash flow |
+| 1.7 | Auto-DPR PDF | `██████████` 100 % | ✅ 3-page PDF, QR + SHA-256, /v/<code> |
+| 1.8 | Malwa crop-shade recommender | `██████████` 100 % | ✅ vertisol matrix, profit ranking by season |
+| 1.9 | Wash-water recycling calculator | `██████████` 100 % | ✅ |
+| 1.10 | Solar pump & irrigation schedule | `██████████` 100 % | ✅ ET₀×Kc − rain → minutes & m³ |
+| 1.11 | Soiling alert → technician | `████████░░` 80 % | 🟡 weekly soiling alert live; "book technician" lands in S3 |
 | 1.12 | Crop stress by camera | `████████░░` 80 % | 🟡 exists; moves into Lens |
-| 1.13 | Daily Feed | `░░░░░░░░░░` 0 % | ⬜ |
-| V.1 | Voice co-pilot with tools | `███░░░░░░░` 30 % | 🟡 Sahayak exists |
-| V.2 | Offline-first voice | `██░░░░░░░░` 20 % | 🟡 offline Odia TTS exists |
+| 1.13 | Daily Feed | `██████████` 100 % | ✅ card + listen + 6 AM push |
+| V.1 | Voice co-pilot with tools | `██████████` 100 % | ✅ feasibility / booking / pump / mandi tools, typed and spoken |
+| V.2 | Offline-first voice | `████████░░` 80 % | 🟡 on-device answers from cache, queued questions, 16 kbps voice |
 | V.3 | WhatsApp interface | `█░░░░░░░░░` 10 % | 🔌 |
-| V.4 | Malwi dialect | `░░░░░░░░░░` 0 % | ⬜ |
+| V.4 | Malwi dialect | `█████████░` 90 % | ✅ |
 | 2.1 | AgroVolt Lens (multi-mode) | `███░░░░░░░` 30 % | 🟡 crop + panel exist |
 | 2.2 | Drone image support | `░░░░░░░░░░` 0 % | ⬜ |
 | 2.3 | Grain/produce grading | `░░░░░░░░░░` 0 % | ⬜ |
@@ -225,4 +225,4 @@ Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code 
 | H.2 | FPO/CSC multi-farmer dashboard | `████░░░░░░` 40 % | 🟡 partner portal exists |
 | H.3 | National scale (pack switcher) | `░░░░░░░░░░` 0 % | ⬜ |
 
-**Overall: 0 / 51 shipped.**
+**Overall: 12 / 51 at 100 %** · S0 Foundation and S1 Hook + Habit deployed.

@@ -8,6 +8,7 @@ const ledger = require("../services/energyLedger");
 const EDITABLE = [
   "farmName", "farmSize", "soilType", "solarInstalled", "solarCapacityKW", "solarSince", "panelHeight",
   "panelTilt", "panelCount", "panelAzimuth", "shadeCoverage", "cropUnderPanels", "tariffPerKwh", "annualRainfall",
+  "rowPitchM", "panelWidthM",
 ];
 // Changing any of these alters modelled generation, so the ledger is rebuilt.
 const LEDGER_FIELDS = ["solarInstalled", "solarCapacityKW", "solarSince", "panelTilt", "shadeCoverage", "cropUnderPanels", "tariffPerKwh"];
@@ -35,6 +36,16 @@ exports.updateFarm = async (req, res) => {
     const before = Object.fromEntries(LEDGER_FIELDS.map((f) => [f, String(farm[f] ?? "")]));
     const tiltBefore = farm.panelTilt;
     for (const f of EDITABLE) if (req.body[f] !== undefined) farm[f] = req.body[f];
+    if (req.body.pump && typeof req.body.pump === "object") {
+      const p = req.body.pump;
+      farm.pump = {
+        source: ["none", "diesel", "grid", "solar"].includes(p.source) ? p.source : farm.pump?.source || "none",
+        hp: Number(p.hp) > 0 ? Math.min(15, Number(p.hp)) : farm.pump?.hp,
+        headM: Number(p.headM) > 0 ? Math.min(200, Number(p.headM)) : farm.pump?.headM,
+        solarKw: Number(p.solarKw) > 0 ? Number(p.solarKw) : farm.pump?.solarKw,
+      };
+    }
+    if (req.body.packId !== undefined) farm.packId = require("../services/packs").get(req.body.packId) ? req.body.packId : undefined;
     const loc = req.body.location;
     if (loc) {
       for (const f of ["latitude", "longitude"]) if (Number.isFinite(Number(loc[f]))) farm.location[f] = Number(loc[f]);
@@ -69,6 +80,13 @@ exports.updateFarm = async (req, res) => {
 exports.updateMe = async (req, res) => {
   const user = await User.findById(req.user._id);
   for (const f of ["name", "phone", "language"]) if (req.body[f] !== undefined) user[f] = req.body[f];
+  if (req.body.agristackId !== undefined) {
+    const id = String(req.body.agristackId || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 32);
+    if (id && !/^[A-Z0-9-]{6,32}$/.test(id)) return res.status(400).json({ success: false, message: "Invalid AgriStack Farmer ID" });
+    const keepDocument = user.agristackVerified === "document" && user.agristackId === id;
+    user.agristackId = id || undefined;
+    user.agristackVerified = id ? (keepDocument ? "document" : "self_declared") : undefined;
+  }
   await user.save();
   const out = user.toObject();
   delete out.password;

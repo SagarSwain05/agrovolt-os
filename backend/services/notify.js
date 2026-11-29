@@ -65,7 +65,7 @@ function channelsAvailable() {
  * Create (deduplicated) and deliver a notification.
  * @returns the Notification document, or null if it was a duplicate.
  */
-async function send(userId, { type = 'system', level = 'info', title, body, data, dedupeKey, lang }) {
+async function send(userId, { type = 'system', level = 'info', title, body, data, dedupeKey, lang, skipEmail = false }) {
     let n;
     try {
         n = await Notification.create({ userId, type, level, title, body, data, dedupeKey, lang });
@@ -91,7 +91,7 @@ async function send(userId, { type = 'system', level = 'info', title, body, data
         }
         if (dead.length) { user.pushSubscriptions = user.pushSubscriptions.filter((s) => !dead.includes(s.endpoint)); await user.save(); }
     }
-    if (prefs.email !== false && avail.email && user.email && user.emailVerified !== false) {
+    if (!skipEmail && prefs.email !== false && avail.email && user.email && user.emailVerified !== false) {
         try {
             await require('./email').sendAlert({ to: user.email, name: user.name, title, body, url: data?.url, level, userKey: String(user._id) });
             sent.email = true;

@@ -19,6 +19,8 @@ export interface User {
   farmId?: string;
   partnerCode?: string;
   organization?: string;
+  agristackId?: string;
+  agristackVerified?: 'self_declared' | 'document' | 'registry';
 }
 
 interface RegisterData {
@@ -32,7 +34,8 @@ interface RegisterData {
   language?: Lang;
   latitude?: number;
   longitude?: number;
-  role?: 'farmer' | 'epc' | 'fpo';
+  role?: 'farmer' | 'epc' | 'fpo' | 'csc' | 'msme' | 'technician';
+  agristackId?: string;
   organization?: string;
 }
 
@@ -70,6 +73,8 @@ function normalizeUser(d: Record<string, unknown>): User {
     language: (lang.startsWith('hi') ? 'hi' : lang.startsWith('or') || lang.startsWith('od') ? 'or' : 'en') as Lang,
     partnerCode: d.partnerCode ? String(d.partnerCode) : undefined,
     organization: d.organization ? String(d.organization) : undefined,
+    agristackId: d.agristackId ? String(d.agristackId) : undefined,
+    agristackVerified: d.agristackVerified ? (String(d.agristackVerified) as User['agristackVerified']) : undefined,
     farmId: d.farmId && typeof d.farmId === 'object' ? String((d.farmId as { _id: string })._id) : d.farmId ? String(d.farmId) : undefined,
   };
 }
@@ -183,13 +188,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         language: data.language || 'en',
         role: data.role || 'farmer',
         organization: data.organization,
-        farmName: `${data.name.trim()}'s Farm`,
+        agristackId: data.agristackId || undefined,
+        farmName: (data.role || 'farmer') === 'farmer' ? `${data.name.trim()}'s Farm` : undefined,
         farmSize: data.farmSize || 2,
         district: data.district,
-        state: data.state || 'Odisha',
+        state: data.state || undefined,
         location: {
           district: data.district || '',
-          state: data.state || 'Odisha',
+          state: data.state || '',
           ...(data.latitude && data.longitude ? { latitude: data.latitude, longitude: data.longitude } : {}),
         },
       }));

@@ -52,6 +52,25 @@ async function alertsForFarm(farm, user) {
         const n = await notify.send(user._id, { type: 'weather', level: a.severity === 'high' ? 'high' : 'medium', title: i18n.t(lang, 'weather_title'), body, lang, data: { alert: a, url: '/dashboard' }, dedupeKey: `wx-${a.type}|${a.date}` });
         if (n) sent++;
     }
+    // Soiling loss on the farmer's own panels → alert with a "book technician" link, once a week
+    try {
+        const packs = require('./packs');
+        const pack = packs.forFarm(farm);
+        const hasPanels = (farm.solarInstalled && farm.solarCapacityKW > 0) || farm.pump?.source === 'solar';
+        if (hasPanels && farm.kind !== 'site') {
+            const om = await weather.getOpenMeteo(farm.location.latitude, farm.location.longitude, 14);
+            const idx = om.daily.time.indexOf(om.current.time.slice(0, 10));
+            let dry = 0;
+            for (let i = idx - 1; i >= 0 && (om.daily.precipitation_sum[i] || 0) < 2; i--) dry++;
+            const s = require('./dailyFeed').soiling({ farm, ctx: { solar: { dryDays: dry } }, pack, lang });
+            if (s && s.lossPct >= 5) {
+                const wk = `${today().slice(0, 7)}-w${Math.ceil(Number(today().slice(8)) / 7)}`;
+                const n = await notify.send(user._id, { type: 'soiling', level: 'medium', title: i18n.t(lang, 'soiling_title'), body: s.text, lang, data: { soiling: s, url: '/scan?mode=panel' }, dedupeKey: `soiling|${wk}` });
+                if (n) sent++;
+            }
+        }
+    } catch { /* weather unavailable */ }
+
     // Soiling (≥7 dry days) → partner webhook, once per ISO week
     if (farm.solarInstalled && farm.epcPartnerId) {
         try {
@@ -129,6 +148,24 @@ async function runLedgers() {
     for (const f of farms) { await ledger.ensureLedger(f).catch(() => { }); await sleep(500); }
 }
 
+// 06:00 IST daily feed via push / WhatsApp (never email — protects the email quota)
+async function runDailyFeed() {
+    const hourIst = new Date(Date.now() + 5.5 * 3600e3).getUTCHours();
+    if (hourIst !== 6) return;
+    state.lastFeedRun = new Date();
+    const feed = require('./dailyFeed');
+    const users = await User.find({ role: 'farmer', isActive: { $ne: false }, $or: [{ 'pushSubscriptions.0': { $exists: true } }, { 'notificationPrefs.whatsapp': true }] })
+        .select('name language notificationPrefs pushSubscriptions phone').limit(5000);
+    for (const u of users) {
+        try {
+            const f = await feed.build(u, u.language);
+            if (!f) continue;
+            await notify.send(u._id, { type: 'feed', level: 'medium', title: f.title, body: f.brief.slice(0, 600), lang: f.lang, data: { url: '/dashboard' }, dedupeKey: `feed|${today()}`, skipEmail: true });
+        } catch (e) { console.error('[scheduler] feed', String(u._id), e.message); }
+        await sleep(400);
+    }
+}
+
 function every(ms, fn, firstDelay) {
     const run = () => fn().catch((e) => console.error('[scheduler]', e.message));
     setTimeout(() => { run(); setInterval(run, ms); }, firstDelay);
@@ -140,6 +177,7 @@ function start() {
     every(60 * 60e3, runAlerts, 2 * 60e3);
     every(30 * 60e3, runMarket, 60e3);
     every(6 * 3600e3, runLedgers, 5 * 60e3);
+    every(60 * 60e3, runDailyFeed, 3 * 60e3);
     console.log('⏱️  Scheduler started (alerts hourly, market 30 min, ledgers 6 h)');
     return state;
 }

@@ -5,37 +5,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n';
-import {
-    LayoutDashboard,
-    Wheat,
-    Zap,
-    BarChart3,
-    Leaf,
-    ScanLine,
-    IndianRupee,
-    FileText,
-    Landmark,
-    Settings,
-    Radar,
-    Building2,
-    ChevronLeft,
-    ChevronRight,
-    LogOut,
-} from 'lucide-react';
+import { navFor } from '@/lib/nav';
+import { Zap, ChevronLeft, ChevronRight, LogOut } from 'lucide-react';
 
-const navItems = [
-    { href: '/dashboard', icon: LayoutDashboard, label: 'nav.dashboard' },
-    { href: '/crops', icon: Wheat, label: 'nav.crops' },
-    { href: '/solar', icon: Zap, label: 'nav.solar' },
-    { href: '/market', icon: BarChart3, label: 'nav.market' },
-    { href: '/carbon', icon: Leaf, label: 'nav.carbon' },
-    { href: '/scan', icon: ScanLine, label: 'nav.scan' },
-    { href: '/profit', icon: IndianRupee, label: 'nav.profit' },
-    { href: '/reports', icon: FileText, label: 'nav.reports' },
-    { href: '/subsidies', icon: Landmark, label: 'nav.subsidies' },
-    { href: '/district', icon: Radar, label: 'nav.district' },
-    { href: '/settings', icon: Settings, label: 'nav.settings' },
-];
+
 
 export default function Sidebar() {
     const pathname = usePathname();
@@ -88,7 +61,7 @@ export default function Sidebar() {
                 {!collapsed && (
                     <div style={{ animation: 'fadeIn 0.3s ease' }}>
                         <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, color: 'white', fontSize: '1.125rem', letterSpacing: '-0.02em' }}>
-                            AgroVolt AI
+                            AgroVolt OS
                         </div>
                         <div style={{ fontSize: '0.6rem', color: 'rgba(255,255,255,0.55)', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase' as const, fontFamily: 'var(--font-body)' }}>
                             {t('brand.tagline')}
@@ -100,8 +73,12 @@ export default function Sidebar() {
             {/* Navigation */}
             <nav style={{ flex: 1, padding: '0.75rem 0.5rem', overflowY: 'auto' }}>
                 <div style={{ display: 'flex', flexDirection: 'column' as const, gap: '2px' }}>
-                    {[...navItems.slice(0, -1), ...(user && ['epc', 'fpo', 'admin'].includes(user.role) ? [{ href: '/partner', icon: Building2, label: 'nav.partner' }] : []), navItems[navItems.length - 1]].map((item) => {
-                        const isActive = pathname === item.href;
+                    {navFor(user?.role).flatMap((g) => [
+                        collapsed
+                            ? <div key={'g-' + g.id} style={{ height: '6px' }} />
+                            : <div key={'g-' + g.id} style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.625rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', padding: '0.625rem 0.875rem 0.25rem', fontFamily: 'var(--font-body)' }}>{t(g.label)}</div>,
+                        ...g.items.map((item) => {
+                        const isActive = pathname === item.href || pathname.startsWith(item.href + '/');
                         const IconComp = item.icon;
                         return (
                             <Link
@@ -147,7 +124,7 @@ export default function Sidebar() {
                                 )}
                             </Link>
                         );
-                    })}
+                    })])}
                 </div>
             </nav>
 

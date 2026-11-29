@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const NotificationSchema = new mongoose.Schema(
   {
     userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
-    type: { type: String, enum: ["disease_risk", "weather", "outbreak", "solar", "market", "system"], default: "system" },
+    type: { type: String, enum: ["disease_risk", "weather", "outbreak", "solar", "market", "system", "feed", "soiling", "job", "tenancy", "trade", "climate_trigger", "quality", "skill", "msme", "storage", "carbon"], default: "system" },
     level: { type: String, enum: ["info", "medium", "high"], default: "info" },
     title: String,
     body: String,

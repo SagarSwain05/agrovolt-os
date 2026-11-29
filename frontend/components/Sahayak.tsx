@@ -2,6 +2,8 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { assistantAPI, apiError, type Lang } from '@/lib/api';
+import Link from 'next/link';
+import { answerOffline, queueQuestion, takeQueue, offlineMsg } from '@/lib/offlineVoice';
 import { useI18n } from '@/lib/i18n';
 import LanguageSwitcher from './LanguageSwitcher';
 import {
@@ -13,12 +15,14 @@ interface Msg {
     role: 'user' | 'assistant';
     text: string;
     lang: Lang;
+    actions?: { type: string; href: string; label: string }[];
+    offline?: boolean;
     source?: string;
     error?: boolean;
 }
 
 const STORE = 'agrovolt_sahayak_v2';
-const SUGGESTIONS = ['sahayak.q.today', 'sahayak.q.weather', 'sahayak.q.solar', 'sahayak.q.market', 'sahayak.q.irrigate', 'sahayak.q.carbon'];
+const SUGGESTIONS = ['sahayak.q.today', 'sahayak.q.solarCost', 'sahayak.q.weather', 'sahayak.q.solar', 'sahayak.q.market', 'sahayak.q.irrigate', 'sahayak.q.carbon'];
 
 type Mode = 'idle' | 'listening' | 'recording' | 'thinking' | 'speaking';
 
@@ -75,13 +79,23 @@ export default function Sahayak() {
         if (payload.message) setMsgs((m) => [...m, { role: 'user', text: payload.message!, lang }]);
         setMode('thinking');
         setNotice(null);
+        // Offline: answer on the device from cached data, queue the question for later
+        if (typeof navigator !== 'undefined' && !navigator.onLine) {
+            const local = payload.message ? answerOffline(payload.message, lang) : null;
+            queueQuestion({ ...payload, lang, at: Date.now() });
+            const text = local || offlineMsg('queued', lang);
+            setMsgs((m) => [...m, { role: 'assistant', text, lang, source: 'offline', offline: true }]);
+            if (autoSpeak && local) { setMode('speaking'); await speak(text, lang).catch(() => { }); }
+            setMode('idle');
+            return;
+        }
         try {
             const res = await assistantAPI.chat({ ...payload, lang, history });
-            const d = res.data.data as { reply: string; transcript: string; lang: Lang; source: string };
+            const d = res.data.data as { reply: string; transcript: string; lang: Lang; source: string; actions?: Msg['actions'] };
             setMsgs((m) => {
                 const next = [...m];
                 if (payload.audio && d.transcript) next.push({ role: 'user', text: d.transcript, lang: d.lang });
-                next.push({ role: 'assistant', text: d.reply, lang: d.lang, source: d.source });
+                next.push({ role: 'assistant', text: d.reply, lang: d.lang, source: d.source, actions: d.actions });
                 return next;
             });
             if (autoSpeak) {
@@ -98,6 +112,19 @@ export default function Sahayak() {
             setHandsFree(false);
         }
     }, [msgs, lang, autoSpeak, t]);
+
+    // Back online: answer the questions asked while offline
+    const askRef = useRef(ask);
+    askRef.current = ask;
+    useEffect(() => {
+        const flush = async () => {
+            const q = takeQueue();
+            for (const item of q) await askRef.current({ message: item.message, audio: item.audio });
+        };
+        window.addEventListener('online', flush);
+        if (navigator.onLine) flush();
+        return () => window.removeEventListener('online', flush);
+    }, []);
 
     const send = (text?: string) => {
         const q = (text ?? input).trim();
@@ -245,6 +272,11 @@ export default function Sahayak() {
                                 }}>
                                     {m.text}
                                 </div>
+                                {m.actions?.map((a) => (
+                                    <Link key={a.href} href={a.href} onClick={() => setOpen(false)} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.375rem', marginRight: '0.375rem', padding: '0.35rem 0.75rem', borderRadius: '999px', background: 'var(--color-green-600)', color: 'white', fontSize: '0.75rem', fontWeight: 600, textDecoration: 'none' }}>
+                                        {a.label} →
+                                    </Link>
+                                ))}
                                 {m.role === 'assistant' && !m.error && (
                                     <button onClick={async () => { setMode('speaking'); await speak(m.text, m.lang); setMode('idle'); }}
                                         style={{ marginTop: '0.25rem', border: 'none', background: 'none', color: 'var(--color-gray-400)', fontSize: '0.6875rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
