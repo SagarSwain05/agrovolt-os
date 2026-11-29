@@ -316,3 +316,26 @@ export async function tileImage(file: File, tileMax = 1400): Promise<LensImage[]
         return out;
     } finally { URL.revokeObjectURL(url); }
 }
+
+export const kaushalAPI = {
+    tracks: (lang: Lang) => api.get(`/kaushal/tracks?lang=${lang}`),
+    profile: () => api.get('/kaushal/profile'),
+    updateProfile: (b: Record<string, unknown>) => api.put('/kaushal/profile', b),
+    attempt: (b: { track: string; video: { mimeType: string; data: string }; durationSec: number; lang: Lang }) => api.post('/kaushal/attempts', b, { timeout: 180000 }),
+    attempts: () => api.get('/kaushal/attempts'),
+    technicians: (skill: string) => api.get(`/kaushal/technicians?skill=${skill}`),
+};
+export const jobsAPI = {
+    create: (b: { skill: string; note?: string; offeredInr?: number; source?: string }) => api.post('/jobs', b),
+    mine: () => api.get('/jobs/mine'),
+    open: () => api.get('/jobs/open'),
+    accept: (id: string) => api.post(`/jobs/${id}/accept`),
+    status: (id: string, b: { status: string; proofImage?: string; note?: string }) => api.put(`/jobs/${id}/status`, b, { timeout: 90000 }),
+    rate: (id: string, b: { rating: number; review?: string; paidInr?: number }) => api.post(`/jobs/${id}/rate`, b),
+};
+export const hiringAPI = {
+    create: (b: Record<string, unknown>) => api.post('/hiring', b),
+    list: (mine = false) => api.get(`/hiring${mine ? '?mine=1' : ''}`),
+    apply: (id: string, note?: string) => api.post(`/hiring/${id}/apply`, { note }),
+    decide: (id: string, techId: string, status: string) => api.put(`/hiring/${id}/applicants/${techId}`, { status }),
+};

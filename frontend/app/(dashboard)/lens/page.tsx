@@ -182,7 +182,7 @@ function DualResult({ r, t, num, lang }: { r: Result; t: (k: string, p?: Record<
                     <div style={{ fontSize: '0.8125rem', marginTop: '0.375rem', lineHeight: 1.7 }}>
                         {t('lens.soiling', { pct: num(p.soilingPct), type: p.soilingType })} · {t('lens.loss', { pct: e?.energyLossPct ?? 0, inr: e?.inrPerDay ?? 0 })}
                         {(p.hotspotSigns || p.crackSigns || p.shadingSigns) && <div style={{ color: 'var(--color-red-600)', display: 'flex', gap: '0.3rem', alignItems: 'center' }}><AlertTriangle size={13} /> {[p.hotspotSigns && t('lens.hotspot'), p.crackSigns && t('lens.crack'), p.shadingSigns && t('lens.shading')].filter(Boolean).join(' · ')}</div>}
-                        {e && e.action !== 'ok' && <Link href="/scan?mode=panel" style={{ fontWeight: 600, color: 'var(--color-green-700)' }}>{t(e.action === 'inspect' ? 'lens.actInspect' : 'lens.actClean')} →</Link>}
+                        {e && e.action !== 'ok' && <Link href={`/kaushal/book?skill=${e.action === 'inspect' ? 'solar_repair' : 'panel_cleaning'}&source=lens_scan`} style={{ fontWeight: 600, color: 'var(--color-green-700)' }}>{t(e.action === 'inspect' ? 'lens.actInspect' : 'lens.actClean')} →</Link>}
                     </div>
                 ) : <div style={{ fontSize: '0.8125rem', color: 'var(--color-gray-500)' }}>{t('lens.noPanels')}</div>}
             </div>

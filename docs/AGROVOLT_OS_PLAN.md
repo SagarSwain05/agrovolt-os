@@ -175,7 +175,7 @@ Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code 
 |---|---|---|---|
 | F0.1 | AgroVolt OS shell | `████████░░` 85 % | 🟡 loop-grouped, role-filtered nav live; MSME/technician homes ship in S3/S5 |
 | F0.2 | Regional packs | `██████████` 100 % | ✅ malwa / eastern / western_arid + _base |
-| F0.3 | New roles | `████████░░` 75 % | 🟡 API supports msme/technician/csc; sign-up shows csc now, msme/technician with their homes |
+| F0.3 | New roles | `████████░░` 85 % | 🟡 technician live in sign-up; MSME home ships in S5 |
 | F0.4 | Hardening & tests | `█████████░` 90 % | ✅ CORS allow-list, auth+quota on vision/OCR, body limits, request ids, fail-fast DB, 20 tests |
 | F0.5 | Hindi + Malwi first | `█████████░` 90 % | ✅ Hindi default in MP pack, Malwi understood by Sahayak |
 | 1.1 | AgriStack ID | `██████████` 100 % | ✅ self-declared / read from card |
@@ -188,7 +188,7 @@ Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code 
 | 1.8 | Malwa crop-shade recommender | `██████████` 100 % | ✅ vertisol matrix, profit ranking by season |
 | 1.9 | Wash-water recycling calculator | `██████████` 100 % | ✅ |
 | 1.10 | Solar pump & irrigation schedule | `██████████` 100 % | ✅ ET₀×Kc − rain → minutes & m³ |
-| 1.11 | Soiling alert → technician | `████████░░` 80 % | 🟡 weekly soiling alert live; "book technician" lands in S3 |
+| 1.11 | Soiling alert → technician | `██████████` 100 % | ✅ weekly alert + Lens → "Book verified technician" |
 | 1.12 | Crop stress by camera | `██████████` 100 % | ✅ classic scan + Lens dual mode |
 | 1.13 | Daily Feed | `██████████` 100 % | ✅ card + listen + 6 AM push |
 | V.1 | Voice co-pilot with tools | `██████████` 100 % | ✅ + hold/sell and mandi price tools |
@@ -203,12 +203,12 @@ Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code 
 | 2.6 | Hold-vs-Sell | `██████████` 100 % | ✅ horizons × storage × spoilage × rent × grade × glut × rain |
 | 2.7 | Storage finder & booking | `██████████` 100 % | ✅ operator listing, booking, accept/reject, capacity, e-NWR flag |
 | 2.8 | e-NAM sale prep | `█████████░` 90 % | ✅ lots, e-NAM link, sale → payout & crowd price (direct e-NAM API needs partnership) |
-| 4.1 | Technician profile | `░░░░░░░░░░` 0 % | ⬜ |
-| 4.2 | Voice micro-labs | `░░░░░░░░░░` 0 % | ⬜ |
-| 4.3 | AI video practical exam | `░░░░░░░░░░` 0 % | ⬜ |
-| 4.4 | Skill Passport | `░░░░░░░░░░` 0 % | ⬜ |
-| 4.5 | Hiring board | `░░░░░░░░░░` 0 % | ⬜ |
-| 4.6 | Technician dispatch | `░░░░░░░░░░` 0 % | ⬜ |
+| 4.1 | Technician profile | `██████████` 100 % | ✅ ITI trade, radius, availability, rating, earnings |
+| 4.2 | Voice micro-labs | `██████████` 100 % | ✅ 8 tracks, spoken step cards in EN/HI/OR, cached offline |
+| 4.3 | AI video practical exam | `██████████` 100 % | ✅ ≤ 60 s video, step rubric, safety weighting, fakes rejected |
+| 4.4 | Skill Passport | `██████████` 100 % | ✅ hash-chained, superseded on each new skill, public QR |
+| 4.5 | Hiring board | `██████████` 100 % | ✅ MSME/EPC/FPO posts, verified-only apply, shortlist/hire |
+| 4.6 | Technician dispatch | `██████████` 100 % | ✅ nearest verified within radius, accept → onsite → photo proof (Lens re-check) → rating |
 | G1 | dMRV + Tap-to-Earn wallet | `█████░░░░░` 50 % | 🟡 ledger/MRV/PoA exist |
 | G2 | Dual-consent tenant ledger | `░░░░░░░░░░` 0 % | ⬜ |
 | G3 | Green Passport (CBAM) | `░░░░░░░░░░` 0 % | ⬜ |
@@ -225,4 +225,4 @@ Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code 
 | H.2 | FPO/CSC multi-farmer dashboard | `████░░░░░░` 40 % | 🟡 partner portal exists |
 | H.3 | National scale (pack switcher) | `░░░░░░░░░░` 0 % | ⬜ |
 
-**Overall: 18 / 51 at 100 %** · S0, S1, S2 deployed. · S0 Foundation and S1 Hook + Habit deployed.
+**Overall: 25 / 51 at 100 %** · S0–S3 deployed. · S0, S1, S2 deployed. · S0 Foundation and S1 Hook + Habit deployed.

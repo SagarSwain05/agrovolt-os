@@ -5,6 +5,8 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import StatCard from '@/components/StatCard';
 import DailyFeed from '@/components/DailyFeed';
+import { useRouter } from 'next/navigation';
+import { homeFor } from '@/lib/nav';
 import { useAuth } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n';
 import { dashboardAPI } from '@/lib/api';
@@ -67,6 +69,9 @@ function wxIcon(desc: string, night = false, size = 18) {
 
 export default function DashboardPage() {
     const { user } = useAuth();
+    const router = useRouter();
+    // Technicians and MSME owners have their own home screens
+    useEffect(() => { if (user && ['technician', 'msme'].includes(user.role)) router.replace(homeFor(user.role)); }, [user, router]);
     const { t, lang, num, date } = useI18n();
     const { data, error, loading, updatedAt } = useApi<Dash>(() => dashboardAPI.get(lang), [lang], 120000);
     const { reading: live, connected } = useTelemetry(data?.sensors);

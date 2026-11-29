@@ -110,7 +110,7 @@ async function run(intent, slots, { user, farm, lang }) {
     if (intent === 'book_technician') {
         const label = { en: 'Book a verified technician', hi: 'सत्यापित तकनीशियन बुलाएं', or: 'ଯାଞ୍ଚିତ ଟେକ୍ନିସିଆନ ଡାକନ୍ତୁ' }[lang];
         const reply = { en: 'I can send your request to the nearest verified technician. Tap the button to confirm the job.', hi: 'मैं आपका अनुरोध सबसे नज़दीकी सत्यापित तकनीशियन को भेज सकता हूँ। काम पक्का करने के लिए बटन दबाएं।', or: 'ମୁଁ ନିକଟତମ ଯାଞ୍ଚିତ ଟେକ୍ନିସିଆନଙ୍କୁ ଅନୁରୋଧ ପଠାଇପାରିବି। ବଟନ ଦବାନ୍ତୁ।' }[lang];
-        return { facts: { tool: 'technician_booking', skill: slots.skill }, reply, actions: [{ type: 'link', href: `/scan?mode=panel`, label }] };
+        return { facts: { tool: 'technician_booking', skill: slots.skill }, reply, actions: [{ type: 'link', href: `/kaushal/book?skill=${slots.skill}&source=sahayak`, label }] };
     }
     if (intent === 'pump_today') {
         const feed = await require('./dailyFeed').build(user, lang);

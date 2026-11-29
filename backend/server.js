@@ -40,7 +40,7 @@ app.use((req, res, next) => {
 });
 
 // ── Body limits: small by default; uploads (images, audio, documents, video) get more.
-const BIG_BODY = /^\/api\/(scan|disease|lens|docs|assistant\/chat|kaushal\/attempts|partner\/v1\/(panel|crop)-diagnostics|udyog\/docs|land|quality|whatsapp)/;
+const BIG_BODY = /^\/api\/(scan|disease|lens|docs|assistant\/chat|kaushal\/attempts|jobs\/[^/]+\/status|partner\/v1\/(panel|crop)-diagnostics|udyog\/docs|land|quality|whatsapp)/;
 const bigJson = express.json({ limit: "30mb" });
 const smallJson = express.json({ limit: "1mb" });
 app.use((req, res, next) => (BIG_BODY.test(req.path) ? bigJson : smallJson)(req, res, next));
@@ -74,6 +74,9 @@ app.use("/api/feasibility", require("./routes/feasibilityRoutes"));
 app.use("/api/feed", require("./routes/feedRoutes"));
 app.use("/api/lens", require("./routes/lensRoutes"));
 app.use("/api/mandi", require("./routes/mandiRoutes"));
+app.use("/api/kaushal", require("./routes/kaushalRoutes").kaushal);
+app.use("/api/jobs", require("./routes/kaushalRoutes").jobs);
+app.use("/api/hiring", require("./routes/kaushalRoutes").hiring);
 
 // Root endpoint
 app.get("/", (req, res) => {

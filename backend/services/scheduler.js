@@ -65,7 +65,7 @@ async function alertsForFarm(farm, user) {
             const s = require('./dailyFeed').soiling({ farm, ctx: { solar: { dryDays: dry } }, pack, lang });
             if (s && s.lossPct >= 5) {
                 const wk = `${today().slice(0, 7)}-w${Math.ceil(Number(today().slice(8)) / 7)}`;
-                const n = await notify.send(user._id, { type: 'soiling', level: 'medium', title: i18n.t(lang, 'soiling_title'), body: s.text, lang, data: { soiling: s, url: '/scan?mode=panel' }, dedupeKey: `soiling|${wk}` });
+                const n = await notify.send(user._id, { type: 'soiling', level: 'medium', title: i18n.t(lang, 'soiling_title'), body: s.text, lang, data: { soiling: s, url: '/kaushal/book?skill=panel_cleaning&source=soiling_alert' }, dedupeKey: `soiling|${wk}` });
                 if (n) sent++;
             }
         }

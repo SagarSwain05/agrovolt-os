@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "source": "Steps follow MNRE/SECI solar O&M practice, IS/IEC 62446 commissioning checks, CEA safety regulations and NCVT/ITI trade practicals. Micro-labs are practice aids, not a statutory licence.",
+  "tracks": [
+    {
+      "id": "panel_cleaning",
+      "jobSkill": "panel_cleaning",
+      "level": 1,
+      "minutes": 8,
+      "passScore": 70,
+      "title": { "en": "Solar panel cleaning (safe & water-wise)", "hi": "सोलर पैनल की सफ़ाई (सुरक्षित और कम पानी)", "or": "ସୋଲାର ପ୍ୟାନେଲ ସଫା (ସୁରକ୍ଷିତ ଓ କମ୍ ପାଣି)" },
+      "tools": ["Soft brush / microfibre mop", "Bucket or low-pressure hose", "Rubber gloves", "Non-slip footwear"],
+      "steps": [
+        { "id": "time", "safety": false, "en": "Clean early morning or evening, when panels are cool — never at noon (cold water on hot glass can crack it).", "hi": "सुबह जल्दी या शाम को सफ़ाई करें जब पैनल ठंडे हों — दोपहर में कभी नहीं (गर्म काँच पर ठंडा पानी दरार डाल सकता है)।", "or": "ସକାଳୁ କିମ୍ବା ସନ୍ଧ୍ୟାରେ ସଫା କରନ୍ତୁ — ମଧ୍ୟାହ୍ନରେ ନୁହେଁ।" },
+        { "id": "isolate", "safety": true, "en": "Switch off the inverter / pump controller and the DC isolator before touching the array.", "hi": "ऐरे को छूने से पहले इन्वर्टर / पंप कंट्रोलर और DC आइसोलेटर बंद करें।", "or": "ଆରେ ଛୁଇଁବା ପୂର୍ବରୁ ଇନଭର୍ଟର ଓ DC ଆଇସୋଲେଟର ବନ୍ଦ କରନ୍ତୁ।" },
+        { "id": "ppe", "safety": true, "en": "Wear rubber gloves and non-slip shoes; do not stand or kneel on the panels.", "hi": "रबर के दस्ताने और फिसलन-रोधी जूते पहनें; पैनलों पर खड़े या घुटने न टेकें।", "or": "ରବର ଗ୍ଲୋଭସ ଓ ଜୋତା ପିନ୍ଧନ୍ତୁ; ପ୍ୟାନେଲ ଉପରେ ଠିଆ ହୁଅନ୍ତୁ ନାହିଁ।" },
+        { "id": "dry_brush", "safety": false, "en": "First brush off loose dust dry, top edge to bottom edge.", "hi": "पहले सूखी धूल ब्रश से ऊपर से नीचे की ओर हटाएं।", "or": "ପ୍ରଥମେ ଶୁଖିଲା ଧୂଳି ଉପରୁ ତଳକୁ ବ୍ରସ୍ କରନ୍ତୁ।" },
+        { "id": "wash", "safety": false, "en": "Rinse with plain low-pressure water and a soft mop; no detergent, no scraping, no high-pressure jet.", "hi": "सादे कम दबाव वाले पानी और मुलायम पोछे से धोएं; डिटर्जेंट, खुरचना या तेज़ धार नहीं।", "or": "ସାଧା କମ୍ ଚାପ ପାଣି ଓ ନରମ ପୋଛାରେ ଧୁଅନ୍ତୁ; ସାବୁନ କିମ୍ବା ଜୋର ଧାର ନୁହେଁ।" },
+        { "id": "collect", "safety": false, "en": "Let the runoff flow into the gutter / drip line so the wash water irrigates the crop.", "hi": "बहता पानी नाली / ड्रिप लाइन में जाने दें ताकि धुलाई का पानी फसल को मिले।", "or": "ଧୁଆ ପାଣି ନାଳ / ଡ୍ରିପ୍ ଲାଇନକୁ ଯିବାକୁ ଦିଅନ୍ତୁ।" },
+        { "id": "restore", "safety": false, "en": "Inspect for cracks or burn marks, then switch the system back on and check output.", "hi": "दरार या जले निशान जाँचें, फिर सिस्टम चालू करें और उत्पादन देखें।", "or": "ଫାଟ କିମ୍ବା ପୋଡ଼ା ଦାଗ ଯାଞ୍ଚ କରି ସିଷ୍ଟମ ଚାଲୁ କରନ୍ତୁ।" }
+      ]
+    },
+    {
+      "id": "solar_pv_wiring",
+      "jobSkill": "solar_repair",
+      "level": 2,
+      "minutes": 15,
+      "passScore": 75,
+      "title": { "en": "Solar PV string wiring with MC4 connectors", "hi": "MC4 कनेक्टर के साथ सोलर PV स्ट्रिंग वायरिंग", "or": "MC4 କନେକ୍ଟର ସହ ସୋଲାର PV ତାର ସଂଯୋଗ" },
+      "tools": ["MC4 crimper & spanner", "Wire stripper", "4–6 mm² solar DC cable", "Digital multimeter", "Insulated gloves"],
+      "steps": [
+        { "id": "cover", "safety": true, "en": "Cover the modules or work at dawn/dusk — PV modules are live whenever light falls on them.", "hi": "मॉड्यूल ढकें या सुबह/शाम काम करें — रोशनी पड़ते ही PV मॉड्यूल में करंट रहता है।", "or": "ମଡ୍ୟୁଲ ଢାଙ୍କନ୍ତୁ — ଆଲୁଅରେ PV ମଡ୍ୟୁଲରେ କରେଣ୍ଟ ଥାଏ।" },
+        { "id": "gloves", "safety": true, "en": "Wear insulated gloves; keep the DC isolator OFF.", "hi": "इंसुलेटेड दस्ताने पहनें; DC आइसोलेटर बंद रखें।", "or": "ଇନସୁଲେଟେଡ୍ ଗ୍ଲୋଭସ ପିନ୍ଧନ୍ତୁ; DC ଆଇସୋଲେଟର ବନ୍ଦ ରଖନ୍ତୁ।" },
+        { "id": "strip", "safety": false, "en": "Strip 7–8 mm of insulation without nicking the strands.", "hi": "तारों को काटे बिना 7–8 मिमी इंसुलेशन छीलें।", "or": "7–8 ମିମି ଇନସୁଲେସନ୍ ଛିଲନ୍ତୁ।" },
+        { "id": "crimp", "safety": false, "en": "Crimp the pin with the MC4 crimper and give a firm pull test.", "hi": "MC4 क्रिम्पर से पिन क्रिम्प करें और खींचकर जाँचें।", "or": "MC4 କ୍ରିମ୍ପରରେ ପିନ୍ କ୍ରିମ୍ପ କରି ଟାଣି ଯାଞ୍ଚ କରନ୍ତୁ।" },
+        { "id": "assemble", "safety": false, "en": "Push the pin into the housing until it clicks; tighten the gland nut with the spanner.", "hi": "पिन को हाउसिंग में 'क्लिक' तक धकेलें; स्पैनर से ग्लैंड नट कसें।", "or": "ପିନ୍ 'କ୍ଲିକ୍' ପର୍ଯ୍ୟନ୍ତ ଠେଲନ୍ତୁ; ନଟ୍ କସନ୍ତୁ।" },
+        { "id": "polarity", "safety": true, "en": "Check polarity and open-circuit voltage (Voc) of the string with the multimeter before connecting to the inverter.", "hi": "इन्वर्टर से जोड़ने से पहले मल्टीमीटर से पोलैरिटी और स्ट्रिंग का Voc जाँचें।", "or": "ଇନଭର୍ଟରରେ ଯୋଡ଼ିବା ପୂର୍ବରୁ ପୋଲାରିଟି ଓ Voc ଯାଞ୍ଚ କରନ୍ତୁ।" },
+        { "id": "dress", "safety": false, "en": "Clip cables under the frame, away from sharp edges, with UV-rated ties.", "hi": "केबल को फ़्रेम के नीचे, तेज़ किनारों से दूर UV-रोधी टाई से बाँधें।", "or": "କେବୁଲ୍ ଫ୍ରେମ୍ ତଳେ UV ଟାଇରେ ବାନ୍ଧନ୍ତୁ।" }
+      ]
+    },
+    {
+      "id": "inverter_connection",
+      "jobSkill": "solar_repair",
+      "level": 2,
+      "minutes": 15,
+      "passScore": 75,
+      "title": { "en": "Inverter / pump controller connection & earthing", "hi": "इन्वर्टर / पंप कंट्रोलर कनेक्शन और अर्थिंग", "or": "ଇନଭର୍ଟର / ପମ୍ପ କଣ୍ଟ୍ରୋଲର ସଂଯୋଗ ଓ ଆର୍ଥିଂ" },
+      "tools": ["Insulated screwdrivers", "Multimeter / clamp meter", "Earthing cable", "Lock-out tag"],
+      "steps": [
+        { "id": "lockout", "safety": true, "en": "Switch off DC and AC isolators and hang a lock-out tag.", "hi": "DC और AC आइसोलेटर बंद करें और लॉक-आउट टैग लगाएं।", "or": "DC ଓ AC ଆଇସୋଲେଟର ବନ୍ଦ କରି ଲକ୍-ଆଉଟ୍ ଟ୍ୟାଗ୍ ଲଗାନ୍ତୁ।" },
+        { "id": "verify_dead", "safety": true, "en": "Verify zero voltage at the terminals with the meter.", "hi": "मीटर से टर्मिनल पर शून्य वोल्टेज की पुष्टि करें।", "or": "ମିଟରରେ ଟର୍ମିନାଲରେ ଶୂନ ଭୋଲ୍ଟେଜ୍ ନିଶ୍ଚିତ କରନ୍ତୁ।" },
+        { "id": "earth", "safety": true, "en": "Connect the frame and inverter body to the earth pit first.", "hi": "पहले फ़्रेम और इन्वर्टर बॉडी को अर्थ पिट से जोड़ें।", "or": "ପ୍ରଥମେ ଫ୍ରେମ୍ ଓ ଇନଭର୍ଟରକୁ ଆର୍ଥ ସହ ଯୋଡ଼ନ୍ତୁ।" },
+        { "id": "dc_in", "safety": false, "en": "Land PV + and – on the correct DC input terminals and torque them.", "hi": "PV + और – को सही DC इनपुट टर्मिनल पर लगाकर कसें।", "or": "PV + ଓ – ଠିକ୍ DC ଟର୍ମିନାଲରେ ଲଗାଇ କସନ୍ତୁ।" },
+        { "id": "ac_out", "safety": false, "en": "Connect the output (pump / grid) through the MCB / SPD.", "hi": "आउटपुट (पंप / ग्रिड) को MCB / SPD के ज़रिए जोड़ें।", "or": "ଆଉଟପୁଟ୍ MCB / SPD ଦେଇ ଯୋଡ଼ନ୍ତୁ।" },
+        { "id": "commission", "safety": false, "en": "Remove the tag, switch on DC then AC, and read voltage/current on the display.", "hi": "टैग हटाएं, पहले DC फिर AC चालू करें और डिस्प्ले पर वोल्टेज/करंट पढ़ें।", "or": "ଟ୍ୟାଗ୍ ହଟାଇ DC ପରେ AC ଚାଲୁ କରି ଡିସପ୍ଲେ ପଢ଼ନ୍ତୁ।" }
+      ]
+    },
+    {
+      "id": "pump_troubleshooting",
+      "jobSkill": "pump_repair",
+      "level": 2,
+      "minutes": 12,
+      "passScore": 70,
+      "title": { "en": "Solar pump troubleshooting (no water / low flow)", "hi": "सोलर पंप की खराबी ढूँढना (पानी नहीं / कम बहाव)", "or": "ସୋଲାର ପମ୍ପ ସମସ୍ୟା (ପାଣି ନାହିଁ / କମ୍ ପ୍ରବାହ)" },
+      "tools": ["Multimeter", "Clamp meter", "Spanner set", "Gloves"],
+      "steps": [
+        { "id": "sun", "safety": false, "en": "Check there is enough sun (> 300 W/m²) and the panels are clean and unshaded.", "hi": "जाँचें कि धूप पर्याप्त है और पैनल साफ़ व छाया-रहित हैं।", "or": "ପର୍ଯ୍ୟାପ୍ତ ଖରା ଓ ସଫା ପ୍ୟାନେଲ ଯାଞ୍ଚ କରନ୍ତୁ।" },
+        { "id": "controller", "safety": false, "en": "Read the controller fault code / LED and note it.", "hi": "कंट्रोलर का फ़ॉल्ट कोड / LED पढ़ें और लिखें।", "or": "କଣ୍ଟ୍ରୋଲର ଫଲ୍ଟ କୋଡ୍ ପଢ଼ନ୍ତୁ।" },
+        { "id": "isolate", "safety": true, "en": "Isolate DC before opening any junction box.", "hi": "किसी भी जंक्शन बॉक्स को खोलने से पहले DC अलग करें।", "or": "ଜଙ୍କସନ୍ ବକ୍ସ ଖୋଲିବା ପୂର୍ବରୁ DC ବନ୍ଦ କରନ୍ତୁ।" },
+        { "id": "dc_voltage", "safety": false, "en": "Measure array voltage at the controller input against the rated value.", "hi": "कंट्रोलर इनपुट पर ऐरे वोल्टेज मापें और रेटेड मान से मिलाएं।", "or": "କଣ୍ଟ୍ରୋଲର ଇନପୁଟରେ ଭୋଲ୍ଟେଜ୍ ମାପନ୍ତୁ।" },
+        { "id": "dry_run", "safety": false, "en": "Check the water level / dry-run sensor and the foot valve or suction for air leaks.", "hi": "पानी का स्तर / ड्राई-रन सेंसर और फ़ुट वाल्व या सक्शन में हवा का रिसाव जाँचें।", "or": "ପାଣି ସ୍ତର, ଡ୍ରାଇ-ରନ୍ ସେନ୍ସର ଓ ଫୁଟ୍ ଭାଲ୍ଭ ଯାଞ୍ଚ କରନ୍ତୁ।" },
+        { "id": "record", "safety": false, "en": "Restart, measure flow (bucket & stopwatch) and record the result for the farmer.", "hi": "दोबारा चालू करें, बहाव मापें (बाल्टी और स्टॉपवॉच) और किसान के लिए लिखें।", "or": "ପୁନଃ ଚାଲୁ କରି ପ୍ରବାହ ମାପି ଲେଖନ୍ତୁ।" }
+      ]
+    },
+    {
+      "id": "sensor_calibration",
+      "jobSkill": "sensor_install",
+      "level": 2,
+      "minutes": 12,
+      "passScore": 70,
+      "title": { "en": "Soil-moisture sensor install & calibration", "hi": "मिट्टी नमी सेंसर लगाना और कैलिब्रेशन", "or": "ମାଟି ଆର୍ଦ୍ରତା ସେନ୍ସର ଲଗାଇବା ଓ କ୍ୟାଲିବ୍ରେସନ୍" },
+      "tools": ["Soil probe", "Auger", "Bucket of field soil", "AgroVolt app (device key)"],
+      "steps": [
+        { "id": "spot", "safety": false, "en": "Pick a representative spot in the root zone, away from the drip emitter.", "hi": "जड़ क्षेत्र में ड्रिप से दूर एक प्रतिनिधि जगह चुनें।", "or": "ମୂଳ ଅଞ୍ଚଳରେ ଡ୍ରିପ୍ ଠାରୁ ଦୂର ସ୍ଥାନ ବାଛନ୍ତୁ।" },
+        { "id": "insert", "safety": false, "en": "Insert the probe vertically to 15–20 cm with full soil contact (no air gaps).", "hi": "प्रोब को 15–20 सेमी तक सीधा डालें, मिट्टी से पूरा संपर्क रहे।", "or": "ପ୍ରୋବ୍ 15–20 ସେମି ସିଧା ପୋତନ୍ତୁ।" },
+        { "id": "dry_point", "safety": false, "en": "Record the reading in air-dry soil (0 %) …", "hi": "सूखी मिट्टी में रीडिंग लें (0 %) …", "or": "ଶୁଖିଲା ମାଟିରେ ରିଡିଂ ନିଅନ୍ତୁ …" },
+        { "id": "wet_point", "safety": false, "en": "… and in saturated soil, then enter both in the app.", "hi": "… और भीगी मिट्टी में, फिर दोनों ऐप में दर्ज करें।", "or": "… ଓ ଓଦା ମାଟିରେ, ପରେ ଆପରେ ଦିଅନ୍ତୁ।" },
+        { "id": "connect", "safety": false, "en": "Add the device in Settings → Field sensors and confirm the first reading arrives.", "hi": "सेटिंग्स → फ़ील्ड सेंसर में डिवाइस जोड़ें और पहली रीडिंग आने की पुष्टि करें।", "or": "ସେଟିଂସ → ଫିଲ୍ଡ ସେନ୍ସରରେ ଡିଭାଇସ୍ ଯୋଡ଼ନ୍ତୁ।" }
+      ]
+    },
+    {
+      "id": "vernier_caliper",
+      "jobSkill": "machining",
+      "level": 1,
+      "minutes": 6,
+      "passScore": 70,
+      "title": { "en": "Reading a vernier caliper", "hi": "वर्नियर कैलिपर पढ़ना", "or": "ଭର୍ନିୟର କ୍ୟାଲିପର ପଢ଼ିବା" },
+      "tools": ["Vernier caliper (0.02 mm)", "Test piece", "Clean cloth"],
+      "steps": [
+        { "id": "zero", "safety": false, "en": "Clean the jaws, close them and check the zero error.", "hi": "जबड़े साफ़ करें, बंद करें और ज़ीरो एरर जाँचें।", "or": "ଜବଡ଼ା ସଫା କରି ଜିରୋ ଏରର୍ ଯାଞ୍ଚ କରନ୍ତୁ।" },
+        { "id": "grip", "safety": false, "en": "Hold the part square between the jaws with light, even pressure.", "hi": "भाग को जबड़ों के बीच सीधा, हल्के दबाव से पकड़ें।", "or": "ଅଂଶକୁ ଜବଡ଼ା ମଧ୍ୟରେ ସିଧା ଧରନ୍ତୁ।" },
+        { "id": "main", "safety": false, "en": "Read the main scale just before the vernier zero.", "hi": "वर्नियर शून्य से ठीक पहले मुख्य स्केल पढ़ें।", "or": "ଭର୍ନିୟର ଶୂନ ପୂର୍ବରୁ ମୁଖ୍ୟ ସ୍କେଲ୍ ପଢ଼ନ୍ତୁ।" },
+        { "id": "vernier", "safety": false, "en": "Find the vernier line that aligns and add (line × least count).", "hi": "मेल खाती वर्नियर रेखा ढूँढें और (रेखा × अल्पतमांक) जोड़ें।", "or": "ମେଳ ଖାଉଥିବା ରେଖା × ଲିଷ୍ଟ କାଉଣ୍ଟ ଯୋଡ଼ନ୍ତୁ।" },
+        { "id": "say", "safety": false, "en": "Say the final reading aloud with units (e.g. 24.36 mm).", "hi": "अंतिम माप इकाई सहित बोलें (जैसे 24.36 मिमी)।", "or": "ଶେଷ ମାପ ଏକକ ସହ କୁହନ୍ତୁ।" }
+      ]
+    },
+    {
+      "id": "cnc_safety",
+      "jobSkill": "machining",
+      "level": 2,
+      "minutes": 10,
+      "passScore": 80,
+      "title": { "en": "CNC / lathe machine safety start-up", "hi": "CNC / लेथ मशीन सुरक्षित शुरुआत", "or": "CNC / ଲେଥ୍ ମେସିନ୍ ସୁରକ୍ଷିତ ଆରମ୍ଭ" },
+      "tools": ["Safety glasses", "Fitted clothing", "Chip brush", "Machine manual"],
+      "steps": [
+        { "id": "ppe", "safety": true, "en": "Wear safety glasses; no gloves near rotating parts, no loose sleeves or jewellery, tie long hair.", "hi": "सुरक्षा चश्मा पहनें; घूमते हिस्सों के पास दस्ताने नहीं, ढीली आस्तीन या गहने नहीं, लंबे बाल बाँधें।", "or": "ସୁରକ୍ଷା ଚଷମା ପିନ୍ଧନ୍ତୁ; ଘୂରୁଥିବା ଅଂଶ ପାଖରେ ଗ୍ଲୋଭସ ନୁହେଁ।" },
+        { "id": "guards", "safety": true, "en": "Check guards and door interlock are in place; test the emergency stop.", "hi": "गार्ड और डोर इंटरलॉक जाँचें; इमरजेंसी स्टॉप परखें।", "or": "ଗାର୍ଡ ଓ ଇମର୍ଜେନ୍ସି ଷ୍ଟପ୍ ଯାଞ୍ଚ କରନ୍ତୁ।" },
+        { "id": "workholding", "safety": true, "en": "Clamp the job firmly; remove the chuck key before starting.", "hi": "जॉब को मज़बूती से कसें; चालू करने से पहले चक की निकालें।", "or": "କାମ ଦୃଢ଼ ବାନ୍ଧନ୍ତୁ; ଚକ୍ ଚାବି ବାହାର କରନ୍ତୁ।" },
+        { "id": "dry_run", "safety": false, "en": "Run the program in single-block / dry-run mode with feed override low.", "hi": "प्रोग्राम को सिंगल-ब्लॉक / ड्राई-रन मोड में कम फ़ीड पर चलाएं।", "or": "ପ୍ରୋଗ୍ରାମ୍ ଡ୍ରାଇ-ରନ୍ ମୋଡରେ ଚଲାନ୍ତୁ।" },
+        { "id": "chips", "safety": true, "en": "Clear chips only with a brush after the spindle stops — never by hand.", "hi": "स्पिंडल रुकने के बाद ही ब्रश से चिप्स हटाएं — हाथ से कभी नहीं।", "or": "ସ୍ପିଣ୍ଡଲ୍ ବନ୍ଦ ପରେ ବ୍ରସ୍‌ରେ ଚିପ୍ସ ହଟାନ୍ତୁ।" }
+      ]
+    },
+    {
+      "id": "ppe_check",
+      "jobSkill": "general_safety",
+      "level": 1,
+      "minutes": 4,
+      "passScore": 80,
+      "title": { "en": "Electrical PPE check before field work", "hi": "फ़ील्ड काम से पहले बिजली सुरक्षा उपकरण (PPE) जाँच", "or": "ଫିଲ୍ଡ କାମ ପୂର୍ବରୁ ବିଦ୍ୟୁତ PPE ଯାଞ୍ଚ" },
+      "tools": ["Helmet", "Insulated gloves", "Safety shoes", "Reflective vest", "Tester"],
+      "steps": [
+        { "id": "helmet", "safety": true, "en": "Show the helmet and fasten the chin strap.", "hi": "हेलमेट दिखाएं और ठुड्डी का पट्टा बाँधें।", "or": "ହେଲମେଟ୍ ଦେଖାଇ ପଟି ବାନ୍ଧନ୍ତୁ।" },
+        { "id": "gloves", "safety": true, "en": "Inflate-test the insulated gloves for pinholes, then wear them.", "hi": "इंसुलेटेड दस्तानों में हवा भरकर छेद जाँचें, फिर पहनें।", "or": "ଗ୍ଲୋଭସରେ ପବନ ଭରି ଛିଦ୍ର ଯାଞ୍ଚ କରନ୍ତୁ।" },
+        { "id": "shoes", "safety": true, "en": "Show insulated safety shoes and the reflective vest.", "hi": "इंसुलेटेड सुरक्षा जूते और चमकीली जैकेट दिखाएं।", "or": "ସୁରକ୍ଷା ଜୋତା ଓ ଭେଷ୍ଟ ଦେଖାନ୍ତୁ।" },
+        { "id": "tester", "safety": true, "en": "Prove the voltage tester on a known live source before use.", "hi": "उपयोग से पहले वोल्टेज टेस्टर को किसी चालू स्रोत पर परखें।", "or": "ଟେଷ୍ଟରକୁ ଜୀବନ୍ତ ଉତ୍ସରେ ଯାଞ୍ଚ କରନ୍ତୁ।" }
+      ]
+    }
+  ],
+  "jobSkills": {
+    "panel_cleaning": { "en": "Panel cleaning", "hi": "पैनल सफ़ाई", "or": "ପ୍ୟାନେଲ ସଫା", "tracks": ["panel_cleaning"] },
+    "solar_repair": { "en": "Solar wiring / inverter repair", "hi": "सोलर वायरिंग / इन्वर्टर मरम्मत", "or": "ସୋଲାର ତାର / ଇନଭର୍ଟର ମରାମତି", "tracks": ["solar_pv_wiring", "inverter_connection"] },
+    "pump_repair": { "en": "Solar pump repair", "hi": "सोलर पंप मरम्मत", "or": "ସୋଲାର ପମ୍ପ ମରାମତି", "tracks": ["pump_troubleshooting"] },
+    "sensor_install": { "en": "Sensor install & calibration", "hi": "सेंसर लगाना और कैलिब्रेशन", "or": "ସେନ୍ସର ଲଗାଇବା", "tracks": ["sensor_calibration"] },
+    "machining": { "en": "Machining / CNC operator", "hi": "मशीनिंग / CNC ऑपरेटर", "or": "ମେସିନିଂ / CNC", "tracks": ["vernier_caliper", "cnc_safety"] },
+    "general_safety": { "en": "Electrical safety (PPE)", "hi": "बिजली सुरक्षा (PPE)", "or": "ବିଦ୍ୟୁତ ସୁରକ୍ଷା (PPE)", "tracks": ["ppe_check"] }
+  }
+}

@@ -41,7 +41,7 @@ export default function DailyFeed() {
         { icon: Sunrise, text: f.weather.text },
         f.pump && { icon: Droplets, text: f.pump.text },
         f.mandi && { icon: IndianRupee, text: f.mandi.text, href: '/market' },
-        f.soiling?.action && f.soiling.text && { icon: Sparkles, text: f.soiling.text, href: '/scan?mode=panel' },
+        f.soiling?.action && f.soiling.text && { icon: Sparkles, text: f.soiling.text, href: '/kaushal/book?skill=panel_cleaning&source=soiling_alert' },
     ].filter(Boolean) as { icon: typeof Sunrise; text: string; href?: string }[];
 
     return (

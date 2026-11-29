@@ -5,7 +5,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
     LayoutDashboard, Wheat, Zap, BarChart3, Leaf, ScanLine, IndianRupee, FileText, Landmark, Settings, Radar, Building2,
-    Calculator, FolderLock, Aperture, Scale, Factory, GraduationCap, Handshake, ShieldCheck, Briefcase, Store, Plug, CloudLightning, Stamp,
+    Calculator, FolderLock, Aperture, Scale, Wrench, Factory, GraduationCap, Handshake, ShieldCheck, Briefcase, Store, Plug, CloudLightning, Stamp,
 } from 'lucide-react';
 
 export type Role = 'farmer' | 'epc' | 'fpo' | 'csc' | 'msme' | 'technician' | 'admin';
@@ -61,7 +61,10 @@ export const NAV: NavGroup[] = [
         ],
     },
     {
-        id: 'earn', label: 'navg.earn', items: [],
+        id: 'earn', label: 'navg.earn', items: [
+            { href: '/kaushal/book', icon: Wrench, label: 'nav.book', short: 'nav.bookShort', roles: ['farmer', 'msme', 'fpo', 'csc', 'epc', 'admin'] },
+            { href: '/hire', icon: Briefcase, label: 'nav.hire', short: 'nav.hireShort', roles: ['msme', 'epc', 'fpo', 'csc', 'admin'] },
+        ],
     },
     {
         id: 'community', label: 'navg.community', items: [

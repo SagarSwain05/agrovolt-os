@@ -103,7 +103,7 @@ async function build(user, lang) {
     const actions = renderActions(ctx.actions || [], lang).slice(0, 4);
     const tasks = [
         ...(pump?.run ? [{ id: 'pump', text: pump.text, href: '/dashboard' }] : []),
-        ...(soil?.action ? [{ id: 'soiling', text: soil.text, href: '/scan?mode=panel' }] : []),
+        ...(soil?.action ? [{ id: 'soiling', text: soil.text, href: '/kaushal/book?skill=panel_cleaning&source=soiling_alert' }] : []),
         ...actions.map((a, i) => ({ id: `act${i}`, text: a.text, level: a.level })),
     ].slice(0, 5);
     const brief = [i18n.t(lang, 'feed_greeting', { name: (user.name || '').split(' ')[0] }), weatherCard.text, pump?.text, mandi?.text, soil?.text, ...(actions.slice(0, 1).map((a) => a.text))].filter(Boolean).join(' ');
