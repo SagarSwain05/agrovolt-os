@@ -34,8 +34,9 @@ exports.updateUnit = async (req, res) => {
   const unit = await unitFor(req.user);
   const b = req.body || {};
   for (const k of ["name", "sector", "cluster", "district", "state", "address", "enterpriseType"]) if (b[k] !== undefined) unit[k] = String(b[k]).slice(0, 120) || undefined;
-  for (const k of ["employees", "sanctionedLoadKw", "monthlyKwh", "tariffPerKwh", "solarKw", "annualExportFreightInr", "brandingBudgetInr", "projectCostInr"]) if (b[k] !== undefined) unit[k] = Number(b[k]) >= 0 ? Number(b[k]) : undefined;
+  for (const k of ["employees", "sanctionedLoadKw", "monthlyKwh", "tariffPerKwh", "solarKw", "annualExportFreightInr", "brandingBudgetInr", "projectCostInr", "efciInr", "termLoanInr", "infraCostInr"]) if (b[k] !== undefined) unit[k] = Number(b[k]) >= 0 ? Number(b[k]) : undefined;
   for (const k of ["newUnit", "exporter"]) if (b[k] !== undefined) unit[k] = !!b[k];
+  if (["general", "women", "scst"].includes(b.ownerCategory)) unit.ownerCategory = b.ownerCategory;
   if (b.gstin !== undefined) {
     const g = String(b.gstin).toUpperCase().replace(/\s/g, "");
     if (g && !require("../services/docEngine").RE.gstin.test(g)) return res.status(400).json({ success: false, message: "GSTIN format looks wrong" });

@@ -24,6 +24,10 @@ const MsmeUnitSchema = new mongoose.Schema(
     annualExportFreightInr: Number,
     brandingBudgetInr: Number,
     projectCostInr: Number,
+    efciInr: Number,          // Eligible Fixed Capital Investment (plant & machinery, building) — excludes land & working capital
+    termLoanInr: Number,
+    infraCostInr: Number,
+    ownerCategory: { type: String, enum: ["general", "women", "scst"], default: "general" },
     autoFilledFrom: [String],
   },
   { timestamps: true }

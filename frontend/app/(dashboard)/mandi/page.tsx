@@ -1,5 +1,6 @@
 'use client';
 
+import IntegrationBadge from '@/components/IntegrationBadge';
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -145,6 +146,7 @@ function MandiPage() {
 
                 {tab === 'prices' && (
                     <div className="card">
+                        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.25rem' }}><IntegrationBadge k="arrivals" /></div>
                         {prices.map((p) => (
                             <div key={p.mandi} style={row}>
                                 <MapPin size={15} color="var(--color-green-700)" />
@@ -258,6 +260,7 @@ function MandiPage() {
                                 loadLots();
                             }}><Plus size={14} /> {t('mandi.newLot', { qty, crop: t('crop.' + crop) })}</button>
                             <a href="https://enam.gov.in/web/" target="_blank" rel="noreferrer" style={{ fontSize: '0.8125rem', color: 'var(--color-green-700)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>e-NAM <ExternalLink size={13} /></a>
+                            <IntegrationBadge k="enam" />
                         </div>
                         {!lots.length && <div style={{ fontSize: '0.8125rem', color: 'var(--color-gray-500)' }}>{t('common.none')}</div>}
                         {lots.map((l) => (

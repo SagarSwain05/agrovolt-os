@@ -38,19 +38,31 @@ test('subsidy matcher: MP MSME Policy schemes with ₹ estimates, ODOP and missi
     assert.equal(r.body.data.odop, 'Namkeen');
     assert.equal(s.mp_msme_energy_audit.status, 'eligible');
     assert.equal(s.mp_msme_energy_audit.estimatedInr, 30000, '50 % of a 40 kW audit (₹60k)');
-    assert.equal(s.mp_msme_zld.status, 'eligible');
-    assert.equal(s.mp_msme_zld.estimatedInr, 250000, '50 % of ₹5 lakh pollution-control equipment');
+    assert.equal(s.mp_msme_green.status, 'eligible');
+    assert.equal(s.mp_msme_green.estimatedInr, 250000, '50 % of ₹5 lakh ETP / pollution-control equipment');
+    assert.equal(s.mp_msme_green.capInr, 25000000);
+    assert.equal(s.mp_msme_capital.status, 'needs_info', 'needs EFCI');
+    assert.match(s.mp_msme_capital.note, /verify on official state portal/);
+    assert.equal(s.mp_msme_infra.capInr, 30000000);
     assert.equal(s.mp_msme_odop_branding.status, 'needs_info', 'needs a branding budget');
     assert.equal(s.mp_msme_export_freight.status, 'needs_info', 'needs IEC / exporter');
     assert.equal(s.pmegp.status, 'not_eligible', 'existing unit');
     assert.ok(s.mp_msme_solar.extra.suggestedKw > 0);
     assert.ok(r.body.data.totalEligibleInr >= 280000);
+    // Women / SC-ST entrepreneurs get the higher capital-subsidy rate; interest subsidy shows a 2–7 % range
+    await h.call('PUT', '/api/udyog/unit', { token: msme.token, body: { efciInr: 10000000, ownerCategory: 'women', termLoanInr: 5000000 } });
+    const r2 = await h.call('GET', '/api/udyog/subsidies', { token: msme.token });
+    const s2 = Object.fromEntries(r2.body.data.schemes.map((x) => [x.id, x]));
+    assert.equal(s2.mp_msme_capital.pct, 48);
+    assert.equal(s2.mp_msme_capital.estimatedInr, 4800000);
+    assert.equal(s2.mp_msme_interest.estimatedInr, Math.round(5000000 * 0.02 * 0.55 * 7));
+    assert.equal(s2.mp_msme_interest.estimatedMaxInr, Math.round(5000000 * 0.07 * 0.55 * 7));
 });
 
 test('claim packet: issued with document hashes and verifiable', async () => {
     const no = await h.call('POST', '/api/udyog/claims/pmegp', { token: msme.token });
     assert.equal(no.status, 400);
-    const c = await h.call('POST', '/api/udyog/claims/mp_msme_zld', { token: msme.token });
+    const c = await h.call('POST', '/api/udyog/claims/mp_msme_green', { token: msme.token });
     assert.equal(c.status, 201);
     assert.match(c.body.data.code, /^AV-CL-/);
     const v = await h.call('GET', `/api/verify/${c.body.data.code}`);

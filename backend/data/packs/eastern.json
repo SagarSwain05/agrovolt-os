@@ -219,5 +219,16 @@
       "Kandhamal": "Turmeric",
       "Khordha": "Cashew"
     }
+  },
+  "solarCapex": {
+    "pumpByHp": {
+      "1": 95000,
+      "2": 145000,
+      "3": 185000,
+      "5": 275000,
+      "7.5": 375000,
+      "10": 490000
+    },
+    "source": "MNRE benchmark costs & Odisha Soura Jalanidhi quotes (indicative)"
   }
 }

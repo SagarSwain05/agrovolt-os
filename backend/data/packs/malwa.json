@@ -126,7 +126,7 @@
           "all"
         ],
         "pumpRequired": false,
-        "notes": "Farmers with temporary/permanent agri connection or diesel pump; one pump per farmer"
+        "notes": "Phase 1 prioritises farmers with no electricity connection or a temporary agricultural connection (3 HP temporary → up to 5 HP solar; 5 HP temporary → up to 7.5 HP solar)."
       },
       "documents": [
         "Aadhaar",
@@ -134,13 +134,26 @@
         "Bank passbook",
         "Samagra ID",
         "Mobile number",
-        "Existing pump/connection details"
+        "Existing / temporary connection details",
+        "Registration fee receipt (₹5,000)"
       ],
-      "url": "https://mpuvnl.mp.gov.in",
-      "note": "Up to 90 % subsidy as announced by the MP government (2025). Confirm the current share on the MPUVNL portal.",
+      "url": "https://cmsolarpump.mp.gov.in",
+      "note": "Up to 90 % subsidy (10 % farmer share) on 3, 5 and 7.5 HP solar pumps. Registration fee ₹5,000 on cmsolarpump.mp.gov.in, refunded if the site is not approved. 5 years free maintenance included. Indicative figures — verify on official state portal.",
       "states": [
         "Madhya Pradesh"
-      ]
+      ],
+      "allowedHp": [
+        3,
+        5,
+        7.5
+      ],
+      "registrationFeeInr": 5000,
+      "registrationFeeRefundable": true,
+      "warrantyYears": 5,
+      "upsizeFromTemporary": {
+        "3": 5,
+        "5": 7.5
+      }
     },
     {
       "id": "pmkusum_b",
@@ -730,6 +743,131 @@
     },
     "schemes": [
       {
+        "id": "mp_msme_capital",
+        "name": {
+          "en": "MP MSME Policy 2025 — Capital subsidy (IPA)",
+          "hi": "म.प्र. एमएसएमई नीति 2025 — पूंजी अनुदान (IPA)",
+          "or": "ମ.ପ୍ର. MSME ନୀତି 2025 — ପୁଞ୍ଜି ଅନୁଦାନ (IPA)"
+        },
+        "pct": 40,
+        "pctPriority": 48,
+        "capInr": null,
+        "basis": "efci",
+        "requires": [
+          "udyam"
+        ],
+        "sectors": [
+          "all"
+        ],
+        "note": "Up to 40 % of Eligible Fixed Capital Investment (EFCI) for general units, up to 48 % for women and SC/ST entrepreneurs. Land and working capital are excluded from EFCI. Indicative figures — verify on official state portal.",
+        "states": [
+          "Madhya Pradesh"
+        ],
+        "agency": "MSME Dept, Govt. of MP"
+      },
+      {
+        "id": "mp_msme_green",
+        "name": {
+          "en": "MP MSME Policy 2025 — Green industrialisation (ETP / STP)",
+          "hi": "म.प्र. एमएसएमई नीति 2025 — हरित औद्योगीकरण (ETP / STP)",
+          "or": "ମ.ପ୍ର. MSME ନୀତି 2025 — ସବୁଜ ଶିଳ୍ପାୟନ (ETP / STP)"
+        },
+        "pct": 50,
+        "capInr": 25000000,
+        "basis": "pollution_equipment_cost",
+        "requires": [
+          "udyam",
+          "machinery_invoice"
+        ],
+        "sectors": [
+          "pharma",
+          "namkeen_food",
+          "garments",
+          "handloom",
+          "engineering",
+          "auto_components",
+          "plastics",
+          "food_processing",
+          "dal_mill",
+          "spice_processing",
+          "packaging"
+        ],
+        "note": "50 % of ETP / STP / pollution-control investment, up to ₹2.5 crore. Indicative figures — verify on official state portal.",
+        "states": [
+          "Madhya Pradesh"
+        ],
+        "agency": "MSME Dept, Govt. of MP"
+      },
+      {
+        "id": "mp_msme_export_freight",
+        "name": {
+          "en": "MP MSME Policy 2025 — Export freight assistance",
+          "hi": "म.प्र. एमएसएमई नीति 2025 — निर्यात भाड़ा सहायता",
+          "or": "ମ.ପ୍ର. MSME ନୀତି 2025 — ରପ୍ତାନି ଭଡ଼ା ସହାୟତା"
+        },
+        "pct": 50,
+        "capInr": null,
+        "basis": "export_freight_cost",
+        "requires": [
+          "udyam",
+          "iec"
+        ],
+        "sectors": [
+          "all"
+        ],
+        "note": "50 % of inland freight from the unit to the port / air cargo complex. Indicative figures — verify on official state portal.",
+        "states": [
+          "Madhya Pradesh"
+        ],
+        "agency": "MSME Dept, Govt. of MP"
+      },
+      {
+        "id": "mp_msme_interest",
+        "name": {
+          "en": "MP MSME Policy 2025 — Interest subsidy on term loans",
+          "hi": "म.प्र. एमएसएमई नीति 2025 — सावधि ऋण पर ब्याज अनुदान",
+          "or": "ମ.ପ୍ର. MSME ନୀତି 2025 — ଋଣ ସୁଧ ଅନୁଦାନ"
+        },
+        "pct": 2,
+        "pctMax": 7,
+        "years": 7,
+        "capInr": null,
+        "basis": "term_loan",
+        "requires": [
+          "udyam"
+        ],
+        "sectors": [
+          "all"
+        ],
+        "note": "2 %–7 % interest subsidy on term loans for 7 years (rate depends on unit category). Indicative figures — verify on official state portal.",
+        "states": [
+          "Madhya Pradesh"
+        ],
+        "agency": "MSME Dept, Govt. of MP"
+      },
+      {
+        "id": "mp_msme_infra",
+        "name": {
+          "en": "MP MSME Policy 2025 — Infrastructure development",
+          "hi": "म.प्र. एमएसएमई नीति 2025 — अधोसंरचना विकास",
+          "or": "ମ.ପ୍ର. MSME ନୀତି 2025 — ଭିତ୍ତିଭୂମି ବିକାଶ"
+        },
+        "pct": 50,
+        "capInr": 30000000,
+        "basis": "infrastructure_cost",
+        "requires": [
+          "udyam"
+        ],
+        "sectors": [
+          "all"
+        ],
+        "note": "50 % of infrastructure development cost (roads, power, water to the unit), up to ₹3 crore. Indicative figures — verify on official state portal.",
+        "states": [
+          "Madhya Pradesh"
+        ],
+        "agency": "MSME Dept, Govt. of MP"
+      },
+      {
         "id": "mp_msme_energy_audit",
         "name": {
           "en": "MP MSME Policy 2025 — Energy audit reimbursement",
@@ -747,57 +885,7 @@
           "all"
         ],
         "agency": "MSME Dept, Govt. of MP",
-        "note": "50 % of audit cost (per policy summary; verify cap with the department)",
-        "states": [
-          "Madhya Pradesh"
-        ]
-      },
-      {
-        "id": "mp_msme_zld",
-        "name": {
-          "en": "MP MSME Policy 2025 — ZLD / pollution control equipment",
-          "hi": "म.प्र. एमएसएमई नीति 2025 — ZLD / प्रदूषण नियंत्रण उपकरण",
-          "or": "ମ.ପ୍ର. MSME ନୀତି 2025 — ZLD / ପ୍ରଦୂଷଣ ନିୟନ୍ତ୍ରଣ"
-        },
-        "pct": 50,
-        "capInr": 5000000,
-        "basis": "pollution_equipment_cost",
-        "requires": [
-          "udyam",
-          "machinery_invoice"
-        ],
-        "sectors": [
-          "pharma",
-          "namkeen_food",
-          "garments",
-          "handloom",
-          "engineering",
-          "auto_components",
-          "plastics"
-        ],
-        "agency": "MSME Dept, Govt. of MP",
-        "states": [
-          "Madhya Pradesh"
-        ]
-      },
-      {
-        "id": "mp_msme_export_freight",
-        "name": {
-          "en": "MP MSME Policy 2025 — Export freight assistance",
-          "hi": "म.प्र. एमएसएमई नीति 2025 — निर्यात भाड़ा सहायता",
-          "or": "ମ.ପ୍ର. MSME ନୀତି 2025 — ରପ୍ତାନି ଭଡ଼ା ସହାୟତା"
-        },
-        "pct": 50,
-        "capInr": 2000000,
-        "basis": "export_freight_cost",
-        "requires": [
-          "udyam",
-          "iec"
-        ],
-        "sectors": [
-          "all"
-        ],
-        "agency": "MSME Dept, Govt. of MP",
+        "note": "50 % of audit cost (per policy summary; verify cap with the department). Indicative figures — verify on official state portal.",
         "states": [
           "Madhya Pradesh"
         ]
@@ -822,7 +910,8 @@
         "agency": "MSME Dept, Govt. of MP",
         "states": [
           "Madhya Pradesh"
-        ]
+        ],
+        "note": "Indicative figures — verify on official state portal."
       },
       {
         "id": "mp_msme_solar",
@@ -844,7 +933,8 @@
         "agency": "MSME Dept / MPUVNL",
         "states": [
           "Madhya Pradesh"
-        ]
+        ],
+        "note": "Indicative figures — verify on official state portal."
       },
       {
         "id": "pmegp",
@@ -903,7 +993,8 @@
         "agency": "CGTMSE (central)",
         "note": "Loan guarantee up to ₹5 crore — not a cash subsidy"
       }
-    ]
+    ],
+    "policySource": "MP MSME Development Policy 2025 (fact-checked Nov 2026) — Indicative figures — verify on official state portal"
   },
   "grainSpecs": {
     "source": "FCI / AGMARK FAQ norms (indicative)",
@@ -1013,5 +1104,6 @@
     "gridKgPerKwh": 0.82,
     "dieselKgPerLitre": 2.68,
     "dieselPumpLitresPerKwhHydraulic": 0.95
-  }
+  },
+  "indicativeLabel": "Indicative figures — verify on official state portal"
 }

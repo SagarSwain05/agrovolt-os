@@ -9,8 +9,8 @@ import { udyogAPI, downloadFile, apiError } from '@/lib/api';
 import { speak } from '@/lib/speech';
 import { Factory, Landmark, FileDown, ShieldCheck, RefreshCw, ScanLine, Receipt, Plug, Stamp, Briefcase, FolderLock, Loader2, Volume2, CheckCircle2, HelpCircle, XCircle, Sparkles } from 'lucide-react';
 
-interface Unit { name?: string; udyamNumber?: string; enterpriseType?: string; sector: string; cluster?: string; district?: string; state?: string; gstin?: string; iec?: string; newUnit: boolean; exporter: boolean; employees?: number; sanctionedLoadKw?: number; monthlyKwh?: number; tariffPerKwh?: number; solarKw?: number; annualExportFreightInr?: number; brandingBudgetInr?: number; projectCostInr?: number; autoFilledFrom: string[] }
-interface Scheme { id: string; name: { en: string; hi: string; or: string }; agency: string; pct: number; capInr: number; basis: string; basisInr: number | null; estimatedInr: number | null; status: 'eligible' | 'needs_info' | 'not_eligible'; reasons: string[]; missingDocs: string[]; note?: string; extra?: { suggestedKw: number; annualSavingInr: number } }
+interface Unit { name?: string; udyamNumber?: string; enterpriseType?: string; sector: string; cluster?: string; district?: string; state?: string; gstin?: string; iec?: string; newUnit: boolean; exporter: boolean; employees?: number; sanctionedLoadKw?: number; monthlyKwh?: number; tariffPerKwh?: number; solarKw?: number; annualExportFreightInr?: number; brandingBudgetInr?: number; projectCostInr?: number; efciInr?: number; termLoanInr?: number; infraCostInr?: number; ownerCategory?: string; autoFilledFrom: string[] }
+interface Scheme { id: string; name: { en: string; hi: string; or: string }; agency: string; pct: number; capInr: number; basis: string; basisInr: number | null; estimatedInr: number | null; estimatedMaxInr?: number | null; pctMax?: number; years?: number; status: 'eligible' | 'needs_info' | 'not_eligible'; reasons: string[]; missingDocs: string[]; note?: string; extra?: { suggestedKw: number; annualSavingInr: number } }
 interface Claim { id: string; code: string; scheme: { en: string }; estimatedInr: number; createdAt: string }
 const SECTORS = ['namkeen_food', 'garments', 'handloom', 'auto_components', 'pharma', 'engineering', 'plastics', 'packaging', 'dal_mill', 'spice_processing', 'cold_storage', 'food_processing', 'other'];
 
@@ -84,17 +84,19 @@ export default function UdyogPage() {
                                 {icon(s.status)}
                                 <div style={{ flex: 1, minWidth: 0 }}>
                                     <div style={{ fontWeight: 600, fontSize: '0.8125rem' }}>{L(s.name)}</div>
-                                    <div style={{ fontSize: '0.6875rem', color: 'var(--color-gray-500)' }}>{s.agency} · {s.pct ? `${s.pct}%` : ''}{s.capInr ? ` ${t('ud.upTo')} ₹${num(s.capInr)}` : ''}</div>
+                                    <div style={{ fontSize: '0.6875rem', color: 'var(--color-gray-500)' }}>{s.agency} · {s.pct ? `${s.pct}%${s.pctMax ? `–${s.pctMax}%` : ''}` : ''}{s.years ? ` × ${s.years} ${t('feas.yr')}` : ''}{s.capInr ? ` ${t('ud.upTo')} ₹${num(s.capInr)}` : ''}</div>
+                                    {s.note && <div style={{ fontSize: '0.625rem', color: 'var(--color-gray-500)' }}>{s.note}</div>}
                                     {s.status !== 'eligible' && <div style={{ fontSize: '0.6875rem', color: s.status === 'not_eligible' ? 'var(--color-gray-500)' : 'var(--color-solar-700)' }}>{[...s.reasons.map((r) => t('ud.r.' + r.replace(/^need_/, 'need.'))), ...s.missingDocs.map((d) => t('ud.missing', { doc: t('doctype.' + (d === 'machinery_invoice' ? 'invoice' : d)) }))].join(' · ')}</div>}
                                     {s.extra && <div style={{ fontSize: '0.6875rem', color: 'var(--color-green-700)' }}>☀ {t('ud.solarHint', { kw: s.extra.suggestedKw, inr: num(s.extra.annualSavingInr) })}</div>}
                                 </div>
                                 <div style={{ textAlign: 'right' }}>
-                                    {s.estimatedInr ? <div style={{ fontWeight: 700 }}>₹{num(s.estimatedInr)}</div> : null}
+                                    {s.estimatedInr ? <div style={{ fontWeight: 700 }}>₹{num(s.estimatedInr)}{s.estimatedMaxInr ? `–${num(s.estimatedMaxInr)}` : ''}</div> : null}
                                     {s.status !== 'not_eligible' && <button className="btn-primary" style={{ ...sm, marginTop: '0.25rem' }} disabled={busy === s.id} onClick={async () => { setBusy(s.id); try { const c = await udyogAPI.claim(s.id); await downloadFile(udyogAPI.claimPdfPath(c.data.data.id), `AgroVolt-Claim-${c.data.data.code}.pdf`); load(); } catch (e) { setErr(apiError(e)); } finally { setBusy(null); } }}>{busy === s.id ? <Loader2 size={12} className="animate-spin" /> : <FileDown size={12} />} {t('ud.claim')}</button>}
                                 </div>
                             </div>
                         ))}
-                        <div style={{ fontSize: '0.6875rem', color: 'var(--color-gray-500)', marginTop: '0.5rem' }}>{t('ud.disclaimer')}</div>
+                        <div style={{ fontSize: '0.6875rem', marginTop: '0.5rem', padding: '0.4rem 0.6rem', borderRadius: 6, background: 'var(--color-solar-50)', color: 'var(--color-solar-700)', fontWeight: 600 }}>⚠ {t('common.indicative')}</div>
+                        <div style={{ fontSize: '0.6875rem', color: 'var(--color-gray-500)', marginTop: '0.25rem' }}>{t('ud.disclaimer')}</div>
                     </div>
                 )}
                 {claims.length > 0 && (
@@ -125,6 +127,8 @@ function UnitForm({ unit, t, onSave }: { unit: Unit; t: (k: string) => string; o
                 <div><label className="label">GSTIN</label><input className="input" value={f.gstin || ''} onChange={(e) => setF({ ...f, gstin: e.target.value.toUpperCase() })} /></div>
                 {n('employees', t('ud.employees'))}{n('sanctionedLoadKw', t('docf.sanctionedLoadKw'))}{n('monthlyKwh', t('ud.monthlyKwh'))}{n('solarKw', t('ud.solarKw'))}
                 {n('annualExportFreightInr', t('ud.freight'))}{n('brandingBudgetInr', t('ud.branding'))}{n('projectCostInr', t('ud.project'))}
+                {n('efciInr', t('ud.efci'))}{n('termLoanInr', t('ud.termLoan'))}{n('infraCostInr', t('ud.infra'))}
+                <div><label className="label">{t('ud.ownerCat')}</label><select className="select" value={f.ownerCategory || 'general'} onChange={(e) => setF({ ...f, ownerCategory: e.target.value })}>{['general', 'women', 'scst'].map((c) => <option key={c} value={c}>{t('ud.cat.' + c)}</option>)}</select></div>
                 <label style={{ fontSize: '0.75rem', display: 'flex', gap: '0.75rem', alignItems: 'center' }}><span><input type="checkbox" checked={!!f.newUnit} onChange={(e) => setF({ ...f, newUnit: e.target.checked })} /> {t('ud.newUnit')}</span><span><input type="checkbox" checked={!!f.exporter} onChange={(e) => setF({ ...f, exporter: e.target.checked })} /> {t('ud.exporter')}</span></label>
             </div>
             <button className="btn-primary" style={{ marginTop: '0.5rem', fontSize: '0.8125rem' }} onClick={() => onSave(f)}>{t('common.save')}</button>

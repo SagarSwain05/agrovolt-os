@@ -1,5 +1,6 @@
 'use client';
 
+import IntegrationBadge from '@/components/IntegrationBadge';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useI18n } from '@/lib/i18n';
@@ -31,7 +32,7 @@ export default function CarbonDmrv() {
         <div className="card" style={{ background: 'linear-gradient(135deg,#ecfdf5,#f0fdfa)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
                 <div>
-                    <div style={{ fontSize: '0.6875rem', fontWeight: 700, color: 'var(--color-green-700)', textTransform: 'uppercase', letterSpacing: '0.06em' }}><Leaf size={12} /> {t('dmrv.title')}</div>
+                    <div style={{ fontSize: '0.6875rem', fontWeight: 700, color: 'var(--color-green-700)', textTransform: 'uppercase', letterSpacing: '0.06em', display: 'flex', alignItems: 'center', gap: '0.35rem' }}><Leaf size={12} /> {t('dmrv.title')} <IntegrationBadge k="dmrv" /></div>
                     <div style={{ fontSize: '1.75rem', fontWeight: 800 }}>₹{num(w.valueInr)}</div>
                     <div style={{ fontSize: '0.75rem', color: 'var(--color-gray-600)' }}>{num(w.balanceT, 3)} tCO₂e × ₹{num(w.pricePerTInr)}/t · {t('dmrv.verifiable', { pct: w.verifiablePct })}</div>
                 </div>

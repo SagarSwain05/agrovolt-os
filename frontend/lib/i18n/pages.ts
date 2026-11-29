@@ -9,5 +9,6 @@ import { OS3 } from './os3';
 import { OS4 } from './os4';
 import { OS5 } from './os5';
 import { OS6 } from './os6';
+import { OS7 } from './os7';
 
-export const PAGES: Record<string, Triplet> = { ...P1, ...P2, ...P3, ...P4, ...OS1, ...OS2, ...OS3, ...OS4, ...OS5, ...OS6 };
+export const PAGES: Record<string, Triplet> = { ...P1, ...P2, ...P3, ...P4, ...OS1, ...OS2, ...OS3, ...OS4, ...OS5, ...OS6, ...OS7 };

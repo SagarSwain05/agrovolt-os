@@ -42,6 +42,15 @@ async function solarResource(lat, lon, tilt) {
     return out;
 }
 
+// ── Pump benchmark cost: exact HP match first, then the next size up ───────
+function pumpCost(table, hp) {
+    const exact = Object.keys(table).find((k) => Number(k) === Number(hp));
+    if (exact) return { hp: Number(exact), costInr: table[exact] };
+    const sizes = Object.keys(table).map(Number).sort((a, b) => a - b);
+    const next = sizes.find((k) => k >= hp) ?? sizes[sizes.length - 1];
+    return { hp: next, costInr: table[String(next)] };
+}
+
 // ── Finance helpers ─────────────────────────────────────────────────────────
 function emi(principal, ratePct, years) {
     if (!(principal > 0)) return 0;
@@ -202,9 +211,10 @@ async function assess(i) {
     const pumpSchemes = pack.schemes.filter((s) => s.type === 'pump' && stateOk(s)).sort((a, b) => b.subsidyPct - a.subsidyPct);
     if (pumpSchemes.length) {
         const s = pumpSchemes[0];
-        const hp = Math.min(s.maxHp || 7.5, pumpIn.hp || (acres <= 2 ? 3 : acres <= 5 ? 5 : 7.5));
-        const hpKey = Object.keys(C.pumpByHp).map(Number).sort((a, b) => a - b).find((k) => k >= hp) || 7.5;
-        const capex = C.pumpByHp[String(hpKey)];
+        let hp = Math.min(s.maxHp || 7.5, pumpIn.hp || (acres <= 2 ? 3 : acres <= 5 ? 5 : 7.5));
+        // Scheme-approved sizes only (e.g. MP: 3 / 5 / 7.5 HP) — round up to the next approved size
+        if (Array.isArray(s.allowedHp) && s.allowedHp.length) hp = [...s.allowedHp].sort((a, b) => a - b).find((x) => x >= hp) ?? Math.max(...s.allowedHp);
+        const { hp: pricedHp, costInr: capex } = pumpCost(C.pumpByHp, hp);
         const subsidy = capex * s.subsidyPct / 100;
         const farmerShare = capex - subsidy;
         const loan = s.loanPct ? Math.min(farmerShare, capex * s.loanPct / 100) : 0;
@@ -220,10 +230,11 @@ async function assess(i) {
         const cf = cashflow({ equity: farmerShare - loan, loan, annualBenefit: benefit + carbon, omPerYear: capex * 0.005, years: 20 });
         options.push({
             id: 'solar_pump', schemeId: s.id, component: s.component, title: L(s.name), agency: s.agency,
-            sizing: { pumpHp: hp, pvKw: round(hp * 1.0, 1), headM: head, flowM3PerHour: round(flow, 1), dailyWaterM3: round(flow * 6, 0) },
+            sizing: { pumpHp: hp, pricedAsHp: pricedHp, pvKw: round(hp * 1.0, 1), headM: head, flowM3PerHour: round(flow, 1), dailyWaterM3: round(flow * 6, 0) },
             capexInr: round(capex), subsidyPct: s.subsidyPct, subsidyInr: round(subsidy), farmerShareInr: round(farmerShare), loanInr: round(loan),
             annual: { dieselSavedL: round(dieselL), gridKwhSaved: round(gridKwh), savingsInr: round(benefit), carbonInr: round(carbon), co2AvoidedT: round(co2t, 2) },
-            ...cf, eligible: true, reasons: [s.note].filter(Boolean), documents: s.documents || [], url: s.url,
+            ...cf, eligible: true, reasons: [s.note, s.eligibility?.notes].filter(Boolean), documents: s.documents || [], url: s.url,
+            registrationFeeInr: s.registrationFeeInr, registrationFeeRefundable: s.registrationFeeRefundable, warrantyYears: s.warrantyYears,
             fit: pumpIn.source === 'diesel' || pumpIn.source === 'none' || !pumpIn.source ? 'best_for_diesel_or_no_pump' : 'possible',
         });
     }
@@ -321,4 +332,4 @@ async function assessFarm(farm, user, overrides = {}) {
     });
 }
 
-module.exports = { assess, assessFarm, cropWaterNeedM3, solarResource, cropPlan, washWater, relativeYield, waterSavingFraction, cashflow, pumpFlowM3h, seasonNow, emi };
+module.exports = { assess, assessFarm, pumpCost, cropWaterNeedM3, solarResource, cropPlan, washWater, relativeYield, waterSavingFraction, cashflow, pumpFlowM3h, seasonNow, emi };

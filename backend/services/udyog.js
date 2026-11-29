@@ -65,6 +65,9 @@ function match(unit, docs, pack) {
         solar_capex: solarKw >= 1 ? Math.round(solarKw * 45000) : null,
         project_cost: unit.projectCostInr || null,
         certification_cost: 50000,
+        efci: unit.efciInr || null,
+        term_loan: unit.termLoanInr || null,
+        infrastructure_cost: unit.infraCostInr || null,
         loan: null,
     };
     const out = [];
@@ -81,9 +84,17 @@ function match(unit, docs, pack) {
         if (missing.length && status === 'eligible') status = 'needs_info';
         const b = basis[s.basis];
         if (b == null && s.basis !== 'loan' && status === 'eligible') { status = 'needs_info'; reasons.push(`need_${s.basis}`); }
-        const est = b != null ? Math.min(s.capInr || Infinity, Math.round(b * s.pct / 100)) : null;
+        // Higher rate for women and SC/ST entrepreneurs where the policy provides one
+        const pct = s.pctPriority && ['women', 'scst'].includes(unit.ownerCategory) ? s.pctPriority : s.pct;
+        let est = null, estMax = null;
+        if (b != null && s.basis === 'term_loan') {
+            // Interest subsidy: rate × average outstanding (~55 % of the loan over a level repayment) × years
+            const yrs = s.years || 7;
+            est = Math.round(b * (s.pct / 100) * 0.55 * yrs);
+            estMax = Math.round(b * ((s.pctMax || s.pct) / 100) * 0.55 * yrs);
+        } else if (b != null) est = Math.min(s.capInr || Infinity, Math.round(b * pct / 100));
         out.push({
-            id: s.id, name: s.name, agency: s.agency, pct: s.pct, capInr: s.capInr, basis: s.basis, basisInr: b, estimatedInr: status === 'not_eligible' ? 0 : est, status, reasons, missingDocs: missing, note: s.note,
+            id: s.id, name: s.name, agency: s.agency, pct, pctMax: s.pctMax, years: s.years, capInr: s.capInr, basis: s.basis, basisInr: b, estimatedInr: status === 'not_eligible' ? 0 : est, estimatedMaxInr: status === 'not_eligible' ? 0 : estMax, status, reasons, missingDocs: missing, note: s.note,
             extra: s.id === 'mp_msme_solar' && solarKw >= 1 ? { suggestedKw: Math.round(solarKw * 10) / 10, annualSavingInr: Math.round(solarKw * 1450 * (unit.tariffPerKwh || 7.5)) } : undefined,
         });
     }

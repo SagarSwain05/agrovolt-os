@@ -55,6 +55,8 @@ test('feasibility: 2-acre diesel farmer in MP → 90 % MP pump scheme recommende
     assert.equal(pump.schemeId, 'mp_krishak_mitra_surya');
     assert.equal(pump.subsidyPct, 90);
     assert.equal(pump.farmerShareInr, Math.round(pump.capexInr * 0.1));
+    assert.deepEqual([pump.registrationFeeInr, pump.warrantyYears], [5000, 5]);
+    assert.ok([3, 5, 7.5].includes(pump.sizing.pumpHp), 'MP scheme sizes only');
     assert.ok(pump.annual.dieselSavedL > 300);
     assert.equal(d.recommended, 'solar_pump');
     const plant = d.options.find((o) => o.id === 'agrivoltaic_plant');
@@ -88,4 +90,13 @@ test('DPR: create → PDF → public verification by code', async () => {
     assert.equal(qr.headers.get('content-type'), 'image/png');
     const nope = await h.call('GET', '/api/verify/AV-DPR-ZZZZZZ');
     assert.equal(nope.status, 404);
+});
+
+test('pump cost: exact HP price first, then next size up (1 HP no longer priced as 2 HP)', () => {
+    const { pumpCost } = require('../services/feasibility');
+    const odisha = require('../services/packs').get('eastern').solarCapex.pumpByHp;
+    assert.deepEqual(pumpCost(odisha, 1), { hp: 1, costInr: 95000 });
+    assert.deepEqual(pumpCost(odisha, 7.5), { hp: 7.5, costInr: 375000 });
+    assert.deepEqual(pumpCost(odisha, 4), { hp: 5, costInr: 275000 });
+    assert.deepEqual(pumpCost(odisha, 15), { hp: 10, costInr: 490000 });
 });

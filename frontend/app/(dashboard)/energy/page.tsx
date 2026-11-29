@@ -1,5 +1,6 @@
 'use client';
 
+import IntegrationBadge from '@/components/IntegrationBadge';
 import React, { useCallback, useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
 import { useI18n } from '@/lib/i18n';
@@ -43,7 +44,7 @@ export default function EnergyPage() {
                     <div className="card" style={{ background: 'linear-gradient(135deg,#fffbeb,#ecfdf5)' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
                             <div>
-                                <div style={{ fontSize: '0.6875rem', fontWeight: 700, color: 'var(--color-solar-700)', textTransform: 'uppercase' }}><Plug size={12} /> {t('p2p.todayPrice')}</div>
+                                <div style={{ fontSize: '0.6875rem', fontWeight: 700, color: 'var(--color-solar-700)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '0.35rem' }}><Plug size={12} /> {t('p2p.todayPrice')} <IntegrationBadge k="p2p" /></div>
                                 <div style={{ fontSize: '1.75rem', fontWeight: 800 }}>₹{q.pricePerKwh}<span style={{ fontSize: '0.875rem', fontWeight: 500 }}>/kWh</span></div>
                                 <div style={{ fontSize: '0.75rem', color: 'var(--color-gray-600)' }}>{t('p2p.band', { min: q.band.min, max: q.band.max })} · ☀ {q.peakSunHours} h · {t('p2p.book', { s: num(q.localSupplyKwh), d: num(q.localDemandKwh) })}</div>
                             </div>

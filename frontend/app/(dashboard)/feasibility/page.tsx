@@ -1,5 +1,6 @@
 'use client';
 
+import IntegrationBadge from '@/components/IntegrationBadge';
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -20,6 +21,7 @@ interface Option {
     id: string; title: string; component: string; agency: string; schemeId: string;
     sizing: { pumpHp?: number; pvKw?: number; capacityKw?: number; headM?: number; dailyWaterM3?: number };
     capexInr: number; subsidyPct: number; subsidyInr: number; farmerShareInr: number; loanInr: number; emiInr: number;
+    registrationFeeInr?: number; warrantyYears?: number;
     annual: { savingsInr?: number; saleInr?: number; dieselSavedL?: number; energyKwh?: number; surplusKwh?: number; carbonInr?: number; co2AvoidedT?: number; cropDeltaVsOpenInr?: number };
     paybackYears: number | null; irrPct: number | null; npvInr: number; eligible: boolean | null; reasons: string[]; documents: string[]; url?: string; poolAcresNeeded?: number;
 }
@@ -109,7 +111,7 @@ function FeasibilityPage() {
                 {/* Step 1 — identity & land */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div className="card">
-                        <h2 style={h2}><IdCard size={18} /> {t('feas.step1')}</h2>
+                        <h2 style={h2}><IdCard size={18} /> {t('feas.step1')} <IntegrationBadge k="agristack" /></h2>
                         <p style={sub}>{t('feas.agristackSub')}</p>
                         <div style={{ display: 'flex', gap: '0.5rem' }}>
                             <input className="input" value={agri} onChange={(e) => setAgri(e.target.value.toUpperCase())} placeholder={t('feas.agristackPh')} />
@@ -176,7 +178,7 @@ function FeasibilityPage() {
                                     <div>
                                         <div style={{ fontSize: '0.6875rem', fontWeight: 700, color: 'var(--color-green-700)', textTransform: 'uppercase', letterSpacing: '0.06em', display: 'flex', alignItems: 'center', gap: '0.3rem' }}><Award size={13} /> {t('feas.recommended')} · {res.pack.name}</div>
                                         <div style={{ fontSize: '1.125rem', fontWeight: 700, marginTop: '0.25rem' }}>{rec.title}</div>
-                                        <div style={{ fontSize: '0.75rem', color: 'var(--color-gray-500)' }}>{rec.agency}</div>
+                                        <div style={{ fontSize: '0.75rem', color: 'var(--color-gray-500)' }}>{rec.agency} · <span style={{ color: 'var(--color-solar-700)', fontWeight: 600 }}>{t('common.indicative')}</span></div>
                                     </div>
                                     <button className="btn-secondary" onClick={say} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.8125rem' }}><Volume2 size={14} /> {t('feas.listen')}</button>
                                 </div>
@@ -209,6 +211,8 @@ function FeasibilityPage() {
                                     {o.annual.energyKwh ? <Row k={t('feas.energy')} v={`${num(o.annual.energyKwh)} kWh`} /> : null}
                                     <Row k={t('feas.yearly')} v={`₹${num(o.annual.savingsInr ?? o.annual.saleInr)}`} />
                                     <Row k={t('feas.payback')} v={o.paybackYears ? t('feas.years', { n: o.paybackYears }) : '—'} />
+                                    {o.registrationFeeInr ? <Row k={t('feas.regFee')} v={`₹${num(o.registrationFeeInr)} (${t('feas.refundable')})`} /> : null}
+                                    {o.warrantyYears ? <Row k={t('feas.warranty')} v={t('feas.years', { n: o.warrantyYears })} /> : null}
                                     <Row k="CO₂" v={`${num(o.annual.co2AvoidedT, 1)} t/${t('feas.yr')}`} />
                                     {o.reasons.filter(Boolean).map((r, i) => <div key={i} style={{ fontSize: '0.6875rem', color: o.eligible === false ? 'var(--color-red-600)' : 'var(--color-gray-500)', marginTop: '0.375rem', display: 'flex', gap: '0.25rem' }}>{o.eligible === false && <AlertTriangle size={12} style={{ flexShrink: 0, marginTop: 1 }} />}{r}</div>)}
                                     <button className="btn-primary" onClick={() => makeDpr(o.id)} disabled={!!making} style={{ marginTop: '0.75rem', width: '100%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.35rem', fontSize: '0.8125rem' }}>
@@ -287,7 +291,8 @@ function FeasibilityPage() {
                             <button className="btn-primary" style={{ fontSize: '0.75rem' }} onClick={() => downloadFile(feasibilityAPI.dprPdfPath(d.id), `AgroVolt-DPR-${d.code}.pdf`)}><FileDown size={13} /></button>
                         </div>
                     ))}
-                    <div style={{ fontSize: '0.6875rem', color: 'var(--color-gray-500)', marginTop: '0.5rem' }}>{t('feas.disclaimer')}</div>
+                    <div style={{ fontSize: '0.6875rem', marginTop: '0.5rem', padding: '0.4rem 0.6rem', borderRadius: 6, background: 'var(--color-solar-50)', color: 'var(--color-solar-700)', fontWeight: 600 }}>⚠ {t('common.indicative')}</div>
+                    <div style={{ fontSize: '0.6875rem', color: 'var(--color-gray-500)', marginTop: '0.25rem' }}>{t('feas.disclaimer')}</div>
                 </div>
             </div>
         </div>

@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { assistantAPI, apiError, type Lang } from '@/lib/api';
 import Link from 'next/link';
+import IntegrationBadge from '@/components/IntegrationBadge';
 import { answerOffline, queueQuestion, takeQueue, offlineMsg } from '@/lib/offlineVoice';
 import { useI18n } from '@/lib/i18n';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -225,7 +226,7 @@ export default function Sahayak() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                             <Sparkles size={18} />
                             <div style={{ flex: 1, minWidth: 0 }}>
-                                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.0625rem', fontWeight: 700 }}>{t('sahayak.title')}</div>
+                                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.0625rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>{t('sahayak.title')} <IntegrationBadge k="voice" /></div>
                                 <div style={{ fontSize: '0.6875rem', opacity: 0.75 }}>
                                     {engine ? (engine.llm === 'gemini' ? t('sahayak.engine.ai') : t('sahayak.engine.rules')) : t('sahayak.subtitle')}
                                 </div>
