@@ -17,7 +17,7 @@ export default function AuthShell({ title, subtitle, children, wide = false }: {
                 }}>
                     <Zap size={28} strokeWidth={2.5} color="#064e3b" />
                 </div>
-                <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', fontWeight: 800, color: 'white', letterSpacing: '-0.02em' }}>AgroVolt AI</h1>
+                <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', fontWeight: 800, color: 'white', letterSpacing: '-0.02em' }}>AgroVolt OS</h1>
                 <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.875rem', marginTop: '0.25rem' }}>{t('auth.motto')}</p>
             </div>
             <div style={{ background: 'rgba(255,255,255,0.97)', borderRadius: 'var(--radius-2xl)', padding: 'clamp(1.25rem, 5vw, 2rem)', boxShadow: '0 25px 50px rgba(0,0,0,0.2)' }}>

@@ -6,20 +6,30 @@ import { useI18n } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { wakeBackend } from '@/lib/api';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
-import { Zap, Sprout, Sun, Mic, TrendingUp, Leaf, Radar, Satellite, BrainCircuit, Smartphone, Tractor, Wallet, ArrowRight } from 'lucide-react';
+import { Zap, Sun, Mic, Leaf, Radar, Satellite, BrainCircuit, Smartphone, Tractor, Wallet, ArrowRight, Aperture, Scale, Factory, GraduationCap, Handshake, CloudLightning, Wheat, Users } from 'lucide-react';
+import { homeFor } from '@/lib/nav';
 
 export default function Home() {
     const { t } = useI18n();
-    const { isAuthenticated } = useAuth();
+    const { isAuthenticated, user } = useAuth();
+    const home = homeFor(user?.role);
     useEffect(() => { wakeBackend(); }, []);
 
     const features = [
-        { icon: <Sprout size={22} />, k: 'crop' },
-        { icon: <Sun size={22} />, k: 'solar' },
-        { icon: <Mic size={22} />, k: 'voice' },
-        { icon: <TrendingUp size={22} />, k: 'market' },
+        { icon: <Sun size={22} />, k: 'power' },
+        { icon: <Aperture size={22} />, k: 'lens' },
+        { icon: <Scale size={22} />, k: 'sell' },
+        { icon: <Factory size={22} />, k: 'udyog' },
+        { icon: <GraduationCap size={22} />, k: 'kaushal' },
         { icon: <Leaf size={22} />, k: 'carbon' },
+        { icon: <Handshake size={22} />, k: 'tenancy' },
+        { icon: <CloudLightning size={22} />, k: 'climate' },
+        { icon: <Mic size={22} />, k: 'voice' },
         { icon: <Radar size={22} />, k: 'district' },
+    ];
+    const personas = [
+        { icon: <Wheat size={20} />, k: 'farmer' }, { icon: <Handshake size={20} />, k: 'tenant' },
+        { icon: <Factory size={20} />, k: 'msme' }, { icon: <GraduationCap size={20} />, k: 'youth' }, { icon: <Users size={20} />, k: 'fpo' },
     ];
     const steps = [
         { icon: <Satellite size={20} />, k: 1 }, { icon: <BrainCircuit size={20} />, k: 2 }, { icon: <Smartphone size={20} />, k: 3 },
@@ -36,10 +46,10 @@ export default function Home() {
                     <div style={{ width: 34, height: 34, borderRadius: 10, background: 'linear-gradient(135deg, #34d399, #fbbf24)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <Zap size={18} strokeWidth={2.5} color="#064e3b" />
                     </div>
-                    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.125rem' }}>AgroVolt AI</div>
+                    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.125rem' }}>AgroVolt OS</div>
                     <div style={{ marginLeft: 'auto', display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                         <LanguageSwitcher variant="dark" />
-                        <Link href={isAuthenticated ? '/dashboard' : '/login'} style={navBtn}>{isAuthenticated ? t('nav.dashboard') : t('auth.signIn')}</Link>
+                        <Link href={isAuthenticated ? home : '/login'} style={navBtn}>{isAuthenticated ? t('nav.dashboard') : t('auth.signIn')}</Link>
                     </div>
                 </div>
                 <div style={{ maxWidth: 1120, margin: '0 auto', padding: 'clamp(2.5rem, 8vw, 5rem) clamp(1rem, 4vw, 2rem)' }}>
@@ -49,7 +59,7 @@ export default function Home() {
                     </h1>
                     <p style={{ fontSize: 'clamp(1rem, 2.5vw, 1.1875rem)', opacity: 0.85, maxWidth: 640, lineHeight: 1.6 }}>{t('land.sub')}</p>
                     <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.75rem', flexWrap: 'wrap' }}>
-                        <Link href={isAuthenticated ? '/dashboard' : '/register'} style={{ ...cta, background: '#fbbf24', color: '#064e3b' }}>
+                        <Link href={isAuthenticated ? home : '/register'} style={{ ...cta, background: '#fbbf24', color: '#064e3b' }}>
                             {isAuthenticated ? t('land.open') : t('land.start')} <ArrowRight size={16} />
                         </Link>
                         {!isAuthenticated && <Link href="/login" style={{ ...cta, background: 'rgba(255,255,255,0.12)', color: 'white', border: '1px solid rgba(255,255,255,0.3)' }}>{t('auth.signIn')}</Link>}
@@ -67,6 +77,16 @@ export default function Home() {
                     ))}
                 </div>
                 <div style={{ fontSize: '0.6875rem', color: 'var(--color-gray-400)', textAlign: 'center', marginTop: '0.5rem' }}>{t('land.targetsNote')}</div>
+
+                <h2 style={h2}>{t('land.who')}</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    {personas.map((p) => (
+                        <Link key={p.k} href={isAuthenticated ? home : '/register'} className="card" style={{ textDecoration: 'none', color: 'var(--color-gray-800)' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, color: 'var(--color-green-800)' }}>{p.icon} {t('land.p.' + p.k)}</div>
+                            <p style={{ fontSize: '0.8125rem', color: 'var(--color-gray-600)', lineHeight: 1.55, marginTop: '0.375rem' }}>{t('land.p.' + p.k + '.d')}</p>
+                        </Link>
+                    ))}
+                </div>
 
                 <h2 style={h2}>{t('land.modules')}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -94,7 +114,7 @@ export default function Home() {
                 <div className="card" style={{ marginTop: '2.5rem', textAlign: 'center', background: 'linear-gradient(135deg, var(--color-green-50), var(--color-solar-50))' }}>
                     <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.375rem', fontWeight: 800 }}>{t('land.ctaTitle')}</div>
                     <p style={{ color: 'var(--color-gray-600)', margin: '0.5rem auto 1rem', maxWidth: 560 }}>{t('land.ctaSub')}</p>
-                    <Link href={isAuthenticated ? '/dashboard' : '/register'} style={{ ...cta, background: 'var(--color-green-600)', color: 'white', display: 'inline-flex' }}>{isAuthenticated ? t('land.open') : t('land.start')} <ArrowRight size={16} /></Link>
+                    <Link href={isAuthenticated ? home : '/register'} style={{ ...cta, background: 'var(--color-green-600)', color: 'white', display: 'inline-flex' }}>{isAuthenticated ? t('land.open') : t('land.start')} <ArrowRight size={16} /></Link>
                 </div>
             </main>
             <footer style={{ textAlign: 'center', padding: '2rem 1rem', fontSize: '0.75rem', color: 'var(--color-gray-500)' }}>

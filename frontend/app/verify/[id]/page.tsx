@@ -24,7 +24,7 @@ export default function VerifyPage() {
         <div style={{ minHeight: '100vh', background: 'var(--color-gray-50)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
             <div className="card" style={{ maxWidth: 520, width: '100%' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                    <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none', color: 'var(--color-green-800)', fontWeight: 700 }}><Zap size={16} /> AgroVolt AI</Link>
+                    <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none', color: 'var(--color-green-800)', fontWeight: 700 }}><Zap size={16} /> AgroVolt OS</Link>
                     <LanguageSwitcher />
                 </div>
                 {!c && !err && <div style={{ display: 'flex', gap: '0.5rem' }}><Loader2 className="animate-spin" size={16} /> {t('common.loading')}</div>}

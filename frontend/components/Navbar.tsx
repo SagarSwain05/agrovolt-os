@@ -60,7 +60,7 @@ export default function Navbar({ title, subtitle, temperature, isNight, weatherI
                     <Zap size={16} strokeWidth={2.5} color="#064e3b" />
                 </div>
                 <div>
-                    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '0.875rem', letterSpacing: '-0.02em' }}>AgroVolt AI</div>
+                    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '0.875rem', letterSpacing: '-0.02em' }}>AgroVolt OS</div>
                     <div style={{ fontSize: '0.5rem', opacity: 0.6, letterSpacing: '0.06em', textTransform: 'uppercase' as const }}>{t('brand.tagline')}</div>
                 </div>
                 <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>

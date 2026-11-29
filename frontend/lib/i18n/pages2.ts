@@ -39,7 +39,7 @@ export const P2: Record<string, Triplet> = {
     'land.s5.d': ['Solar, crop and carbon income tracked in one wallet.', 'सौर, फसल और कार्बन आय एक वॉलेट में।', 'ସୌର, ଫସଲ ଓ କାର୍ବନ ଆୟ ଗୋଟିଏ ୱାଲେଟରେ।'],
     'land.ctaTitle': ['Ready for your farm', 'आपके खेत के लिए तैयार', 'ଆପଣଙ୍କ କ୍ଷେତ ପାଇଁ ପ୍ରସ୍ତୁତ'],
     'land.ctaSub': ['Create an account, add your location and solar setup, and live advice starts immediately.', 'खाता बनाएं, अपनी जगह और सोलर सेटअप जोड़ें, और लाइव सलाह तुरंत शुरू।', 'ଖାତା ଖୋଲନ୍ତୁ, ଆପଣଙ୍କ ସ୍ଥାନ ଓ ସୋଲାର ସେଟଅପ୍ ଯୋଡ଼ନ୍ତୁ, ଲାଇଭ୍ ପରାମର୍ଶ ତୁରନ୍ତ ଆରମ୍ଭ।'],
-    'land.footer': ['AgroVolt AI · Team Quantum Quirtz · AI for Bharat Hackathon', 'AgroVolt AI · टीम क्वांटम क्विर्ट्ज़ · AI for Bharat हैकथॉन', 'AgroVolt AI · ଟିମ୍ କ୍ୱାଣ୍ଟମ୍ କ୍ୱିର୍ଟଜ୍ · AI for Bharat ହ୍ୟାକାଥନ'],
+    'land.footer': ['AgroVolt OS · Team Quantum Quirtz', 'AgroVolt OS · टीम क्वांटम क्विर्ट्ज़', 'AgroVolt OS · ଟିମ୍ କ୍ୱାଣ୍ଟମ୍ କ୍ୱିର୍ଟଜ୍'],
 
     // Market
     'market.live': ['Live Agmarknet', 'लाइव Agmarknet', 'ଲାଇଭ୍ Agmarknet'],

@@ -3,16 +3,16 @@ import type { Metadata, Viewport } from 'next'
 import Providers from './providers'
 
 export const metadata: Metadata = {
-  title: 'AgroVolt AI — Bio-Solar Intelligence Platform',
-  description: "India's first AI-powered Agrivoltaic Operating System. Optimize crop yield, solar panel efficiency, water usage, and market selling times simultaneously using Physics-Informed AI.",
+  title: 'AgroVolt OS — Rural Energy-to-Market Operating System',
+  description: "AgroVolt OS: one app for farmers, tenant cultivators, MSMEs and rural technicians — solar feasibility & DPR, crop and panel vision, grain grading, hold-or-sell, MSME subsidies and QC, skill passports, carbon income and climate relief — in Hindi, English and Odia.",
   keywords: ['agrivoltaic', 'solar farming', 'AI', 'crop intelligence', 'carbon credits', 'India'],
   authors: [{ name: 'Team Quantum Quirtz' }],
   manifest: '/manifest.webmanifest',
   icons: { icon: '/icon.svg', apple: '/apple-touch-icon.png' },
   appleWebApp: { capable: true, title: 'AgroVolt', statusBarStyle: 'default' },
   openGraph: {
-    title: 'AgroVolt AI — Cultivating Energy. Harvesting Intelligence.',
-    description: "India's first Bio-Solar Intelligence Platform for Agrivoltaic Farming",
+    title: 'AgroVolt OS — Power, grow, grade, sell, process and earn',
+    description: "Bharat's Rural Energy-to-Market Operating System",
     type: 'website',
   },
 }

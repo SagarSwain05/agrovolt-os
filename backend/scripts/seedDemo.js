@@ -109,6 +109,14 @@ const DEMO = [
   // FPO solar cold room + MSME unit profile + P2P demand within 5 km of the Malwa farm
   await M("StorageFacility").create({ operatorId: fpo.user._id, name: "Malwa Kisan FPO solar cold room (demo)", type: "solar_cold_room", district: "Dewas", state: "Madhya Pradesh", location: { latitude: 22.97, longitude: 76.06 }, capacityT: 20, availableT: 14, ratePerQtlPerMonth: 40, commodities: ["Garlic", "Onion", "Tomato"], solarPowered: true });
   await M("MsmeUnit").create({ userId: msme.user._id, name: "Dewas Namkeen Udyog (demo)", udyamNumber: "UDYAM-MP-14-0045678", enterpriseType: "micro", sector: "namkeen_food", district: "Dewas", state: "Madhya Pradesh", gstin: "23ABCDE1234F1Z5", sanctionedLoadKw: 40, monthlyKwh: 4200, tariffPerKwh: 8, employees: 14 });
+  // Confirmed documents so UdyogSetu shows real subsidy matches (hashes are placeholders for demo files)
+  for (const [type, fields] of [
+    ["udyam", { udyamNumber: "UDYAM-MP-14-0045678", enterpriseName: "Dewas Namkeen Udyog (demo)", enterpriseType: "micro", majorActivity: "manufacturing", nicCodes: ["10792 Manufacture of namkeen and snacks"], district: "Dewas", state: "Madhya Pradesh", incorporationDate: "2019-06-12" }],
+    ["electricity_bill", { discom: "MP Paschim Kshetra VVCL", consumerNumber: "N4421987", tariffCategory: "LV-4 industrial", sanctionedLoadKw: 40, billMonth: "2026-10", unitsKwh: 4200, amountInr: 33600, effectiveInrPerKwh: 8 }],
+    ["invoice", { sellerName: "Indore Envirotech (demo)", sellerGstin: "23AAACI1234E1Z2", invoiceNumber: "ETP-0912", invoiceDate: "2026-09-12", category: "pollution_control", taxableValueInr: 600000, gstInr: 108000, totalInr: 708000 }],
+    ["gst", { gstin: "23ABCDE1234F1Z5", legalName: "Dewas Namkeen Udyog", state: "Madhya Pradesh", address: "Industrial Area, Dewas" }],
+  ]) await M("DocRecord").create({ userId: msme.user._id, type, fileHash: require("crypto").createHash("sha256").update(`demo-${type}`).digest("hex"), engine: "manual", fields, status: "confirmed", confirmedAt: new Date() });
+  await M("MsmeUnit").updateOne({ userId: msme.user._id }, { efciInr: 4500000, termLoanInr: 2500000, ownerCategory: "general", autoFilledFrom: ["udyam", "electricity_bill", "gst"] });
   await M("EnergyDemand").create({ buyerId: msme.user._id, buyerType: "msme", kwhPerDay: 8, currentTariffPerKwh: 8, location: { latitude: 22.985, longitude: 76.07, district: "Dewas", state: "Madhya Pradesh" } });
   // Verified technician with a Skill Passport
   const tp = await M("TechnicianProfile").create({ userId: tech.user._id, itiTrade: "Electrician", itiYear: 2023, serviceRadiusKm: 40, available: true, languages: ["hi", "en"],

@@ -3,7 +3,7 @@ export type Triplet = [string, string, string];
 
 export const CORE: Record<string, Triplet> = {
     // ── Brand / common ──
-    'brand.tagline': ['Bio-Solar Intelligence', 'बायो-सोलर इंटेलिजेंस', 'ବାୟୋ-ସୋଲାର ଇଣ୍ଟେଲିଜେନ୍ସ'],
+    'brand.tagline': ['Rural Energy-to-Market OS', 'ग्रामीण ऊर्जा-से-बाज़ार OS', 'ଗ୍ରାମୀଣ ଶକ୍ତି-ରୁ-ବଜାର OS'],
     'common.loading': ['Loading…', 'लोड हो रहा है…', 'ଲୋଡ୍ ହେଉଛି…'],
     'common.loadError': ['Could not load data', 'डेटा लोड नहीं हो सका', 'ତଥ୍ୟ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ'],
     'common.waking': ['Connecting to the AgroVolt server — the first request after a while can take up to a minute…', 'AgroVolt सर्वर से जुड़ रहे हैं — कुछ देर बाद पहली बार में एक मिनट तक लग सकता है…', 'AgroVolt ସର୍ଭର ସହ ସଂଯୋଗ ହେଉଛି — କିଛି ସମୟ ପରେ ପ୍ରଥମ ଥର ଏକ ମିନିଟ୍ ପର୍ଯ୍ୟନ୍ତ ଲାଗିପାରେ…'],

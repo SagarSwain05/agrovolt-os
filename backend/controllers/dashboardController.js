@@ -62,12 +62,17 @@ exports.getProfit = async (req, res) => {
 
     const areaHa = (farm.farmSize || 1) * 0.4047;
     const shadePenalty = 1 - 0.25 * ((farm.shadeCoverage ?? 35) / 100); // shade-tolerant crops lose ≤25% under full shade
+    const pack = require("../services/packs").forFarm(farm);
     const cropIncome = crops.map((c) => {
-      const ref = yields.find((y) => y.crop.toLowerCase() === String(c.cropName).toLowerCase());
-      const lastYield = ref?.years?.[ref.years.length - 1]?.yield_kg_ha;
+      const name = String(c.cropName || "").toLowerCase();
+      const ref = yields.find((y) => String(y.crop || y.cropName || "").toLowerCase() === name);
+      const packCrop = pack.crops.find((x) => x.name.toLowerCase() === name);
+      const lastYield = ref?.years?.[ref.years.length - 1]?.yield_kg_ha
+        ?? (packCrop ? packCrop.yieldQtlPerAcre * 100 / 0.4047 : null); // regional pack yield (q/acre → kg/ha)
       const estQ = c.predictedYield > 0 ? c.predictedYield : lastYield ? (lastYield * areaHa * shadePenalty) / 100 : null;
       let price = null;
       try { price = priceForecaster.forecast(c.cropName, 7).currentPrice || null; } catch { /* crop not tracked */ }
+      if (!price && packCrop) price = packCrop.priceInrPerQtl;
       return {
         id: c._id, crop: c.cropName, season: c.season, status: c.status, harvest: c.expectedHarvestDate,
         yieldQuintal: estQ != null ? Math.round(estQ * 10) / 10 : null, yieldSource: c.predictedYield > 0 ? "farmer" : lastYield ? "district-average" : null,

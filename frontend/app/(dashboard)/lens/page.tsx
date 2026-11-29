@@ -10,6 +10,13 @@ import { lensAPI, mandiAPI, fileToBase64, tileImage, apiError, type LensImage, t
 import { speak } from '@/lib/speech';
 import { Camera, ImageUp, Loader2, Plane, SunMedium, Sprout, AlertTriangle, CheckCircle2, XCircle, Award, Volume2, ShieldCheck, RotateCcw } from 'lucide-react';
 
+// Open-licensed aerial agrivoltaic photos for the drone demo (CC BY-SA 4.0, Tobi Kellner / Wikimedia Commons)
+const DRONE_SAMPLES = [
+    { src: '/samples/agrivoltaic-heggelbach-1.jpg', label: 'lens.sample1' },
+    { src: '/samples/agrivoltaic-heggelbach-4.jpg', label: 'lens.sample2' },
+    { src: '/samples/agrivoltaic-aerial-aasen.jpg', label: 'lens.sample3' },
+];
+
 const COMMODITIES = ['Wheat', 'Soybean', 'Chickpea', 'Maize', 'Garlic', 'Onion', 'Rice', 'Mustard'];
 const QC_KINDS = ['fabric', 'seal_label', 'generic'];
 
@@ -42,17 +49,27 @@ function LensPage() {
 
     useEffect(() => { setR(null); setPreview(null); setCert(null); setErr(null); }, [mode]);
 
-    const onFile = async (file?: File | null) => {
+    const loadSample = async (src: string) => {
+        try {
+            const blob = await (await fetch(src)).blob();
+            setDrone(true);
+            setDroneMeta((m) => ({ ...m, operatorName: m.operatorName || 'Sample (Wikimedia Commons)', altitudeM: m.altitudeM || '40' }));
+            await onFile(new File([blob], src.split('/').pop() || 'sample.jpg', { type: 'image/jpeg' }), true);
+        } catch (e) { setErr(apiError(e)); }
+    };
+
+    const onFile = async (file?: File | null, forceDrone = false) => {
         if (!file) return;
         setErr(null); setR(null); setCert(null); setBusy(true);
         setPreview(URL.createObjectURL(file));
         try {
-            const images: LensImage[] = drone && mode !== 'grain' && mode !== 'qc' ? await tileImage(file) : [await fileToBase64(file, mode === 'grain' ? 2000 : 1600)];
+            const isDrone = forceDrone || drone;
+            const images: LensImage[] = isDrone && mode !== 'grain' && mode !== 'qc' ? await tileImage(file) : [await fileToBase64(file, mode === 'grain' ? 2000 : 1600)];
             const loc = await new Promise<{ latitude: number; longitude: number } | undefined>((res) => navigator.geolocation ? navigator.geolocation.getCurrentPosition((p) => res({ latitude: p.coords.latitude, longitude: p.coords.longitude }), () => res(undefined), { timeout: 4000 }) : res(undefined));
             const out = await lensAPI.analyse(mode, {
                 images, lang, location: loc,
                 ...(mode === 'grain' ? { commodity } : {}), ...(mode === 'qc' ? { qcKind } : {}),
-                ...(drone ? { drone: { ...droneMeta, altitudeM: Number(droneMeta.altitudeM) || undefined } } : {}),
+                ...(isDrone ? { drone: { ...droneMeta, operatorName: droneMeta.operatorName || (forceDrone ? 'Sample (Wikimedia Commons)' : undefined), altitudeM: Number(droneMeta.altitudeM) || (forceDrone ? 40 : undefined) } } : {}),
             });
             setR(out.data.data);
         } catch (e) { setErr(apiError(e)); } finally { setBusy(false); }
@@ -100,6 +117,21 @@ function LensPage() {
                         <button className="btn-primary" onClick={() => camRef.current?.click()} disabled={busy} style={btn}><Camera size={16} /> {t('lens.capture')}</button>
                         <button className="btn-secondary" onClick={() => fileRef.current?.click()} disabled={busy} style={btn}><ImageUp size={16} /> {t('lens.gallery')}</button>
                     </div>
+                    {mode === 'dual' && (
+                        <div style={{ marginTop: '0.75rem', paddingTop: '0.625rem', borderTop: '1px dashed var(--color-gray-200)' }}>
+                            <div style={{ fontSize: '0.75rem', fontWeight: 600, marginBottom: '0.375rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}><Plane size={13} /> {t('lens.trySample')}</div>
+                            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                                {DRONE_SAMPLES.map((d) => (
+                                    <button key={d.src} type="button" onClick={() => loadSample(d.src)} disabled={busy} style={{ border: '1px solid var(--color-gray-200)', borderRadius: 'var(--radius-lg)', background: 'white', padding: 0, cursor: 'pointer', overflow: 'hidden', width: 112, textAlign: 'left' }}>
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img src={d.src} alt="" style={{ width: '100%', height: 63, objectFit: 'cover', display: 'block' }} />
+                                        <span style={{ display: 'block', fontSize: '0.625rem', padding: '0.25rem 0.375rem', color: 'var(--color-gray-700)' }}>{t(d.label)}</span>
+                                    </button>
+                                ))}
+                            </div>
+                            <div style={{ fontSize: '0.5625rem', color: 'var(--color-gray-400)', marginTop: '0.25rem' }}>Photos: Tobi Kellner, CC BY-SA 4.0, via Wikimedia Commons</div>
+                        </div>
+                    )}
                     {err && <div style={{ color: 'var(--color-red-600)', fontSize: '0.8125rem', marginTop: '0.5rem' }}>{err}</div>}
                 </div>
 

@@ -1,7 +1,7 @@
 {
-  "name": "AgroVolt AI — Bio-Solar Intelligence",
+  "name": "AgroVolt OS — Rural Energy-to-Market",
   "short_name": "AgroVolt",
-  "description": "Agrivoltaic farm assistant: solar, crops, market and carbon — in English, हिन्दी and ଓଡ଼ିଆ.",
+  "description": "Rural energy-to-market OS: solar, crops, mandi, MSME, skills and carbon — in English, हिन्दी and ଓଡ଼ିଆ.",
   "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",

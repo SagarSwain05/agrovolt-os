@@ -5,7 +5,7 @@ The aim is to turn a one-time solar feasibility tool, which a farmer opens once 
 
 Source: *Part 1: How to Make AgroVolt AI 10x Stronger for Indore & MP*. Every point in that document maps to a numbered item below.
 
-Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code done, needs an external account or key to go live.
+Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code done, needs an external account or key to go live · ❄️ frozen for Phase 2 (waiting on a government / regulator / commercial partner).
 
 ---
 
@@ -192,28 +192,28 @@ Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code 
 | 1.12 | Crop stress by camera | `██████████` 100 % | ✅ classic scan + Lens dual mode |
 | 1.13 | Daily Feed | `██████████` 100 % | ✅ card + listen + 6 AM push |
 | V.1 | Voice co-pilot with tools | `██████████` 100 % | ✅ + hold/sell and mandi price tools |
-| V.2 | Offline-first voice | `█████████░` 90 % | ✅ on-device answers, queue, 16 kbps — fully offline speech-to-text needs an on-device ASR model |
-| V.3 | WhatsApp interface | `█████████░` 90 % | 🔌 two-way webhook (text + voice notes) with the same tools; live once a WhatsApp Cloud number is set |
-| V.4 | Malwi dialect | `█████████░` 90 % | ✅ |
+| V.2 | Offline-first voice | `█████████░` 90 % | ❄️ Phase 2 — on-device answers, queue, 16 kbps; on-device Whisper/Indic STT swap is architected |
+| V.3 | WhatsApp interface | `█████████░` 90 % | 🔌 code complete (webhook, text + voice notes, same tools); activation = Meta sandbox number + `WHATSAPP_*` keys on Render (see roadmap) |
+| V.4 | Malwi dialect | `█████████░` 90 % | ❄️ Phase 2 — Malwi understood in voice/chat/WhatsApp; needs field recordings to tune |
 | 2.1 | AgroVolt Lens (multi-mode) | `██████████` 100 % | ✅ crop · panel · dual · grain · qc on one switcher, Gemini fallback engine |
-| 2.2 | Drone image support | `█████████░` 90 % | ✅ 2×2 tiling, pilot/UIN/altitude logged (Drone Rules 2021 / MP policy) |
+| 2.2 | Drone image support | `██████████` 100 % | ✅ 2×2 tiling, pilot/UIN/altitude logged, one-tap sample aerial drone images (CC BY-SA) for live demos |
 | 2.3 | Grain/produce grading | `██████████` 100 % | ✅ FCI/AGMARK spec → A / FAQ / B / C, refuses bad samples |
 | 2.4 | Digital Quality Certificate | `██████████` 100 % | ✅ QR + hash chain + 30-day validity + PDF |
-| 2.5 | Live mandi + arrivals | `████████░░` 85 % | 🟡 live Agmarknet + crowd prices & arrival levels (free feed has no arrival tonnage) |
+| 2.5 | Live mandi + arrivals | `████████░░` 85 % | ❄️ Phase 2 — crowd FPO/farmer arrival signals live; official arrival tonnage needs Agmarknet/e-NAM data access |
 | 2.6 | Hold-vs-Sell | `██████████` 100 % | ✅ horizons × storage × spoilage × rent × grade × glut × rain |
 | 2.7 | Storage finder & booking | `██████████` 100 % | ✅ operator listing, booking, accept/reject, capacity, e-NWR flag |
-| 2.8 | e-NAM sale prep | `█████████░` 90 % | ✅ lots, e-NAM link, sale → payout & crowd price (direct e-NAM API needs partnership) |
+| 2.8 | e-NAM sale prep | `█████████░` 90 % | ❄️ Phase 2 — lots + e-NAM link + sale ledger; direct listing needs e-NAM API sandbox |
 | 4.1 | Technician profile | `██████████` 100 % | ✅ ITI trade, radius, availability, rating, earnings |
 | 4.2 | Voice micro-labs | `██████████` 100 % | ✅ 8 tracks, spoken step cards in EN/HI/OR, cached offline |
 | 4.3 | AI video practical exam | `██████████` 100 % | ✅ ≤ 60 s video, step rubric, safety weighting, fakes rejected |
 | 4.4 | Skill Passport | `██████████` 100 % | ✅ hash-chained, superseded on each new skill, public QR |
 | 4.5 | Hiring board | `██████████` 100 % | ✅ MSME/EPC/FPO posts, verified-only apply, shortlist/hire |
 | 4.6 | Technician dispatch | `██████████` 100 % | ✅ nearest verified within radius, accept → onsite → photo proof (Lens re-check) → rating |
-| G1 | dMRV + Tap-to-Earn wallet | `█████████░` 95 % | ✅ grid + diesel (AMS-I.D / I.B) baselines, CCC batches, no double counting, transparent payouts — registry issuance needs a CCTS/Verra project developer |
+| G1 | dMRV + Tap-to-Earn wallet | `█████████░` 95 % | ❄️ Phase 2 — audit-ready FPO bundles live; registry listing via a CCTS/Verra project developer |
 | G2 | Dual-consent tenant ledger | `██████████` 100 % | ✅ OTP + voice consent both sides, CSC witness, bilingual PDF, auto-splits across mandi / P2P / carbon, revocation |
 | G3 | Green Passport (CBAM) | `██████████` 100 % | ✅ scope 1/2/upstream/transport, per-tonne (CBAM format), benchmark, P2P solar auto-fill, QR + PDF |
-| G4 | P2P solar trading | `█████████░` 90 % | ✅ dynamic band pricing, 5 km matching, contracts, metered/estimated settlement, UPI ref, tenant split — physical wheeling needs DISCOM approval |
-| G5 | Parametric climate trigger | `█████████░` 95 % | ✅ pack rules, crop-stage aware, observed data only, signed record, FPO + insurer webhooks, payout tracking |
+| G4 | P2P solar trading | `█████████░` 90 % | ❄️ Phase 2 — financial settlement ledger live; physical wheeling needs a DISCOM sandbox |
+| G5 | Parametric climate trigger | `█████████░` 95 % | ❄️ Phase 2 — triggers, evidence, webhooks, payout tracking live; needs a micro-insurer partner |
 | 3.1 | MSME unit profile | `██████████` 100 % | ✅ auto-filled from Udyam / bill / GST / IEC |
 | 3.2 | MSME document OCR | `██████████` 100 % | ✅ shared Document Engine |
 | 3.3 | Subsidy & compliance matcher | `██████████` 100 % | ✅ MP MSME Policy 2025 + central schemes, ₹ estimates, ODOP, missing docs, spoken explanation |
@@ -225,4 +225,41 @@ Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code 
 | H.2 | FPO/CSC multi-farmer dashboard | `██████████` 100 % | ✅ CSC/FPO assisted onboarding with voice consent, audited kiosk session, Programme desk, storage desk |
 | H.3 | National scale (pack switcher) | `██████████` 100 % | ✅ 3 packs, state auto-detect, per-farm override |
 
-**Overall: 42 / 51 items at 100 % · weighted completion 98 % · all sprints S0–S6 deployed.** Items below 100 % are waiting on an external partner or API (noted per row), not on code. · S0–S5 deployed. · S0–S4 deployed. · S0–S3 deployed. · S0, S1, S2 deployed. · S0 Foundation and S1 Hook + Habit deployed.
+**Overall: 43 / 51 items at 100 % · weighted completion 99 % · all sprints S0–S6 deployed. Code work is complete; the remaining items are frozen as the Phase 2 Partner Sandbox Roadmap below (❄️).** Items below 100 % are waiting on an external partner or API (noted per row), not on code. · S0–S5 deployed. · S0–S4 deployed. · S0–S3 deployed. · S0, S1, S2 deployed. · S0 Foundation and S1 Hook + Habit deployed.
+
+
+---
+
+## 5. Live today vs. State / Partner sandbox-ready
+
+Every partner-dependent module shows an **Integration status** pill in the app (EN / हिन्दी / ଓଡ଼ିଆ) so users and judges see exactly what is live.
+
+| Module | Live today | Waiting on (Phase 2) |
+|---|---|---|
+| AgriStack Farmer ID (1.1) | Self-declared or read from the card, used on DPRs | AgriStack registry API sandbox |
+| e-NAM sale (2.8) | Sale lots, quality certificate, e-NAM link, sale ledger + splits | e-NAM trading API sandbox |
+| Mandi arrivals (2.5) | Live Agmarknet prices + crowdsourced FPO / farmer arrival signals | Official arrival-tonnage data access |
+| P2P solar (G4) | Offers, matching ≤ 5 km, contracts, daily settlement ledger, UPI reference | DISCOM / regulator P2P sandbox for physical wheeling |
+| Carbon wallet (G1) | dMRV, CCC batches, transparent payouts | CCTS / Verra project developer for registry listing |
+| Climate relief (G5) | Verified triggers, evidence, insurer webhooks, payout tracking | Micro-insurer / FPO relief-fund partner |
+| Voice co-pilot (V.2 / V.4) | Cloud STT at 16 kbps, offline answers & queue, Malwi understanding | On-device Whisper / Indic STT swap, Malwi field recordings |
+| WhatsApp (V.3) | Webhook, text + voice notes, same tools | Meta Cloud API number + keys (no code needed) |
+
+## 6. Phase 2 Partner Sandbox Roadmap (frozen — no further code until a partner/API is available)
+
+2.5 · 2.8 · G1 · G4 · G5 · V.4 (and V.2 on-device STT). Each has a modular adapter in place: the official API or partner plugs into the existing service without UI changes.
+
+### Activating WhatsApp (V.3) — about 10 minutes, no code
+
+1. developers.facebook.com → create a Business app → add the **WhatsApp** product (free +1 555 sandbox test number).
+2. Add up to 5 verified +91 numbers to the allow-list.
+3. On Render set `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `WHATSAPP_VERIFY_TOKEN` (any secret string) and optionally `WHATSAPP_APP_SECRET`.
+4. WhatsApp → Configuration → webhook URL `https://agrovolt-backend.onrender.com/api/whatsapp/webhook`, same verify token, subscribe to `messages`.
+5. Send a message from an allow-listed phone (opens the 24-hour window). The phone number must also be saved on an AgroVolt account.
+6. The temporary token expires in about 24 hours — refresh it on demo morning or create a permanent System User token.
+
+## 7. Quality record
+
+- **Backend:** 58 automated tests (`cd backend && npm test`); GitHub Actions CI on every push (tests on MongoDB, frontend typecheck + build).
+- **Mobile audit (29 Nov 2026):** 44 screens × 5 personas + public pages rendered in headless Chrome at 390 × 844 (Hindi): 0 horizontal overflow, 0 runtime errors. Found and fixed: Profit page crash on crops missing from the national yield file, old "AgroVolt AI" branding in the mobile header.
+- **Production demo data:** 9 personas seeded (`node backend/scripts/seedDemo.js --apply`).
