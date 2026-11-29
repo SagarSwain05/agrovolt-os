@@ -38,7 +38,7 @@ async function alertsForFarm(farm, user) {
         Telemetry.findOne({ farmId: farm._id, source: 'device', ts: { $gte: new Date(Date.now() - 3600e3) } }).sort({ ts: -1 }).lean(),
     ]);
     let sent = 0;
-    const risk = await diseaseRisk.assess(farm, crops, device);
+    const risk = farm.kind === 'site' ? { risks: [] } : await diseaseRisk.assess(farm, crops, device);
     for (const r of risk.risks) {
         const { title, body } = riskMessage(r, lang);
         const n = await notify.send(user._id, { type: 'disease_risk', level: r.level, title, body, lang, data: { risk: r, url: '/scan' }, dedupeKey: `${r.id}|${today()}` });
@@ -69,8 +69,8 @@ async function alertsForFarm(farm, user) {
     }
 
     // Outbreak in the same district (≥3 other farms, last 14 days)
-    if (farm.location.district) {
-        const peers = await Farm.find({ 'location.district': farm.location.district, _id: { $ne: farm._id } }).select('_id').lean();
+    if (farm.location.district && farm.kind !== 'site') {
+        const peers = await Farm.find({ 'location.district': farm.location.district, _id: { $ne: farm._id }, kind: { $ne: 'site' } }).select('_id').lean();
         if (peers.length >= 3) {
             const agg = await DiseaseScan.aggregate([
                 { $match: { farmId: { $in: peers.map((p) => p._id) }, scannedAt: { $gte: new Date(Date.now() - 14 * 86400e3) }, detectedDisease: { $not: /healthy/i } } },

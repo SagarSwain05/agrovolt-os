@@ -9,7 +9,7 @@ async function geocodeDistrict(district, state) {
   if (!district) return null;
   try {
     const { data } = await axios.get("https://nominatim.openstreetmap.org/search", {
-      params: { q: `${district}, ${state || "Odisha"}, India`, format: "json", limit: 1, addressdetails: 1 },
+      params: { q: state ? `${district}, ${state}, India` : `${district}, India`, format: "json", limit: 1, addressdetails: 1 },
       headers: { "User-Agent": "AgroVolt-AI/1.0 (agrovolt-ai.vercel.app)" },
       timeout: 8000,
     });
@@ -28,6 +28,7 @@ function publicUser(user) {
   return {
     _id: user._id, name: user.name, email: user.email, phone: user.phone, role: user.role, language: user.language,
     farmId: user.farmId, partnerCode: user.partnerCode, organization: user.organization, emailVerified: user.emailVerified !== false,
+    agristackId: user.agristackId, agristackVerified: user.agristackVerified,
   };
 }
 
@@ -72,7 +73,9 @@ const generateToken = (id) => {
 exports.register = async (req, res) => {
   try {
     const { name, email, password, phone, farmName, farmSize, location, language, soilType, organization } = req.body;
-    const role = ["farmer", "epc", "fpo"].includes(req.body.role) ? req.body.role : "farmer";
+    const role = ["farmer", "epc", "fpo", "msme", "technician", "csc"].includes(req.body.role) ? req.body.role : "farmer";
+    const isSite = ["msme", "technician"].includes(role);
+    const agristackId = req.body.agristackId ? String(req.body.agristackId).trim().toUpperCase().slice(0, 32) : undefined;
 
     // Validation
     if (!name || !email || !password) {
@@ -103,8 +106,10 @@ exports.register = async (req, res) => {
       phone,
       language,
       role,
+      ...(agristackId ? { agristackId, agristackVerified: "self_declared" } : {}),
       emailVerified: mailer.isConfigured() ? false : undefined,
-      ...(role !== "farmer" ? { organization, partnerCode: `${role.toUpperCase()}-${require("crypto").randomBytes(3).toString("hex").toUpperCase()}` } : {})
+      ...(["epc", "fpo", "csc", "msme"].includes(role) && organization ? { organization: String(organization).slice(0, 120) } : {}),
+      ...(["epc", "fpo", "csc"].includes(role) ? { partnerCode: `${role.toUpperCase()}-${require("crypto").randomBytes(3).toString("hex").toUpperCase()}` } : {})
     });
 
     // Every account gets a farm (defaults are editable in Settings)
@@ -114,13 +119,14 @@ exports.register = async (req, res) => {
         const g = await geocodeDistrict(loc.district || req.body.district, loc.state || req.body.state);
         if (g) Object.assign(loc, { latitude: g.latitude, longitude: g.longitude, state: loc.state || g.state });
       }
-      const actualFarmName = farmName || `${name}'s Farm`;
+      const actualFarmName = farmName || (isSite ? (organization || `${name}`) : `${name}'s Farm`);
       const actualFarmSize = farmSize || 2; // Default size if empty
       const farm = await Farm.create({
         userId: user._id,
+        kind: isSite ? "site" : "farm",
         farmName: actualFarmName,
         farmSize: actualFarmSize,
-        ...(soilType ? { soilType } : {}),
+        soilType: soilType || require("../services/packs").resolve({ state: loc.state || req.body.state, lat: loc.latitude, lon: loc.longitude }).soil?.default || "loamy",
         location: {
           latitude: Number(loc.latitude) || 20.2961,
           longitude: Number(loc.longitude) || 85.8245,

@@ -1,0 +1,1017 @@
+{
+  "id": "malwa",
+  "order": 1,
+  "name": {
+    "en": "Malwa & Central India",
+    "hi": "मालवा और मध्य भारत",
+    "or": "ମାଳବା ଓ ମଧ୍ୟ ଭାରତ"
+  },
+  "states": [
+    "Madhya Pradesh",
+    "Chhattisgarh"
+  ],
+  "centroid": {
+    "lat": 22.72,
+    "lon": 75.86
+  },
+  "defaultLanguage": "hi",
+  "dialects": [
+    "Malwi",
+    "Nimadi",
+    "Bundeli"
+  ],
+  "agroClimate": "Malwa plateau — semi-arid, black cotton soil (vertisols), 800–1,000 mm monsoon rain, hot dry summers (Apr–Jun > 42 °C)",
+  "soil": {
+    "default": "black",
+    "notes": "Vertisols: high clay (smectite), high water-holding capacity, swell-shrink cracking, poor drainage in monsoon. Shade reduces surface cracking and evaporation.",
+    "fieldCapacityPct": 42,
+    "wiltingPointPct": 24
+  },
+  "rainfallMm": 950,
+  "tariffs": {
+    "asOf": "2026",
+    "indicative": true,
+    "source": "MPERC tariff orders / MPPMCL PM-KUSUM-A tariffs — indicative, verify with your DISCOM",
+    "discoms": [
+      {
+        "id": "mpwz",
+        "name": "MP Paschim Kshetra Vidyut Vitaran Co. (West — Indore/Ujjain)",
+        "districts": [
+          "Indore",
+          "Ujjain",
+          "Dewas",
+          "Dhar",
+          "Ratlam",
+          "Mandsaur",
+          "Neemuch",
+          "Shajapur",
+          "Agar Malwa",
+          "Khargone",
+          "Khandwa",
+          "Barwani",
+          "Jhabua",
+          "Alirajpur",
+          "Burhanpur"
+        ]
+      },
+      {
+        "id": "mpcz",
+        "name": "MP Madhya Kshetra Vidyut Vitaran Co. (Central — Bhopal/Gwalior)",
+        "districts": [
+          "Bhopal",
+          "Sehore",
+          "Raisen",
+          "Vidisha",
+          "Rajgarh",
+          "Gwalior",
+          "Guna",
+          "Shivpuri"
+        ]
+      },
+      {
+        "id": "mpez",
+        "name": "MP Poorv Kshetra Vidyut Vitaran Co. (East — Jabalpur)",
+        "districts": [
+          "Jabalpur",
+          "Sagar",
+          "Rewa",
+          "Satna",
+          "Chhindwara"
+        ]
+      }
+    ],
+    "kusumAFeedInPerKwh": 3.07,
+    "kusumCFeedInPerKwh": 3.07,
+    "agriGridPerKwh": 0.75,
+    "commercialPerKwh": 7.9,
+    "industrialLtPerKwh": 7.4,
+    "p2pBandPerKwh": {
+      "min": 3.5,
+      "max": 6.8
+    },
+    "dieselPerLitre": 92.5
+  },
+  "solarCapex": {
+    "indicative": true,
+    "source": "MNRE benchmark costs & market quotes 2025–26 (indicative)",
+    "groundPerKw": 42000,
+    "agrivoltaicPerKw": 58000,
+    "pumpByHp": {
+      "2": 145000,
+      "3": 185000,
+      "5": 275000,
+      "7.5": 375000,
+      "10": 490000
+    },
+    "omPctPerYear": 1.2,
+    "degradationPctPerYear": 0.5
+  },
+  "schemes": [
+    {
+      "id": "mp_krishak_mitra_surya",
+      "name": {
+        "en": "PM Krishak Mitra Surya Yojana (MP)",
+        "hi": "प्रधानमंत्री कृषक मित्र सूर्य योजना (म.प्र.)",
+        "or": "ପ୍ରଧାନମନ୍ତ୍ରୀ କୃଷକ ମିତ୍ର ସୂର୍ଯ୍ୟ ଯୋଜନା (ମ.ପ୍ର.)"
+      },
+      "type": "pump",
+      "component": "B",
+      "agency": "MPUVNL (MP Urja Vikas Nigam Ltd)",
+      "subsidyPct": 90,
+      "farmerSharePct": 10,
+      "maxHp": 7.5,
+      "eligibility": {
+        "minAcres": 0.25,
+        "categories": [
+          "all"
+        ],
+        "pumpRequired": false,
+        "notes": "Farmers with temporary/permanent agri connection or diesel pump; one pump per farmer"
+      },
+      "documents": [
+        "Aadhaar",
+        "Khasra/Khatauni (B-1)",
+        "Bank passbook",
+        "Samagra ID",
+        "Mobile number",
+        "Existing pump/connection details"
+      ],
+      "url": "https://mpuvnl.mp.gov.in",
+      "note": "Up to 90 % subsidy as announced by the MP government (2025). Confirm the current share on the MPUVNL portal.",
+      "states": [
+        "Madhya Pradesh"
+      ]
+    },
+    {
+      "id": "pmkusum_b",
+      "name": {
+        "en": "PM-KUSUM Component B — standalone solar pump",
+        "hi": "पीएम-कुसुम घटक B — सोलर पंप",
+        "or": "PM-KUSUM ଘଟକ B — ସୋଲାର ପମ୍ପ"
+      },
+      "type": "pump",
+      "component": "B",
+      "agency": "MNRE + State",
+      "subsidyPct": 60,
+      "farmerSharePct": 40,
+      "loanPct": 30,
+      "maxHp": 7.5,
+      "eligibility": {
+        "minAcres": 0.25,
+        "categories": [
+          "all"
+        ]
+      },
+      "documents": [
+        "Aadhaar",
+        "Land record",
+        "Bank passbook",
+        "Pump details"
+      ],
+      "url": "https://pmkusum.mnre.gov.in"
+    },
+    {
+      "id": "pmkusum_c",
+      "name": {
+        "en": "PM-KUSUM Component C — solarise grid pump / feeder",
+        "hi": "पीएम-कुसुम घटक C — ग्रिड पंप का सौरकरण",
+        "or": "PM-KUSUM ଘଟକ C — ଗ୍ରୀଡ୍ ପମ୍ପ ସୌରକରଣ"
+      },
+      "type": "pump_grid",
+      "component": "C",
+      "agency": "MNRE + State + DISCOM",
+      "subsidyPct": 60,
+      "farmerSharePct": 40,
+      "loanPct": 30,
+      "pvMultiplier": 2,
+      "eligibility": {
+        "gridPumpRequired": true,
+        "categories": [
+          "all"
+        ]
+      },
+      "documents": [
+        "Aadhaar",
+        "Land record",
+        "Electricity connection no.",
+        "Bank passbook"
+      ],
+      "url": "https://pmkusum.mnre.gov.in",
+      "note": "Surplus energy is bought by the DISCOM at the notified tariff."
+    },
+    {
+      "id": "pmkusum_a",
+      "name": {
+        "en": "PM-KUSUM Component A — solar plant on your land (sell to DISCOM)",
+        "hi": "पीएम-कुसुम घटक A — अपनी ज़मीन पर सोलर प्लांट",
+        "or": "PM-KUSUM ଘଟକ A — ନିଜ ଜମିରେ ସୋଲାର ପ୍ଲାଣ୍ଟ"
+      },
+      "type": "plant",
+      "component": "A",
+      "agency": "MPUVNL / MPPMCL (25-year PPA)",
+      "subsidyPct": 0,
+      "farmerSharePct": 100,
+      "minKw": 500,
+      "maxKw": 2000,
+      "acresPerMw": 4.5,
+      "agrivoltaicAcresPerMw": 7,
+      "eligibility": {
+        "minAcres": 2,
+        "landTypes": [
+          "barren",
+          "fallow",
+          "cultivable_agrivoltaic"
+        ],
+        "categories": [
+          "all",
+          "fpo",
+          "cooperative"
+        ]
+      },
+      "documents": [
+        "Land record",
+        "Lease/consent",
+        "Net-worth/developer tie-up",
+        "Bank details"
+      ],
+      "url": "https://mpuvnl.mp.gov.in",
+      "note": "No capital subsidy; income from a 25-year power purchase agreement. Small farmers can pool land through an FPO or lease to a developer."
+    }
+  ],
+  "crops": [
+    {
+      "name": "Soybean",
+      "hi": "सोयाबीन",
+      "seasons": [
+        "kharif"
+      ],
+      "shade": "intolerant",
+      "yieldQtlPerAcre": 4.5,
+      "priceInrPerQtl": 4900,
+      "costInrPerAcre": 14000,
+      "waterMm": 450,
+      "kc": 1.0,
+      "soils": {
+        "black": 1.0,
+        "loamy": 0.9,
+        "red": 0.7,
+        "sandy": 0.5
+      }
+    },
+    {
+      "name": "Wheat",
+      "hi": "गेहूं",
+      "seasons": [
+        "rabi"
+      ],
+      "shade": "intolerant",
+      "yieldQtlPerAcre": 18,
+      "priceInrPerQtl": 2585,
+      "costInrPerAcre": 20000,
+      "waterMm": 450,
+      "kc": 1.05,
+      "soils": {
+        "black": 1.0,
+        "loamy": 0.95,
+        "alluvial": 1.0,
+        "red": 0.6
+      }
+    },
+    {
+      "name": "Chickpea",
+      "hi": "चना",
+      "seasons": [
+        "rabi"
+      ],
+      "shade": "moderate",
+      "yieldQtlPerAcre": 7,
+      "priceInrPerQtl": 5650,
+      "costInrPerAcre": 12000,
+      "waterMm": 250,
+      "kc": 0.9,
+      "soils": {
+        "black": 1.0,
+        "loamy": 0.9,
+        "red": 0.7
+      }
+    },
+    {
+      "name": "Garlic",
+      "hi": "लहसुन",
+      "seasons": [
+        "rabi"
+      ],
+      "shade": "moderate",
+      "yieldQtlPerAcre": 35,
+      "priceInrPerQtl": 6000,
+      "costInrPerAcre": 70000,
+      "waterMm": 400,
+      "kc": 0.95,
+      "soils": {
+        "black": 0.9,
+        "loamy": 1.0,
+        "alluvial": 0.95
+      }
+    },
+    {
+      "name": "Onion",
+      "hi": "प्याज",
+      "seasons": [
+        "rabi",
+        "kharif"
+      ],
+      "shade": "moderate",
+      "yieldQtlPerAcre": 100,
+      "priceInrPerQtl": 1600,
+      "costInrPerAcre": 60000,
+      "waterMm": 500,
+      "kc": 1.0,
+      "soils": {
+        "black": 0.85,
+        "loamy": 1.0,
+        "alluvial": 1.0
+      }
+    },
+    {
+      "name": "Turmeric",
+      "hi": "हल्दी",
+      "seasons": [
+        "kharif"
+      ],
+      "shade": "tolerant",
+      "yieldQtlPerAcre": 25,
+      "priceInrPerQtl": 9500,
+      "costInrPerAcre": 80000,
+      "waterMm": 1200,
+      "kc": 1.05,
+      "soils": {
+        "black": 0.75,
+        "loamy": 1.0,
+        "red": 0.9
+      }
+    },
+    {
+      "name": "Ginger",
+      "hi": "अदरक",
+      "seasons": [
+        "kharif"
+      ],
+      "shade": "tolerant",
+      "yieldQtlPerAcre": 60,
+      "priceInrPerQtl": 4000,
+      "costInrPerAcre": 120000,
+      "waterMm": 1100,
+      "kc": 1.0,
+      "soils": {
+        "black": 0.6,
+        "loamy": 1.0,
+        "red": 0.9
+      }
+    },
+    {
+      "name": "Spinach",
+      "hi": "पालक",
+      "seasons": [
+        "rabi",
+        "zaid"
+      ],
+      "shade": "tolerant",
+      "yieldQtlPerAcre": 60,
+      "priceInrPerQtl": 1200,
+      "costInrPerAcre": 25000,
+      "waterMm": 300,
+      "kc": 1.0,
+      "soils": {
+        "black": 0.85,
+        "loamy": 1.0,
+        "alluvial": 1.0
+      }
+    },
+    {
+      "name": "Coriander",
+      "hi": "धनिया",
+      "seasons": [
+        "rabi",
+        "zaid"
+      ],
+      "shade": "tolerant",
+      "yieldQtlPerAcre": 25,
+      "priceInrPerQtl": 3500,
+      "costInrPerAcre": 22000,
+      "waterMm": 300,
+      "kc": 0.95,
+      "soils": {
+        "black": 0.9,
+        "loamy": 1.0
+      }
+    },
+    {
+      "name": "Fenugreek",
+      "hi": "मेथी",
+      "seasons": [
+        "rabi"
+      ],
+      "shade": "tolerant",
+      "yieldQtlPerAcre": 40,
+      "priceInrPerQtl": 2000,
+      "costInrPerAcre": 20000,
+      "waterMm": 300,
+      "kc": 0.95,
+      "soils": {
+        "black": 0.9,
+        "loamy": 1.0
+      }
+    },
+    {
+      "name": "Tomato",
+      "hi": "टमाटर",
+      "seasons": [
+        "rabi",
+        "zaid",
+        "kharif"
+      ],
+      "shade": "moderate",
+      "yieldQtlPerAcre": 120,
+      "priceInrPerQtl": 1300,
+      "costInrPerAcre": 90000,
+      "waterMm": 600,
+      "kc": 1.1,
+      "soils": {
+        "black": 0.7,
+        "loamy": 1.0,
+        "red": 0.8
+      }
+    },
+    {
+      "name": "Chili",
+      "hi": "मिर्च",
+      "seasons": [
+        "kharif",
+        "rabi"
+      ],
+      "shade": "moderate",
+      "yieldQtlPerAcre": 50,
+      "priceInrPerQtl": 4000,
+      "costInrPerAcre": 70000,
+      "waterMm": 600,
+      "kc": 1.05,
+      "soils": {
+        "black": 0.9,
+        "loamy": 1.0
+      }
+    },
+    {
+      "name": "Maize",
+      "hi": "मक्का",
+      "seasons": [
+        "kharif"
+      ],
+      "shade": "intolerant",
+      "yieldQtlPerAcre": 20,
+      "priceInrPerQtl": 2400,
+      "costInrPerAcre": 18000,
+      "waterMm": 500,
+      "kc": 1.15,
+      "soils": {
+        "black": 0.9,
+        "loamy": 1.0,
+        "red": 0.8
+      }
+    }
+  ],
+  "mandis": [
+    {
+      "name": "Indore (Chhawni Anaj Mandi)",
+      "hi": "इंदौर (छावनी अनाज मंडी)",
+      "district": "Indore",
+      "lat": 22.7086,
+      "lon": 75.8766,
+      "commodities": [
+        "Wheat",
+        "Soybean",
+        "Chickpea",
+        "Maize"
+      ],
+      "enam": true
+    },
+    {
+      "name": "Indore (Devi Ahilyabai Holkar Fruit & Veg Mandi)",
+      "hi": "इंदौर (देवी अहिल्याबाई होलकर फल-सब्ज़ी मंडी)",
+      "district": "Indore",
+      "lat": 22.6766,
+      "lon": 75.8466,
+      "commodities": [
+        "Onion",
+        "Garlic",
+        "Tomato",
+        "Potato"
+      ],
+      "enam": true
+    },
+    {
+      "name": "Ujjain",
+      "hi": "उज्जैन",
+      "district": "Ujjain",
+      "lat": 23.1765,
+      "lon": 75.7885,
+      "commodities": [
+        "Wheat",
+        "Soybean",
+        "Chickpea",
+        "Garlic"
+      ],
+      "enam": true
+    },
+    {
+      "name": "Dewas",
+      "hi": "देवास",
+      "district": "Dewas",
+      "lat": 22.9676,
+      "lon": 76.0534,
+      "commodities": [
+        "Wheat",
+        "Soybean",
+        "Chickpea"
+      ],
+      "enam": true
+    },
+    {
+      "name": "Dhar",
+      "hi": "धार",
+      "district": "Dhar",
+      "lat": 22.6013,
+      "lon": 75.3025,
+      "commodities": [
+        "Wheat",
+        "Soybean",
+        "Garlic"
+      ],
+      "enam": true
+    },
+    {
+      "name": "Mandsaur",
+      "hi": "मंदसौर",
+      "district": "Mandsaur",
+      "lat": 24.0734,
+      "lon": 75.0694,
+      "commodities": [
+        "Garlic",
+        "Soybean",
+        "Coriander",
+        "Wheat"
+      ],
+      "enam": true
+    },
+    {
+      "name": "Neemuch",
+      "hi": "नीमच",
+      "district": "Neemuch",
+      "lat": 24.4764,
+      "lon": 74.8624,
+      "commodities": [
+        "Garlic",
+        "Coriander",
+        "Soybean"
+      ],
+      "enam": true
+    },
+    {
+      "name": "Ratlam",
+      "hi": "रतलाम",
+      "district": "Ratlam",
+      "lat": 23.3315,
+      "lon": 75.0367,
+      "commodities": [
+        "Garlic",
+        "Onion",
+        "Soybean",
+        "Wheat"
+      ],
+      "enam": true
+    },
+    {
+      "name": "Shajapur",
+      "hi": "शाजापुर",
+      "district": "Shajapur",
+      "lat": 23.4273,
+      "lon": 76.273,
+      "commodities": [
+        "Onion",
+        "Soybean",
+        "Wheat"
+      ],
+      "enam": true
+    }
+  ],
+  "storage": [
+    {
+      "id": "mlw-st-1",
+      "name": "Indore FPO solar cold room (sample)",
+      "type": "solar_cold_room",
+      "district": "Indore",
+      "lat": 22.75,
+      "lon": 75.9,
+      "capacityT": 15,
+      "ratePerQtlPerMonth": 45,
+      "commodities": [
+        "Tomato",
+        "Onion",
+        "Garlic",
+        "Spinach"
+      ],
+      "sample": true
+    },
+    {
+      "id": "mlw-st-2",
+      "name": "Dewas WDRA warehouse (sample)",
+      "type": "warehouse_wdra",
+      "district": "Dewas",
+      "lat": 22.96,
+      "lon": 76.06,
+      "capacityT": 2500,
+      "ratePerQtlPerMonth": 9,
+      "commodities": [
+        "Wheat",
+        "Soybean",
+        "Chickpea",
+        "Maize"
+      ],
+      "sample": true
+    },
+    {
+      "id": "mlw-st-3",
+      "name": "Ujjain cold storage (sample)",
+      "type": "cold_storage",
+      "district": "Ujjain",
+      "lat": 23.18,
+      "lon": 75.79,
+      "capacityT": 5000,
+      "ratePerQtlPerMonth": 30,
+      "commodities": [
+        "Potato",
+        "Garlic",
+        "Onion"
+      ],
+      "sample": true
+    },
+    {
+      "id": "mlw-st-4",
+      "name": "Mandsaur garlic ventilated store (sample)",
+      "type": "ventilated_store",
+      "district": "Mandsaur",
+      "lat": 24.07,
+      "lon": 75.07,
+      "capacityT": 800,
+      "ratePerQtlPerMonth": 15,
+      "commodities": [
+        "Garlic",
+        "Onion"
+      ],
+      "sample": true
+    }
+  ],
+  "msme": {
+    "clusters": [
+      {
+        "id": "pithampur",
+        "name": "Pithampur industrial area",
+        "district": "Dhar",
+        "sectors": [
+          "auto_components",
+          "pharma",
+          "packaging"
+        ]
+      },
+      {
+        "id": "sanwer_road",
+        "name": "Sanwer Road industrial area, Indore",
+        "district": "Indore",
+        "sectors": [
+          "namkeen_food",
+          "plastics",
+          "engineering"
+        ]
+      },
+      {
+        "id": "indore_garments",
+        "name": "Indore readymade garment cluster",
+        "district": "Indore",
+        "sectors": [
+          "garments"
+        ]
+      },
+      {
+        "id": "maheshwar",
+        "name": "Maheshwari handloom cluster",
+        "district": "Khargone",
+        "sectors": [
+          "handloom"
+        ]
+      },
+      {
+        "id": "dewas_ia",
+        "name": "Dewas industrial area",
+        "district": "Dewas",
+        "sectors": [
+          "engineering",
+          "pharma"
+        ]
+      }
+    ],
+    "odop": {
+      "Indore": "Namkeen",
+      "Dhar": "Bagh Print",
+      "Khargone": "Maheshwari saree / Chilli",
+      "Ratlam": "Ratlami Sev",
+      "Mandsaur": "Garlic",
+      "Neemuch": "Coriander",
+      "Dewas": "Potato products",
+      "Ujjain": "Onion"
+    },
+    "schemes": [
+      {
+        "id": "mp_msme_energy_audit",
+        "name": {
+          "en": "MP MSME Policy 2025 — Energy audit reimbursement",
+          "hi": "म.प्र. एमएसएमई नीति 2025 — ऊर्जा ऑडिट प्रतिपूर्ति",
+          "or": "ମ.ପ୍ର. MSME ନୀତି 2025 — ଶକ୍ତି ଅଡିଟ୍ ପ୍ରତିପୂରଣ"
+        },
+        "pct": 50,
+        "capInr": 100000,
+        "basis": "energy_audit_cost",
+        "requires": [
+          "udyam",
+          "electricity_bill"
+        ],
+        "sectors": [
+          "all"
+        ],
+        "agency": "MSME Dept, Govt. of MP",
+        "note": "50 % of audit cost (per policy summary; verify cap with the department)",
+        "states": [
+          "Madhya Pradesh"
+        ]
+      },
+      {
+        "id": "mp_msme_zld",
+        "name": {
+          "en": "MP MSME Policy 2025 — ZLD / pollution control equipment",
+          "hi": "म.प्र. एमएसएमई नीति 2025 — ZLD / प्रदूषण नियंत्रण उपकरण",
+          "or": "ମ.ପ୍ର. MSME ନୀତି 2025 — ZLD / ପ୍ରଦୂଷଣ ନିୟନ୍ତ୍ରଣ"
+        },
+        "pct": 50,
+        "capInr": 5000000,
+        "basis": "pollution_equipment_cost",
+        "requires": [
+          "udyam",
+          "machinery_invoice"
+        ],
+        "sectors": [
+          "pharma",
+          "namkeen_food",
+          "garments",
+          "handloom",
+          "engineering",
+          "auto_components",
+          "plastics"
+        ],
+        "agency": "MSME Dept, Govt. of MP",
+        "states": [
+          "Madhya Pradesh"
+        ]
+      },
+      {
+        "id": "mp_msme_export_freight",
+        "name": {
+          "en": "MP MSME Policy 2025 — Export freight assistance",
+          "hi": "म.प्र. एमएसएमई नीति 2025 — निर्यात भाड़ा सहायता",
+          "or": "ମ.ପ୍ର. MSME ନୀତି 2025 — ରପ୍ତାନି ଭଡ଼ା ସହାୟତା"
+        },
+        "pct": 50,
+        "capInr": 2000000,
+        "basis": "export_freight_cost",
+        "requires": [
+          "udyam",
+          "iec"
+        ],
+        "sectors": [
+          "all"
+        ],
+        "agency": "MSME Dept, Govt. of MP",
+        "states": [
+          "Madhya Pradesh"
+        ]
+      },
+      {
+        "id": "mp_msme_odop_branding",
+        "name": {
+          "en": "ODOP branding & marketing support",
+          "hi": "ओडीओपी ब्रांडिंग और मार्केटिंग सहायता",
+          "or": "ODOP ବ୍ରାଣ୍ଡିଂ ଓ ମାର୍କେଟିଂ ସହାୟତା"
+        },
+        "pct": 50,
+        "capInr": 500000,
+        "basis": "branding_cost",
+        "requires": [
+          "udyam"
+        ],
+        "odopOnly": true,
+        "sectors": [
+          "all"
+        ],
+        "agency": "MSME Dept, Govt. of MP",
+        "states": [
+          "Madhya Pradesh"
+        ]
+      },
+      {
+        "id": "mp_msme_solar",
+        "name": {
+          "en": "Rooftop solar for MSME units (green energy)",
+          "hi": "एमएसएमई इकाइयों के लिए रूफटॉप सोलर",
+          "or": "MSME ପାଇଁ ଛାତ ଉପର ସୋଲାର"
+        },
+        "pct": 25,
+        "capInr": 2500000,
+        "basis": "solar_capex",
+        "requires": [
+          "udyam",
+          "electricity_bill"
+        ],
+        "sectors": [
+          "all"
+        ],
+        "agency": "MSME Dept / MPUVNL",
+        "states": [
+          "Madhya Pradesh"
+        ]
+      },
+      {
+        "id": "pmegp",
+        "name": {
+          "en": "PMEGP — new unit margin money subsidy",
+          "hi": "पीएमईजीपी — नई इकाई मार्जिन मनी सब्सिडी",
+          "or": "PMEGP — ନୂଆ ୟୁନିଟ୍ ମାର୍ଜିନ ମନି ସବସିଡି"
+        },
+        "pct": 25,
+        "capInr": 1250000,
+        "basis": "project_cost",
+        "requires": [
+          "aadhaar"
+        ],
+        "newUnitOnly": true,
+        "sectors": [
+          "all"
+        ],
+        "agency": "KVIC (central)"
+      },
+      {
+        "id": "zed",
+        "name": {
+          "en": "MSME ZED certification support",
+          "hi": "एमएसएमई ZED प्रमाणन सहायता",
+          "or": "MSME ZED ପ୍ରମାଣପତ୍ର ସହାୟତା"
+        },
+        "pct": 80,
+        "capInr": 50000,
+        "basis": "certification_cost",
+        "requires": [
+          "udyam"
+        ],
+        "microOnly": false,
+        "sectors": [
+          "all"
+        ],
+        "agency": "Ministry of MSME (central)"
+      },
+      {
+        "id": "cgtmse",
+        "name": {
+          "en": "CGTMSE — collateral-free loan guarantee",
+          "hi": "सीजीटीएमएसई — बिना गारंटी ऋण",
+          "or": "CGTMSE — ବନ୍ଧକ ବିନା ଋଣ"
+        },
+        "pct": 0,
+        "capInr": 0,
+        "basis": "loan",
+        "requires": [
+          "udyam"
+        ],
+        "sectors": [
+          "all"
+        ],
+        "agency": "CGTMSE (central)",
+        "note": "Loan guarantee up to ₹5 crore — not a cash subsidy"
+      }
+    ]
+  },
+  "grainSpecs": {
+    "source": "FCI / AGMARK FAQ norms (indicative)",
+    "Wheat": {
+      "moisturePctMax": 12,
+      "foreignMatterPctMax": 0.75,
+      "damagedPctMax": 2,
+      "brokenShriveledPctMax": 6,
+      "weeviledPctMax": 1,
+      "otherGrainsPctMax": 2
+    },
+    "Soybean": {
+      "moisturePctMax": 12,
+      "foreignMatterPctMax": 1,
+      "damagedPctMax": 2,
+      "brokenShriveledPctMax": 5,
+      "weeviledPctMax": 1,
+      "otherGrainsPctMax": 2
+    },
+    "Chickpea": {
+      "moisturePctMax": 12,
+      "foreignMatterPctMax": 1,
+      "damagedPctMax": 3,
+      "brokenShriveledPctMax": 4,
+      "weeviledPctMax": 2,
+      "otherGrainsPctMax": 2
+    },
+    "Garlic": {
+      "minBulbDiaMm": 25,
+      "damagedPctMax": 3,
+      "foreignMatterPctMax": 1,
+      "sproutedPctMax": 2
+    },
+    "Onion": {
+      "minBulbDiaMm": 45,
+      "damagedPctMax": 3,
+      "foreignMatterPctMax": 1,
+      "sproutedPctMax": 2
+    },
+    "Maize": {
+      "moisturePctMax": 14,
+      "foreignMatterPctMax": 1,
+      "damagedPctMax": 3,
+      "brokenShriveledPctMax": 3,
+      "weeviledPctMax": 1,
+      "otherGrainsPctMax": 2
+    }
+  },
+  "parametric": [
+    {
+      "id": "wheat_flowering_heat",
+      "crop": "Wheat",
+      "stageDays": [
+        70,
+        100
+      ],
+      "metric": "tmax",
+      "op": ">",
+      "value": 35,
+      "consecutiveDays": 3,
+      "severity": "high",
+      "note": "Terminal heat during anthesis/grain fill"
+    },
+    {
+      "id": "extreme_heat",
+      "crop": "*",
+      "metric": "tmax",
+      "op": ">",
+      "value": 44,
+      "consecutiveDays": 4,
+      "severity": "high"
+    },
+    {
+      "id": "extreme_rain",
+      "crop": "*",
+      "metric": "rain",
+      "op": ">=",
+      "value": 65,
+      "consecutiveDays": 1,
+      "severity": "high"
+    },
+    {
+      "id": "soybean_dry_spell",
+      "crop": "Soybean",
+      "stageDays": [
+        25,
+        80
+      ],
+      "metric": "rain",
+      "op": "<",
+      "value": 2.5,
+      "consecutiveDays": 14,
+      "severity": "medium"
+    },
+    {
+      "id": "irradiance_collapse",
+      "crop": "*",
+      "metric": "radiationRatio",
+      "op": "<",
+      "value": 0.35,
+      "consecutiveDays": 3,
+      "severity": "medium",
+      "note": "Insolation < 35 % of clear-sky for 3 days (hail/dust storm/extreme cloud)"
+    }
+  ],
+  "emissions": {
+    "gridKgPerKwh": 0.82,
+    "dieselKgPerLitre": 2.68,
+    "dieselPumpLitresPerKwhHydraulic": 0.95
+  }
+}

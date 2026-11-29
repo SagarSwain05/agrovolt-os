@@ -31,7 +31,7 @@ const UserSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["farmer", "epc", "fpo", "admin"],
+      enum: ["farmer", "epc", "fpo", "msme", "technician", "csc", "admin"],
       default: "farmer"
     },
     partnerCode: {
@@ -46,6 +46,21 @@ const UserSchema = new mongoose.Schema(
     farmId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Farm"
+    },
+    // AgriStack Farmer ID (self-declared until the AgriStack registry API is available)
+    agristackId: {
+      type: String,
+      trim: true
+    },
+    agristackVerified: {
+      type: String,
+      enum: ["self_declared", "document", "registry"],
+      default: undefined
+    },
+    // Set when a CSC / FPO operator registered this account on the user's behalf (with consent)
+    assistedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User"
     },
     carbonBalance: {
       type: Number,

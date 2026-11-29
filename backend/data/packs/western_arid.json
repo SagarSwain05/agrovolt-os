@@ -1,0 +1,33 @@
+{
+  "id": "western_arid",
+  "order": 3,
+  "name": { "en": "Western Arid Belt", "hi": "पश्चिमी शुष्क क्षेत्र", "or": "ପଶ୍ଚିମ ଶୁଷ୍କ ଅଞ୍ଚଳ" },
+  "states": ["Rajasthan", "Gujarat", "Haryana", "Punjab", "Maharashtra", "Delhi"],
+  "centroid": { "lat": 26.9, "lon": 73.0 },
+  "defaultLanguage": "hi",
+  "dialects": ["Marwari", "Mewari", "Gujarati"],
+  "agroClimate": "Arid/semi-arid, very high irradiance (5.5–6.5 kWh/m²/day), 250–600 mm rain, dust storms (high soiling)",
+  "soil": { "default": "sandy", "notes": "Aridisols / sandy loams with low water holding — shade gives the largest water savings here", "fieldCapacityPct": 15, "wiltingPointPct": 6 },
+  "rainfallMm": 400,
+  "soilingPctPerDryDay": 0.35,
+  "tariffs": {
+    "asOf": "2026", "indicative": true, "source": "RERC / GERC tariff orders — indicative",
+    "discoms": [{ "id": "jdvvnl", "name": "Jodhpur Vidyut Vitran Nigam", "districts": ["Jodhpur", "Barmer", "Bikaner", "Jaisalmer"] }, { "id": "ugvcl", "name": "Uttar Gujarat Vij Co.", "districts": ["Mehsana", "Banaskantha", "Patan"] }],
+    "kusumAFeedInPerKwh": 3.14, "kusumCFeedInPerKwh": 3.14, "agriGridPerKwh": 0.9, "commercialPerKwh": 8.2, "industrialLtPerKwh": 7.6,
+    "p2pBandPerKwh": { "min": 3.6, "max": 7.0 }, "dieselPerLitre": 92
+  },
+  "schemes": [],
+  "mandis": [
+    { "name": "Jodhpur (Mandore)", "hi": "जोधपुर", "district": "Jodhpur", "lat": 26.3505, "lon": 73.0400, "commodities": ["Cumin", "Mustard", "Wheat"], "enam": true },
+    { "name": "Unjha", "hi": "ऊंझा", "district": "Mehsana", "lat": 23.8040, "lon": 72.3950, "commodities": ["Cumin", "Fennel", "Isabgol"], "enam": true }
+  ],
+  "storage": [
+    { "id": "wst-st-1", "name": "Jodhpur RSWC warehouse (sample)", "type": "warehouse_wdra", "district": "Jodhpur", "lat": 26.29, "lon": 73.02, "capacityT": 2000, "ratePerQtlPerMonth": 8, "commodities": ["Wheat", "Mustard", "Cumin"], "sample": true }
+  ],
+  "crops_extra": [
+    { "name": "Cumin", "hi": "जीरा", "seasons": ["rabi"], "shade": "moderate", "yieldQtlPerAcre": 2.5, "priceInrPerQtl": 22000, "costInrPerAcre": 20000, "waterMm": 300, "kc": 0.9, "soils": { "sandy": 1.0, "loamy": 0.9 } },
+    { "name": "Mustard", "hi": "सरसों", "seasons": ["rabi"], "shade": "intolerant", "yieldQtlPerAcre": 6, "priceInrPerQtl": 5950, "costInrPerAcre": 12000, "waterMm": 250, "kc": 1.0, "soils": { "sandy": 0.9, "loamy": 1.0 } },
+    { "name": "Aloe vera", "hi": "एलोवेरा", "seasons": ["kharif", "rabi", "zaid"], "shade": "tolerant", "yieldQtlPerAcre": 100, "priceInrPerQtl": 800, "costInrPerAcre": 30000, "waterMm": 250, "kc": 0.5, "soils": { "sandy": 1.0, "loamy": 0.9 } }
+  ],
+  "msme": { "clusters": [{ "id": "unjha_spice", "name": "Unjha spice processing cluster", "district": "Mehsana", "sectors": ["spice_processing"] }], "odop": { "Jodhpur": "Handicraft furniture", "Mehsana": "Spices" } }
+}

@@ -1,33 +1,50 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const crypto = require("crypto");
 require("dotenv").config();
 
 const app = express();
 app.set("trust proxy", 1);
+app.disable("x-powered-by");
 
-// Middleware
-const allowedOrigins = [
-  'http://localhost:3000',
-  process.env.FRONTEND_URL,
-].filter(Boolean);
-
+// ── CORS: the web app, its Vercel previews and local dev. Requests without an
+// Origin (devices, partner servers, curl) are allowed; auth is enforced per route.
+const allowedOrigins = ["http://localhost:3000", "http://127.0.0.1:3000", process.env.FRONTEND_URL, ...(process.env.CORS_ORIGINS || "").split(",")]
+  .map((s) => (s || "").trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+const previewRe = /^https:\/\/agrovolt-[a-z0-9-]+\.vercel\.app$/i;
 app.use(cors({
-  origin: function (origin, callback) {
-    // Allow requests with no origin (mobile apps, Postman, curl)
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.some(allowed => origin.startsWith(allowed))) {
-      return callback(null, true);
-    }
-    // In production, also allow any vercel.app subdomain
-    if (origin.endsWith('.vercel.app')) return callback(null, true);
-    callback(null, true); // Allow all for now — tighten later
+  origin(origin, cb) {
+    if (!origin) return cb(null, true);
+    const o = origin.replace(/\/+$/, "");
+    if (allowedOrigins.includes(o) || previewRe.test(o) || o === "https://agrovolt-ai.vercel.app") return cb(null, true);
+    cb(null, false);
   },
   credentials: true,
-  exposedHeaders: ['X-TTS-Provider', 'X-TTS-Voice'],
+  exposedHeaders: ["X-TTS-Provider", "X-TTS-Voice", "X-Request-Id"],
 }));
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ limit: '50mb', extended: true }));
+
+// ── Request id + timing (structured log line for slow / failed requests)
+app.use((req, res, next) => {
+  req.id = req.headers["x-request-id"] || crypto.randomBytes(6).toString("hex");
+  res.set("X-Request-Id", req.id);
+  const t0 = Date.now();
+  res.on("finish", () => {
+    const ms = Date.now() - t0;
+    if (res.statusCode >= 500 || ms > 8000) {
+      console.log(JSON.stringify({ lvl: res.statusCode >= 500 ? "error" : "slow", id: req.id, m: req.method, p: req.originalUrl.split("?")[0], s: res.statusCode, ms }));
+    }
+  });
+  next();
+});
+
+// ── Body limits: small by default; uploads (images, audio, documents, video) get more.
+const BIG_BODY = /^\/api\/(scan|disease|lens|docs|assistant\/chat|kaushal\/attempts|partner\/v1\/(panel|crop)-diagnostics|udyog\/docs|land|quality|whatsapp)/;
+const bigJson = express.json({ limit: "30mb" });
+const smallJson = express.json({ limit: "1mb" });
+app.use((req, res, next) => (BIG_BODY.test(req.path) ? bigJson : smallJson)(req, res, next));
+app.use(express.urlencoded({ limit: "1mb", extended: true }));
 
 // Routes
 app.use("/api/auth", require("./routes/authRoutes"));
@@ -49,30 +66,22 @@ app.use("/api/assistant", require("./routes/assistantRoutes"));
 app.use("/api/district", require("./routes/districtRoutes"));
 app.use("/api/schemes", require("./routes/schemeRoutes"));
 app.use("/api/reports", require("./routes/reportRoutes"));
-
-// MongoDB Connection
-mongoose
-  .connect(process.env.MONGO_URI, process.env.MONGO_DB_NAME ? { dbName: process.env.MONGO_DB_NAME } : {})
-  .then(() => {
-    console.log("✅ MongoDB Connected");
-    require("./services/mqttBridge").start();
-    require("./services/scheduler").start();
-  })
-  .catch((err) => console.log("❌ MongoDB Error:", err));
+app.use("/api/packs", require("./routes/packRoutes"));
+app.use("/api/verify", require("./routes/verifyRoutes"));
+app.use("/api/docs", require("./routes/docRoutes").docs);
+app.use("/api/land", require("./routes/docRoutes").land);
+app.use("/api/feasibility", require("./routes/feasibilityRoutes"));
 
 // Root endpoint
 app.get("/", (req, res) => {
-  res.json({
-    message: "🌾⚡ AgroVolt AI Backend Running",
-    version: "1.0.0",
-    status: "active"
-  });
+  res.json({ message: "🌾⚡ AgroVolt OS API", version: "2.0.0", status: "active" });
 });
 
 // Health check
 app.get("/health", (req, res) => {
   res.json({
     status: "healthy",
+    version: "2.0.0",
     db: ["disconnected", "connected", "connecting", "disconnecting"][mongoose.connection.readyState] || "unknown",
     assistant: require("./services/llm").isConfigured() ? "gemini" : "rules",
     mqtt: { broker: require("./services/mqttBroker").status(), bridge: require("./services/mqttBridge").status() },
@@ -80,18 +89,40 @@ app.get("/health", (req, res) => {
   });
 });
 
+app.use("/api", (req, res) => res.status(404).json({ success: false, message: "Not found" }));
+
 // Error handling middleware
 app.use((err, req, res, next) => {
-  console.error(err.stack);
+  if (err.type === "entity.too.large") return res.status(413).json({ success: false, message: "Upload too large" });
+  if (err.type === "entity.parse.failed") return res.status(400).json({ success: false, message: "Invalid JSON" });
+  console.error(JSON.stringify({ lvl: "error", id: req.id, p: req.originalUrl, err: err.message, stack: (err.stack || "").split("\n").slice(0, 4).join(" | ") }));
   res.status(500).json({
     success: false,
     message: "Internal server error",
+    requestId: req.id,
     error: process.env.NODE_ENV === "development" ? err.message : undefined
   });
 });
 
-const PORT = process.env.PORT || 5000;
-const server = app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-});
-require("./services/mqttBroker").attach(server);
+/** Connect to MongoDB and start background services. */
+async function connect({ background = true } = {}) {
+  await mongoose.connect(process.env.MONGO_URI, process.env.MONGO_DB_NAME ? { dbName: process.env.MONGO_DB_NAME } : {});
+  console.log("✅ MongoDB Connected");
+  if (background) {
+    require("./services/mqttBridge").start();
+    require("./services/scheduler").start();
+  }
+}
+
+module.exports = { app, connect };
+
+if (require.main === module) {
+  connect().catch((err) => {
+    console.error("❌ MongoDB Error:", err.message);
+    // Fail fast in production so the platform restarts the instance
+    if (process.env.NODE_ENV === "production") process.exit(1);
+  });
+  const PORT = process.env.PORT || 5000;
+  const server = app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+  require("./services/mqttBroker").attach(server);
+}

@@ -15,7 +15,7 @@ exports.getDistrict = async (req, res) => {
     const district = req.query.district ?? own?.location?.district ?? "";
     const state = req.query.state ?? own?.location?.state ?? "Odisha";
 
-    const farmFilter = { "location.state": state };
+    const farmFilter = { "location.state": state, kind: { $ne: "site" } };
     if (district) farmFilter["location.district"] = district;
     const farms = await Farm.find(farmFilter).select("_id farmSize solarInstalled solarCapacityKW location.district cropUnderPanels").lean();
     const ids = farms.map((f) => f._id);
@@ -46,7 +46,7 @@ exports.getDistrict = async (req, res) => {
       ]),
       Telemetry.distinct("farmId", { farmId: { $in: ids }, source: "device", ts: { $gte: new Date(Date.now() - 86400000) } }),
       Farm.aggregate([
-        { $match: { "location.state": state } },
+        { $match: { "location.state": state, kind: { $ne: "site" } } },
         { $group: { _id: "$location.district", farms: { $sum: 1 } } },
         { $sort: { farms: -1 } },
       ]),

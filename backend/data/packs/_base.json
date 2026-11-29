@@ -1,0 +1,501 @@
+{
+  "id": "_base",
+  "grainSpecs": {
+    "source": "FCI / AGMARK FAQ norms (indicative)",
+    "Wheat": {
+      "moisturePctMax": 12,
+      "foreignMatterPctMax": 0.75,
+      "damagedPctMax": 2,
+      "brokenShriveledPctMax": 6,
+      "weeviledPctMax": 1,
+      "otherGrainsPctMax": 2
+    },
+    "Soybean": {
+      "moisturePctMax": 12,
+      "foreignMatterPctMax": 1,
+      "damagedPctMax": 2,
+      "brokenShriveledPctMax": 5,
+      "weeviledPctMax": 1,
+      "otherGrainsPctMax": 2
+    },
+    "Chickpea": {
+      "moisturePctMax": 12,
+      "foreignMatterPctMax": 1,
+      "damagedPctMax": 3,
+      "brokenShriveledPctMax": 4,
+      "weeviledPctMax": 2,
+      "otherGrainsPctMax": 2
+    },
+    "Garlic": {
+      "minBulbDiaMm": 25,
+      "damagedPctMax": 3,
+      "foreignMatterPctMax": 1,
+      "sproutedPctMax": 2
+    },
+    "Onion": {
+      "minBulbDiaMm": 45,
+      "damagedPctMax": 3,
+      "foreignMatterPctMax": 1,
+      "sproutedPctMax": 2
+    },
+    "Maize": {
+      "moisturePctMax": 14,
+      "foreignMatterPctMax": 1,
+      "damagedPctMax": 3,
+      "brokenShriveledPctMax": 3,
+      "weeviledPctMax": 1,
+      "otherGrainsPctMax": 2
+    }
+  },
+  "parametric": [
+    {
+      "id": "extreme_heat",
+      "crop": "*",
+      "metric": "tmax",
+      "op": ">",
+      "value": 44,
+      "consecutiveDays": 4,
+      "severity": "high"
+    },
+    {
+      "id": "extreme_rain",
+      "crop": "*",
+      "metric": "rain",
+      "op": ">=",
+      "value": 65,
+      "consecutiveDays": 1,
+      "severity": "high"
+    },
+    {
+      "id": "irradiance_collapse",
+      "crop": "*",
+      "metric": "radiationRatio",
+      "op": "<",
+      "value": 0.35,
+      "consecutiveDays": 3,
+      "severity": "medium",
+      "note": "Insolation < 35 % of clear-sky for 3 days (hail/dust storm/extreme cloud)"
+    }
+  ],
+  "emissions": {
+    "gridKgPerKwh": 0.82,
+    "dieselKgPerLitre": 2.68,
+    "dieselPumpLitresPerKwhHydraulic": 0.95
+  },
+  "solarCapex": {
+    "indicative": true,
+    "source": "MNRE benchmark costs & market quotes 2025–26 (indicative)",
+    "groundPerKw": 42000,
+    "agrivoltaicPerKw": 58000,
+    "pumpByHp": {
+      "2": 145000,
+      "3": 185000,
+      "5": 275000,
+      "10": 490000,
+      "7.5": 375000
+    },
+    "omPctPerYear": 1.2,
+    "degradationPctPerYear": 0.5
+  },
+  "crops": [
+    {
+      "name": "Soybean",
+      "hi": "सोयाबीन",
+      "seasons": [
+        "kharif"
+      ],
+      "shade": "intolerant",
+      "yieldQtlPerAcre": 4.5,
+      "priceInrPerQtl": 4900,
+      "costInrPerAcre": 14000,
+      "waterMm": 450,
+      "kc": 1,
+      "soils": {
+        "black": 1,
+        "loamy": 0.9,
+        "red": 0.7,
+        "sandy": 0.5
+      }
+    },
+    {
+      "name": "Wheat",
+      "hi": "गेहूं",
+      "seasons": [
+        "rabi"
+      ],
+      "shade": "intolerant",
+      "yieldQtlPerAcre": 18,
+      "priceInrPerQtl": 2585,
+      "costInrPerAcre": 20000,
+      "waterMm": 450,
+      "kc": 1.05,
+      "soils": {
+        "black": 1,
+        "loamy": 0.95,
+        "alluvial": 1,
+        "red": 0.6
+      }
+    },
+    {
+      "name": "Chickpea",
+      "hi": "चना",
+      "seasons": [
+        "rabi"
+      ],
+      "shade": "moderate",
+      "yieldQtlPerAcre": 7,
+      "priceInrPerQtl": 5650,
+      "costInrPerAcre": 12000,
+      "waterMm": 250,
+      "kc": 0.9,
+      "soils": {
+        "black": 1,
+        "loamy": 0.9,
+        "red": 0.7
+      }
+    },
+    {
+      "name": "Garlic",
+      "hi": "लहसुन",
+      "seasons": [
+        "rabi"
+      ],
+      "shade": "moderate",
+      "yieldQtlPerAcre": 35,
+      "priceInrPerQtl": 6000,
+      "costInrPerAcre": 70000,
+      "waterMm": 400,
+      "kc": 0.95,
+      "soils": {
+        "black": 0.9,
+        "loamy": 1,
+        "alluvial": 0.95
+      }
+    },
+    {
+      "name": "Onion",
+      "hi": "प्याज",
+      "seasons": [
+        "rabi",
+        "kharif"
+      ],
+      "shade": "moderate",
+      "yieldQtlPerAcre": 100,
+      "priceInrPerQtl": 1600,
+      "costInrPerAcre": 60000,
+      "waterMm": 500,
+      "kc": 1,
+      "soils": {
+        "black": 0.85,
+        "loamy": 1,
+        "alluvial": 1
+      }
+    },
+    {
+      "name": "Turmeric",
+      "hi": "हल्दी",
+      "seasons": [
+        "kharif"
+      ],
+      "shade": "tolerant",
+      "yieldQtlPerAcre": 25,
+      "priceInrPerQtl": 9500,
+      "costInrPerAcre": 80000,
+      "waterMm": 1200,
+      "kc": 1.05,
+      "soils": {
+        "black": 0.75,
+        "loamy": 1,
+        "red": 0.9
+      }
+    },
+    {
+      "name": "Ginger",
+      "hi": "अदरक",
+      "seasons": [
+        "kharif"
+      ],
+      "shade": "tolerant",
+      "yieldQtlPerAcre": 60,
+      "priceInrPerQtl": 4000,
+      "costInrPerAcre": 120000,
+      "waterMm": 1100,
+      "kc": 1,
+      "soils": {
+        "black": 0.6,
+        "loamy": 1,
+        "red": 0.9
+      }
+    },
+    {
+      "name": "Spinach",
+      "hi": "पालक",
+      "seasons": [
+        "rabi",
+        "zaid"
+      ],
+      "shade": "tolerant",
+      "yieldQtlPerAcre": 60,
+      "priceInrPerQtl": 1200,
+      "costInrPerAcre": 25000,
+      "waterMm": 300,
+      "kc": 1,
+      "soils": {
+        "black": 0.85,
+        "loamy": 1,
+        "alluvial": 1
+      }
+    },
+    {
+      "name": "Coriander",
+      "hi": "धनिया",
+      "seasons": [
+        "rabi",
+        "zaid"
+      ],
+      "shade": "tolerant",
+      "yieldQtlPerAcre": 25,
+      "priceInrPerQtl": 3500,
+      "costInrPerAcre": 22000,
+      "waterMm": 300,
+      "kc": 0.95,
+      "soils": {
+        "black": 0.9,
+        "loamy": 1
+      }
+    },
+    {
+      "name": "Fenugreek",
+      "hi": "मेथी",
+      "seasons": [
+        "rabi"
+      ],
+      "shade": "tolerant",
+      "yieldQtlPerAcre": 40,
+      "priceInrPerQtl": 2000,
+      "costInrPerAcre": 20000,
+      "waterMm": 300,
+      "kc": 0.95,
+      "soils": {
+        "black": 0.9,
+        "loamy": 1
+      }
+    },
+    {
+      "name": "Tomato",
+      "hi": "टमाटर",
+      "seasons": [
+        "rabi",
+        "zaid",
+        "kharif"
+      ],
+      "shade": "moderate",
+      "yieldQtlPerAcre": 120,
+      "priceInrPerQtl": 1300,
+      "costInrPerAcre": 90000,
+      "waterMm": 600,
+      "kc": 1.1,
+      "soils": {
+        "black": 0.7,
+        "loamy": 1,
+        "red": 0.8
+      }
+    },
+    {
+      "name": "Chili",
+      "hi": "मिर्च",
+      "seasons": [
+        "kharif",
+        "rabi"
+      ],
+      "shade": "moderate",
+      "yieldQtlPerAcre": 50,
+      "priceInrPerQtl": 4000,
+      "costInrPerAcre": 70000,
+      "waterMm": 600,
+      "kc": 1.05,
+      "soils": {
+        "black": 0.9,
+        "loamy": 1
+      }
+    },
+    {
+      "name": "Maize",
+      "hi": "मक्का",
+      "seasons": [
+        "kharif"
+      ],
+      "shade": "intolerant",
+      "yieldQtlPerAcre": 20,
+      "priceInrPerQtl": 2400,
+      "costInrPerAcre": 18000,
+      "waterMm": 500,
+      "kc": 1.15,
+      "soils": {
+        "black": 0.9,
+        "loamy": 1,
+        "red": 0.8
+      }
+    }
+  ],
+  "msme": {
+    "clusters": [],
+    "odop": {},
+    "schemes": [
+      {
+        "id": "pmegp",
+        "name": {
+          "en": "PMEGP — new unit margin money subsidy",
+          "hi": "पीएमईजीपी — नई इकाई मार्जिन मनी सब्सिडी",
+          "or": "PMEGP — ନୂଆ ୟୁନିଟ୍ ମାର୍ଜିନ ମନି ସବସିଡି"
+        },
+        "pct": 25,
+        "capInr": 1250000,
+        "basis": "project_cost",
+        "requires": [
+          "aadhaar"
+        ],
+        "newUnitOnly": true,
+        "sectors": [
+          "all"
+        ],
+        "agency": "KVIC (central)"
+      },
+      {
+        "id": "zed",
+        "name": {
+          "en": "MSME ZED certification support",
+          "hi": "एमएसएमई ZED प्रमाणन सहायता",
+          "or": "MSME ZED ପ୍ରମାଣପତ୍ର ସହାୟତା"
+        },
+        "pct": 80,
+        "capInr": 50000,
+        "basis": "certification_cost",
+        "requires": [
+          "udyam"
+        ],
+        "microOnly": false,
+        "sectors": [
+          "all"
+        ],
+        "agency": "Ministry of MSME (central)"
+      },
+      {
+        "id": "cgtmse",
+        "name": {
+          "en": "CGTMSE — collateral-free loan guarantee",
+          "hi": "सीजीटीएमएसई — बिना गारंटी ऋण",
+          "or": "CGTMSE — ବନ୍ଧକ ବିନା ଋଣ"
+        },
+        "pct": 0,
+        "capInr": 0,
+        "basis": "loan",
+        "requires": [
+          "udyam"
+        ],
+        "sectors": [
+          "all"
+        ],
+        "agency": "CGTMSE (central)",
+        "note": "Loan guarantee up to ₹5 crore — not a cash subsidy"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "id": "pmkusum_b",
+      "name": {
+        "en": "PM-KUSUM Component B — standalone solar pump",
+        "hi": "पीएम-कुसुम घटक B — सोलर पंप",
+        "or": "PM-KUSUM ଘଟକ B — ସୋଲାର ପମ୍ପ"
+      },
+      "type": "pump",
+      "component": "B",
+      "agency": "MNRE + State",
+      "subsidyPct": 60,
+      "farmerSharePct": 40,
+      "loanPct": 30,
+      "maxHp": 7.5,
+      "eligibility": {
+        "minAcres": 0.25,
+        "categories": [
+          "all"
+        ]
+      },
+      "documents": [
+        "Aadhaar",
+        "Land record",
+        "Bank passbook",
+        "Pump details"
+      ],
+      "url": "https://pmkusum.mnre.gov.in"
+    },
+    {
+      "id": "pmkusum_c",
+      "name": {
+        "en": "PM-KUSUM Component C — solarise grid pump / feeder",
+        "hi": "पीएम-कुसुम घटक C — ग्रिड पंप का सौरकरण",
+        "or": "PM-KUSUM ଘଟକ C — ଗ୍ରୀଡ୍ ପମ୍ପ ସୌରକରଣ"
+      },
+      "type": "pump_grid",
+      "component": "C",
+      "agency": "MNRE + State + DISCOM",
+      "subsidyPct": 60,
+      "farmerSharePct": 40,
+      "loanPct": 30,
+      "pvMultiplier": 2,
+      "eligibility": {
+        "gridPumpRequired": true,
+        "categories": [
+          "all"
+        ]
+      },
+      "documents": [
+        "Aadhaar",
+        "Land record",
+        "Electricity connection no.",
+        "Bank passbook"
+      ],
+      "url": "https://pmkusum.mnre.gov.in",
+      "note": "Surplus energy is bought by the DISCOM at the notified tariff."
+    },
+    {
+      "id": "pmkusum_a",
+      "name": {
+        "en": "PM-KUSUM Component A — solar plant on your land (sell to DISCOM)",
+        "hi": "पीएम-कुसुम घटक A — अपनी ज़मीन पर सोलर प्लांट",
+        "or": "PM-KUSUM ଘଟକ A — ନିଜ ଜମିରେ ସୋଲାର ପ୍ଲାଣ୍ଟ"
+      },
+      "type": "plant",
+      "component": "A",
+      "agency": "State nodal agency / DISCOM (25-year PPA)",
+      "subsidyPct": 0,
+      "farmerSharePct": 100,
+      "minKw": 500,
+      "maxKw": 2000,
+      "acresPerMw": 4.5,
+      "agrivoltaicAcresPerMw": 7,
+      "eligibility": {
+        "minAcres": 2,
+        "landTypes": [
+          "barren",
+          "fallow",
+          "cultivable_agrivoltaic"
+        ],
+        "categories": [
+          "all",
+          "fpo",
+          "cooperative"
+        ]
+      },
+      "documents": [
+        "Land record",
+        "Lease/consent",
+        "Net-worth/developer tie-up",
+        "Bank details"
+      ],
+      "url": "https://pmkusum.mnre.gov.in",
+      "note": "No capital subsidy; income from a 25-year power purchase agreement. Small farmers can pool land through an FPO or lease to a developer."
+    }
+  ]
+}

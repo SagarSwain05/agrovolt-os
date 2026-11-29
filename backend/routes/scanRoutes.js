@@ -1,7 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const scanController = require('../controllers/scanController');
-const { optionalAuth } = require('../middleware/authMiddleware');
+const { protect } = require('../middleware/authMiddleware');
+const { quota } = require('../middleware/quota');
+const visionQuota = quota('vision', 60, 60 * 60e3);
 const Farm = require('../models/Farm');
 const DiseaseScan = require('../models/DiseaseScan');
 
@@ -48,8 +50,8 @@ function persistCropScan(req, res, next) {
     next();
 }
 
-router.post('/crop', optionalAuth, persistCropScan, scanController.scanCropDisease);
-router.post('/panel', scanController.scanPanelDefect);
-router.post('/growth', scanController.scanGrowthStage);
+router.post('/crop', protect, visionQuota, persistCropScan, scanController.scanCropDisease);
+router.post('/panel', protect, visionQuota, scanController.scanPanelDefect);
+router.post('/growth', protect, visionQuota, scanController.scanGrowthStage);
 
 module.exports = router;

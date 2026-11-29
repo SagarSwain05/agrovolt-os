@@ -1,0 +1,223 @@
+{
+  "id": "eastern",
+  "order": 2,
+  "name": {
+    "en": "Eastern India & Odisha",
+    "hi": "पूर्वी भारत और ओडिशा",
+    "or": "ପୂର୍ବ ଭାରତ ଓ ଓଡ଼ିଶା"
+  },
+  "states": [
+    "Odisha",
+    "West Bengal",
+    "Bihar",
+    "Jharkhand",
+    "Assam",
+    "Andhra Pradesh",
+    "Tripura",
+    "Manipur",
+    "Meghalaya",
+    "Nagaland",
+    "Mizoram",
+    "Arunachal Pradesh",
+    "Sikkim"
+  ],
+  "centroid": {
+    "lat": 20.3,
+    "lon": 85.8
+  },
+  "defaultLanguage": "or",
+  "dialects": [
+    "Sambalpuri",
+    "Desia"
+  ],
+  "agroClimate": "Humid sub-tropical coast & plateau — 1,400–1,600 mm rain, cyclone-prone coast, paddy-vegetable systems",
+  "soil": {
+    "default": "laterite",
+    "notes": "Red-laterite uplands and alluvial deltas; cyclone-resilient mounts recommended near the coast",
+    "fieldCapacityPct": 30,
+    "wiltingPointPct": 14
+  },
+  "rainfallMm": 1450,
+  "mountNote": "Use cyclone-rated mounting (wind zone V near the Odisha coast, design wind speed ≥ 50 m/s).",
+  "tariffs": {
+    "asOf": "2026",
+    "indicative": true,
+    "source": "OERC / state tariff orders — indicative",
+    "discoms": [
+      {
+        "id": "tpcodl",
+        "name": "TP Central Odisha Distribution Ltd",
+        "districts": [
+          "Khordha",
+          "Cuttack",
+          "Puri",
+          "Nayagarh",
+          "Dhenkanal"
+        ]
+      },
+      {
+        "id": "tpsodl",
+        "name": "TP Southern Odisha Distribution Ltd",
+        "districts": [
+          "Ganjam",
+          "Koraput",
+          "Rayagada"
+        ]
+      }
+    ],
+    "kusumAFeedInPerKwh": 3.08,
+    "kusumCFeedInPerKwh": 3.08,
+    "agriGridPerKwh": 1.5,
+    "commercialPerKwh": 7.7,
+    "industrialLtPerKwh": 7.1,
+    "p2pBandPerKwh": {
+      "min": 3.5,
+      "max": 6.5
+    },
+    "dieselPerLitre": 93
+  },
+  "schemes": [
+    {
+      "id": "odisha_soura_jalanidhi",
+      "name": {
+        "en": "Soura Jalanidhi (Odisha solar pump)",
+        "hi": "सौर जलनिधि (ओडिशा सोलर पंप)",
+        "or": "ସୌର ଜଳନିଧି (ଓଡ଼ିଶା ସୋଲାର ପମ୍ପ)"
+      },
+      "type": "pump",
+      "component": "B",
+      "agency": "Dept. of Agriculture & FE, Odisha",
+      "subsidyPct": 90,
+      "farmerSharePct": 10,
+      "maxHp": 1,
+      "eligibility": {
+        "minAcres": 0.5,
+        "categories": [
+          "all"
+        ]
+      },
+      "documents": [
+        "Aadhaar",
+        "RoR",
+        "Bank passbook"
+      ],
+      "url": "https://agriodisha.nic.in",
+      "note": "0.9 HP solar pump with dug well; verify current status.",
+      "states": [
+        "Odisha"
+      ]
+    }
+  ],
+  "mandis": [
+    {
+      "name": "Bhubaneswar (Unit-1)",
+      "hi": "भुवनेश्वर",
+      "district": "Khordha",
+      "lat": 20.27,
+      "lon": 85.84,
+      "commodities": [
+        "Tomato",
+        "Onion",
+        "Rice"
+      ],
+      "enam": true
+    },
+    {
+      "name": "Cuttack (Chhatrabazar)",
+      "hi": "कटक",
+      "district": "Cuttack",
+      "lat": 20.4625,
+      "lon": 85.883,
+      "commodities": [
+        "Tomato",
+        "Turmeric",
+        "Rice"
+      ],
+      "enam": true
+    },
+    {
+      "name": "Kandhamal (Phulbani)",
+      "hi": "फुलबनी",
+      "district": "Kandhamal",
+      "lat": 20.47,
+      "lon": 84.23,
+      "commodities": [
+        "Turmeric",
+        "Ginger"
+      ],
+      "enam": false
+    }
+  ],
+  "storage": [
+    {
+      "id": "est-st-1",
+      "name": "Khordha FPO solar cold room (sample)",
+      "type": "solar_cold_room",
+      "district": "Khordha",
+      "lat": 20.18,
+      "lon": 85.62,
+      "capacityT": 10,
+      "ratePerQtlPerMonth": 50,
+      "commodities": [
+        "Tomato",
+        "Spinach",
+        "Ginger"
+      ],
+      "sample": true
+    },
+    {
+      "id": "est-st-2",
+      "name": "Cuttack OSWC warehouse (sample)",
+      "type": "warehouse_wdra",
+      "district": "Cuttack",
+      "lat": 20.47,
+      "lon": 85.88,
+      "capacityT": 3000,
+      "ratePerQtlPerMonth": 8,
+      "commodities": [
+        "Rice",
+        "Wheat",
+        "Turmeric"
+      ],
+      "sample": true
+    }
+  ],
+  "crops_extra": [
+    {
+      "name": "Rice",
+      "hi": "धान",
+      "seasons": [
+        "kharif"
+      ],
+      "shade": "intolerant",
+      "yieldQtlPerAcre": 18,
+      "priceInrPerQtl": 2369,
+      "costInrPerAcre": 22000,
+      "waterMm": 1200,
+      "kc": 1.15,
+      "soils": {
+        "laterite": 0.8,
+        "alluvial": 1.0,
+        "clay": 1.0,
+        "loamy": 0.9
+      }
+    }
+  ],
+  "msme": {
+    "clusters": [
+      {
+        "id": "khordha_ind",
+        "name": "Khordha industrial estate",
+        "district": "Khordha",
+        "sectors": [
+          "food_processing",
+          "engineering"
+        ]
+      }
+    ],
+    "odop": {
+      "Kandhamal": "Turmeric",
+      "Khordha": "Cashew"
+    }
+  }
+}

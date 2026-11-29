@@ -85,15 +85,17 @@ const textOf = (data) => (data?.candidates?.[0]?.content?.parts || []).filter((p
  * @param {Array}  p.history  [{role:'user'|'assistant', text}]
  * @param {string} [p.text]
  * @param {{mimeType:string,data:string}} [p.audio]
+ * @param {Array<{mimeType:string,data:string}>} [p.media] images / PDF / short video (base64)
  * @param {object} [p.schema] JSON response schema
  */
-async function generate({ system, history = [], text, audio, schema, maxTokens = 900, temperature = 0.4 }) {
+async function generate({ system, history = [], text, audio, media = [], schema, maxTokens = 900, temperature = 0.4, timeout, budgetMs }) {
     const contents = history.slice(-10).map((m) => ({
         role: m.role === 'assistant' ? 'model' : 'user',
         parts: [{ text: String(m.text || '').slice(0, 2000) }],
     }));
     const parts = [];
     if (audio) parts.push({ inlineData: { mimeType: audio.mimeType, data: audio.data } });
+    for (const m of media) if (m?.data) parts.push({ inlineData: { mimeType: m.mimeType, data: m.data } });
     if (text) parts.push({ text: String(text).slice(0, 6000) });
     contents.push({ role: 'user', parts });
     const body = {
@@ -113,7 +115,7 @@ async function generate({ system, history = [], text, audio, schema, maxTokens =
             const m = out.match(/\{[\s\S]*\}/);
             try { return m ? { json: JSON.parse(m[0]) } : null; } catch { return null; }
         }
-    });
+    }, { timeout: timeout || (media.length ? 60000 : 25000), budgetMs: budgetMs || (media.length ? 90000 : 45000) });
 }
 
 /** Text → WAV buffer via Gemini TTS. */

@@ -7,6 +7,14 @@ const FarmSchema = new mongoose.Schema(
       ref: "User",
       required: true
     },
+    // 'farm' = cultivated land; 'site' = location record for MSME units / technicians
+    kind: {
+      type: String,
+      enum: ["farm", "site"],
+      default: "farm"
+    },
+    // Regional pack override (otherwise resolved from location.state)
+    packId: String,
     farmName: {
       type: String,
       required: true,
@@ -23,8 +31,22 @@ const FarmSchema = new mongoose.Schema(
       },
       address: String,
       district: String,
-      state: String
+      state: String,
+      village: String,
+      tehsil: String
     },
+    // Linked land records (Khasra/Khatauni) — see models/LandRecord.js
+    landRecordIds: [{ type: mongoose.Schema.Types.ObjectId, ref: "LandRecord" }],
+    // Solar pump (PM-KUSUM B/C) for the daily pump & irrigation schedule
+    pump: {
+      source: { type: String, enum: ["none", "diesel", "grid", "solar"], default: "none" },
+      hp: Number,
+      headM: Number,
+      solarKw: Number
+    },
+    // Panel row geometry for the shadow model (agrivoltaic)
+    rowPitchM: Number,
+    panelWidthM: Number,
     farmSize: {
       type: Number,
       required: true // in acres
