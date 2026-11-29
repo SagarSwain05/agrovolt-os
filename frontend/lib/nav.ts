@@ -5,7 +5,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
     LayoutDashboard, Wheat, Zap, BarChart3, Leaf, ScanLine, IndianRupee, FileText, Landmark, Settings, Radar, Building2,
-    Calculator, FolderLock, Factory, GraduationCap, Handshake, ShieldCheck, Briefcase, Store, Plug, CloudLightning, Stamp,
+    Calculator, FolderLock, Aperture, Scale, Factory, GraduationCap, Handshake, ShieldCheck, Briefcase, Store, Plug, CloudLightning, Stamp,
 } from 'lucide-react';
 
 export type Role = 'farmer' | 'epc' | 'fpo' | 'csc' | 'msme' | 'technician' | 'admin';
@@ -45,11 +45,13 @@ export const NAV: NavGroup[] = [
     },
     {
         id: 'lens', label: 'navg.lens', items: [
-            { href: '/scan', icon: ScanLine, label: 'nav.scan', short: 'nav.scanShort', roles: [...GROWERS, 'msme', 'epc', 'technician'] },
+            { href: '/lens', icon: Aperture, label: 'nav.lens', short: 'nav.lensShort', roles: [...GROWERS, 'msme', 'epc', 'technician'] },
+            { href: '/scan', icon: ScanLine, label: 'nav.scan', short: 'nav.scanShort', roles: [...GROWERS, 'epc', 'technician'] },
         ],
     },
     {
         id: 'sell', label: 'navg.sell', items: [
+            { href: '/mandi', icon: Scale, label: 'nav.mandi', short: 'nav.mandiShort', roles: [...GROWERS, 'epc'] },
             { href: '/market', icon: BarChart3, label: 'nav.market', short: 'nav.marketShort', roles: GROWERS },
         ],
     },
@@ -88,9 +90,9 @@ export function homeFor(role: string | undefined): string {
 /** Five most-used destinations per role for the mobile bottom bar (centre = Lens). */
 export function primaryFor(role: string | undefined): string[] {
     switch (role) {
-        case 'msme': return ['/udyog', '/documents', '/scan', '/settings'];
-        case 'technician': return ['/kaushal', '/documents', '/scan', '/settings'];
-        case 'epc': case 'fpo': case 'csc': return ['/partner', '/feasibility', '/scan', '/market'];
-        default: return ['/dashboard', '/feasibility', '/scan', '/market'];
+        case 'msme': return ['/udyog', '/documents', '/lens', '/settings'];
+        case 'technician': return ['/kaushal', '/documents', '/lens', '/settings'];
+        case 'epc': case 'fpo': case 'csc': return ['/partner', '/feasibility', '/lens', '/mandi'];
+        default: return ['/dashboard', '/feasibility', '/lens', '/mandi'];
     }
 }

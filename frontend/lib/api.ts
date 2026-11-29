@@ -273,3 +273,46 @@ export async function fileToBase64(file: File, maxSide = 2000, quality = 0.85): 
     for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, Array.from(bytes.subarray(i, i + 0x8000)));
     return { mimeType: file.type || 'application/octet-stream', data: btoa(bin) };
 }
+
+export type LensMode = 'panel' | 'dual' | 'grain' | 'qc';
+export interface LensImage { mimeType: string; data: string }
+export const lensAPI = {
+    analyse: (mode: LensMode, body: { images: LensImage[]; commodity?: string; qcKind?: string; product?: string; drone?: Record<string, unknown>; location?: { latitude: number; longitude: number }; lang?: Lang }) =>
+        api.post(`/lens/${mode}`, body, { timeout: 120000 }),
+    history: (mode?: LensMode) => api.get(`/lens/history${mode ? `?mode=${mode}` : ''}`),
+};
+
+export const mandiAPI = {
+    prices: (crop: string) => api.get(`/mandi/prices?crop=${encodeURIComponent(crop)}`),
+    holdSell: (crop: string, qty: number, grade?: string) => api.get(`/mandi/hold-sell?crop=${encodeURIComponent(crop)}&qty=${qty}${grade ? `&grade=${grade}` : ''}`, { timeout: 90000 }),
+    report: (b: { crop: string; mandi: string; price: number; arrivals?: string }) => api.post('/mandi/report', b),
+    grades: () => api.get('/mandi/grades'),
+    certify: (id: string, quantityQtl: number, lotName?: string) => api.post(`/mandi/grades/${id}/certify`, { quantityQtl, lotName }),
+    certPdfPath: (id: string) => `/mandi/grades/${id}/pdf`,
+    storage: (crop: string) => api.get(`/mandi/storage?crop=${encodeURIComponent(crop)}`),
+    listFacility: (b: Record<string, unknown>) => api.post('/mandi/storage', b),
+    book: (id: string, b: { commodity: string; quantityQtl: number; months: number; qualityCode?: string }) => api.post(`/mandi/storage/${id}/book`, b),
+    bookings: () => api.get('/mandi/bookings'),
+    updateBooking: (id: string, status: string) => api.put(`/mandi/bookings/${id}`, { status }),
+    createLot: (b: { commodity: string; quantityQtl: number; qualityCode?: string; mandi?: string; enam?: boolean }) => api.post('/mandi/lots', b),
+    lots: () => api.get('/mandi/lots'),
+    sold: (id: string, pricePerQtl: number, buyer?: string) => api.put(`/mandi/lots/${id}/sold`, { pricePerQtl, buyer }),
+};
+
+/** Split a large (drone) photo into a 2×2 grid of tiles so fine soiling detail survives downscaling. */
+export async function tileImage(file: File, tileMax = 1400): Promise<LensImage[]> {
+    const url = URL.createObjectURL(file);
+    try {
+        const img = await new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+        const out: LensImage[] = [];
+        const tw = img.width / 2, th = img.height / 2;
+        const scale = Math.min(1, tileMax / Math.max(tw, th));
+        for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) {
+            const c = document.createElement('canvas');
+            c.width = Math.round(tw * scale); c.height = Math.round(th * scale);
+            c.getContext('2d')!.drawImage(img, x * tw, y * th, tw, th, 0, 0, c.width, c.height);
+            out.push({ mimeType: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.85).split(',')[1] });
+        }
+        return out;
+    } finally { URL.revokeObjectURL(url); }
+}

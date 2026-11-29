@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useRef, useCallback, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import LensModes from '@/components/LensModes';
 import Navbar from '@/components/Navbar';
 import { useI18n, cropKey } from '@/lib/i18n';
 import { useFarm } from '@/lib/farm';
@@ -142,6 +143,8 @@ function ScanPage() {
     const { farm } = useFarm();
     const params = useSearchParams();
     const [mode, setMode] = useState<'crop' | 'panel'>(params.get('mode') === 'panel' ? 'panel' : 'crop');
+    const urlMode = params.get('mode');
+    useEffect(() => { if (urlMode === 'panel' || urlMode === 'crop') setMode(urlMode); }, [urlMode]);
     const [history, setHistory] = useState<HistoryScan[]>([]);
     const [outbreaks, setOutbreaks] = useState<Outbreak[] | null>(null);
     const [humidity, setHumidity] = useState<number | null>(null);
@@ -316,6 +319,7 @@ function ScanPage() {
         <div>
             <Navbar title={t('nav.scan')} subtitle={t('scan.subtitle')} />
             <div className="page-container">
+                <div style={{ marginBottom: '1rem' }}><LensModes /></div>
                 {/* Mode Toggle + Crop Select */}
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
                     <div style={{ display: 'flex', gap: '0.375rem', padding: '0.25rem', borderRadius: 'var(--radius-full)', background: 'var(--color-gray-100)', width: 'max-content' }}>

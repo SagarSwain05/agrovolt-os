@@ -189,20 +189,20 @@ Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code 
 | 1.9 | Wash-water recycling calculator | `██████████` 100 % | ✅ |
 | 1.10 | Solar pump & irrigation schedule | `██████████` 100 % | ✅ ET₀×Kc − rain → minutes & m³ |
 | 1.11 | Soiling alert → technician | `████████░░` 80 % | 🟡 weekly soiling alert live; "book technician" lands in S3 |
-| 1.12 | Crop stress by camera | `████████░░` 80 % | 🟡 exists; moves into Lens |
+| 1.12 | Crop stress by camera | `██████████` 100 % | ✅ classic scan + Lens dual mode |
 | 1.13 | Daily Feed | `██████████` 100 % | ✅ card + listen + 6 AM push |
-| V.1 | Voice co-pilot with tools | `██████████` 100 % | ✅ feasibility / booking / pump / mandi tools, typed and spoken |
+| V.1 | Voice co-pilot with tools | `██████████` 100 % | ✅ + hold/sell and mandi price tools |
 | V.2 | Offline-first voice | `████████░░` 80 % | 🟡 on-device answers from cache, queued questions, 16 kbps voice |
 | V.3 | WhatsApp interface | `█░░░░░░░░░` 10 % | 🔌 |
 | V.4 | Malwi dialect | `█████████░` 90 % | ✅ |
-| 2.1 | AgroVolt Lens (multi-mode) | `███░░░░░░░` 30 % | 🟡 crop + panel exist |
-| 2.2 | Drone image support | `░░░░░░░░░░` 0 % | ⬜ |
-| 2.3 | Grain/produce grading | `░░░░░░░░░░` 0 % | ⬜ |
-| 2.4 | Digital Quality Certificate | `░░░░░░░░░░` 0 % | ⬜ |
-| 2.5 | Live mandi + arrivals | `█████░░░░░` 50 % | 🟡 Agmarknet exists |
-| 2.6 | Hold-vs-Sell | `███░░░░░░░` 30 % | 🟡 sell/wait exists |
-| 2.7 | Storage finder & booking | `░░░░░░░░░░` 0 % | ⬜ |
-| 2.8 | e-NAM sale prep | `░░░░░░░░░░` 0 % | ⬜ |
+| 2.1 | AgroVolt Lens (multi-mode) | `██████████` 100 % | ✅ crop · panel · dual · grain · qc on one switcher, Gemini fallback engine |
+| 2.2 | Drone image support | `█████████░` 90 % | ✅ 2×2 tiling, pilot/UIN/altitude logged (Drone Rules 2021 / MP policy) |
+| 2.3 | Grain/produce grading | `██████████` 100 % | ✅ FCI/AGMARK spec → A / FAQ / B / C, refuses bad samples |
+| 2.4 | Digital Quality Certificate | `██████████` 100 % | ✅ QR + hash chain + 30-day validity + PDF |
+| 2.5 | Live mandi + arrivals | `████████░░` 85 % | 🟡 live Agmarknet + crowd prices & arrival levels (free feed has no arrival tonnage) |
+| 2.6 | Hold-vs-Sell | `██████████` 100 % | ✅ horizons × storage × spoilage × rent × grade × glut × rain |
+| 2.7 | Storage finder & booking | `██████████` 100 % | ✅ operator listing, booking, accept/reject, capacity, e-NWR flag |
+| 2.8 | e-NAM sale prep | `█████████░` 90 % | ✅ lots, e-NAM link, sale → payout & crowd price (direct e-NAM API needs partnership) |
 | 4.1 | Technician profile | `░░░░░░░░░░` 0 % | ⬜ |
 | 4.2 | Voice micro-labs | `░░░░░░░░░░` 0 % | ⬜ |
 | 4.3 | AI video practical exam | `░░░░░░░░░░` 0 % | ⬜ |
@@ -225,4 +225,4 @@ Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code 
 | H.2 | FPO/CSC multi-farmer dashboard | `████░░░░░░` 40 % | 🟡 partner portal exists |
 | H.3 | National scale (pack switcher) | `░░░░░░░░░░` 0 % | ⬜ |
 
-**Overall: 12 / 51 at 100 %** · S0 Foundation and S1 Hook + Habit deployed.
+**Overall: 18 / 51 at 100 %** · S0, S1, S2 deployed. · S0 Foundation and S1 Hook + Habit deployed.

@@ -72,6 +72,8 @@ app.use("/api/docs", require("./routes/docRoutes").docs);
 app.use("/api/land", require("./routes/docRoutes").land);
 app.use("/api/feasibility", require("./routes/feasibilityRoutes"));
 app.use("/api/feed", require("./routes/feedRoutes"));
+app.use("/api/lens", require("./routes/lensRoutes"));
+app.use("/api/mandi", require("./routes/mandiRoutes"));
 
 // Root endpoint
 app.get("/", (req, res) => {

@@ -11,6 +11,7 @@ const PriceReportSchema = new mongoose.Schema(
     state: String,
     price: { type: Number, required: true, min: 1, max: 100000 }, // ₹ per quintal
     soldQty: Number,
+    arrivals: { type: String, enum: ["light", "normal", "heavy"] }, // crowd-reported arrival level (glut signal)
     date: { type: Date, default: Date.now }
   },
   { timestamps: true }

@@ -39,6 +39,9 @@ const urlFor = (code) => `${frontend()}/v/${code}`;
  * @param {object} p.public   fields shown on the verification page
  */
 async function issue({ kind, userId, refId, title, subject, payload, public: pub = {}, expiresAt }) {
+    // Plain JSON first: Mongoose documents/arrays carry circular internals
+    payload = JSON.parse(JSON.stringify(payload ?? null));
+    pub = JSON.parse(JSON.stringify(pub ?? {}));
     const prev = await Verifiable.findOne({ kind }).sort({ createdAt: -1 }).select('hash').lean();
     const prevHash = prev?.hash || null;
     const hash = sha256(canonical({ kind, payload, prevHash }));
@@ -55,6 +58,7 @@ async function issue({ kind, userId, refId, title, subject, payload, public: pub
 
 /** Recompute the hash for a payload and compare (used by owners re-checking a record). */
 function matches(doc, payload) {
+    payload = JSON.parse(JSON.stringify(payload ?? null));
     return sha256(canonical({ kind: doc.kind, payload, prevHash: doc.prevHash || null })) === doc.hash;
 }
 

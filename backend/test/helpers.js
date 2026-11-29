@@ -6,6 +6,8 @@ process.env.DISABLE_SCHEDULER = 'true';
 process.env.EMAIL_DRY_RUN = 'true';
 process.env.BREVO_API_KEY = '';
 process.env.NODE_ENV = 'test';
+process.env.AGMARKNET_API_KEY = ''; // hermetic: no live mandi feed in tests
+process.env.ROBOFLOW_API_KEY = '';
 if (process.env.TEST_LLM !== '1') { process.env.GEMINI_API_KEYS = ''; process.env.GEMINI_API_KEY = ''; }
 process.env.MONGO_URI = process.env.TEST_MONGO_URI || 'mongodb://localhost:27017/agrovolt-test';
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-secret';

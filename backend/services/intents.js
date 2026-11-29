@@ -120,7 +120,25 @@ async function run(intent, slots, { user, farm, lang }) {
         return { facts: { tool: 'grain_grading', crop: slots.crop }, reply: null, actions: [{ type: 'link', href: `/lens?mode=grain&crop=${slots.crop}`, label: { en: 'Grade with camera', hi: 'कैमरे से ग्रेड करें', or: 'କ୍ୟାମେରାରେ ଗ୍ରେଡ୍' }[lang] }] };
     }
     if (intent === 'hold_sell' || intent === 'mandi_price') {
-        return { facts: { tool: intent, crop: slots.crop, quantityQtl: slots.qtl }, reply: null, actions: [{ type: 'link', href: `/market${slots.crop ? `?crop=${slots.crop}` : ''}`, label: { en: 'Open Mandi', hi: 'मंडी खोलें', or: 'ମଣ୍ଡି ଖୋଲନ୍ତୁ' }[lang] }] };
+        const crop = slots.crop || (farm.crops || [])[0]?.cropName || 'Wheat';
+        const label = { en: 'Open MandiLens', hi: 'मंडीलेंस खोलें', or: 'ମଣ୍ଡିଲେନ୍ସ ଖୋଲନ୍ତୁ' }[lang];
+        const actions = [{ type: 'link', href: `/mandi?crop=${crop}&tab=${intent === 'hold_sell' ? 'hold' : 'prices'}`, label }];
+        const mandi = require('./mandiLens');
+        if (intent === 'mandi_price') {
+            const p = await mandi.prices(crop, farm);
+            const top = p.rows.slice(0, 3).map((r) => ({ mandi: r.mandi, price: r.price, netAfterTransport: r.netInrPerQtl, km: r.distanceKm, source: r.source }));
+            const b = top[0];
+            const reply = b ? { en: `${crop} today: best net price at ${b.mandi}, ₹${fmt(b.price)} per quintal (₹${fmt(b.netAfterTransport)} after transport).`, hi: `आज ${crop}: सबसे अच्छा शुद्ध भाव ${b.mandi} में, ₹${fmt(b.price)} प्रति क्विंटल (ढुलाई के बाद ₹${fmt(b.netAfterTransport)})।`, or: `ଆଜି ${crop}: ସର୍ବୋତ୍ତମ ଦର ${b.mandi}ରେ, ₹${fmt(b.price)} ପ୍ରତି କ୍ୱିଣ୍ଟାଲ।` }[lang] : null;
+            return { facts: { tool: 'mandi_prices', crop, mandis: top }, reply, actions };
+        }
+        const qty = slots.qtl || 10;
+        const h = await mandi.holdSell({ crop, quantityQtl: qty, farm });
+        if (h.decision === 'no_price') return { facts: { tool: 'hold_sell', crop, result: 'no price available' }, reply: null, actions };
+        const facts = { tool: 'hold_sell', crop, quantityQtl: qty, decision: h.decision, sellNow: h.sellNow, hold: h.hold, reasons: h.reasons.map((r) => r.code) };
+        const reply = h.decision === 'hold' && h.hold
+            ? { en: `Hold your ${qty} quintal ${crop} for about ${h.hold.days} days${h.hold.storage === 'home' ? '' : ` at ${h.hold.storageName}`}: you can earn about ₹${fmt(h.hold.gainTotalInr)} more than selling today.`, hi: `अपना ${qty} क्विंटल ${crop} लगभग ${h.hold.days} दिन${h.hold.storage === 'home' ? '' : ` ${h.hold.storageName} में`} रोकें: आज बेचने से लगभग ₹${fmt(h.hold.gainTotalInr)} ज़्यादा मिल सकते हैं।`, or: `ଆପଣଙ୍କ ${qty} କ୍ୱିଣ୍ଟାଲ ${crop} ପ୍ରାୟ ${h.hold.days} ଦିନ ରଖନ୍ତୁ: ପ୍ରାୟ ₹${fmt(h.hold.gainTotalInr)} ଅଧିକ ମିଳିପାରେ।` }[lang]
+            : { en: `Sell today at ${h.sellNow.mandi}: about ₹${fmt(h.sellNow.price)} per quintal, ₹${fmt(h.sellNow.totalInr)} for ${qty} quintal after transport.`, hi: `आज ${h.sellNow.mandi} में बेचें: लगभग ₹${fmt(h.sellNow.price)} प्रति क्विंटल, ${qty} क्विंटल का ढुलाई के बाद ₹${fmt(h.sellNow.totalInr)}।`, or: `ଆଜି ${h.sellNow.mandi}ରେ ବିକନ୍ତୁ: ପ୍ରାୟ ₹${fmt(h.sellNow.price)} ପ୍ରତି କ୍ୱିଣ୍ଟାଲ।` }[lang];
+        return { facts, reply, actions };
     }
     return null;
 }

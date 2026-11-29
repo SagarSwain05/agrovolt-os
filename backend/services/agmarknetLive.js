@@ -29,6 +29,13 @@ const COMMODITY = {
     Cabbage: ['Cabbage'],
     Cauliflower: ['Cauliflower'],
     Spinach: ['Spinach'],
+    Garlic: ['Garlic'],
+    Chickpea: ['Bengal Gram(Gram)(Whole)', 'Bengal Gram Dal (Chana Dal)'],
+    Maize: ['Maize'],
+    Coriander: ['Coriander(Leaves)', 'Corriander seed'],
+    Fenugreek: ['Methi(Leaves)', 'Methi Seeds'],
+    Cumin: ['Cummin Seed(Jeera)'],
+    Mustard: ['Mustard'],
 };
 
 function parseDate(s) {
