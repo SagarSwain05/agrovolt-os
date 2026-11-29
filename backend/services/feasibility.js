@@ -321,4 +321,4 @@ async function assessFarm(farm, user, overrides = {}) {
     });
 }
 
-module.exports = { assess, assessFarm, solarResource, cropPlan, washWater, relativeYield, waterSavingFraction, cashflow, pumpFlowM3h, seasonNow, emi };
+module.exports = { assess, assessFarm, cropWaterNeedM3, solarResource, cropPlan, washWater, relativeYield, waterSavingFraction, cashflow, pumpFlowM3h, seasonNow, emi };

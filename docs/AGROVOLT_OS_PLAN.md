@@ -209,11 +209,11 @@ Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code 
 | 4.4 | Skill Passport | `██████████` 100 % | ✅ hash-chained, superseded on each new skill, public QR |
 | 4.5 | Hiring board | `██████████` 100 % | ✅ MSME/EPC/FPO posts, verified-only apply, shortlist/hire |
 | 4.6 | Technician dispatch | `██████████` 100 % | ✅ nearest verified within radius, accept → onsite → photo proof (Lens re-check) → rating |
-| G1 | dMRV + Tap-to-Earn wallet | `█████░░░░░` 50 % | 🟡 ledger/MRV/PoA exist |
-| G2 | Dual-consent tenant ledger | `░░░░░░░░░░` 0 % | ⬜ |
-| G3 | Green Passport (CBAM) | `░░░░░░░░░░` 0 % | ⬜ |
-| G4 | P2P solar trading | `░░░░░░░░░░` 0 % | ⬜ |
-| G5 | Parametric climate trigger | `░░░░░░░░░░` 0 % | ⬜ |
+| G1 | dMRV + Tap-to-Earn wallet | `██████████` 95 % | ✅ grid + diesel (AMS-I.D / I.B) baselines, CCC batches, no double counting, transparent payouts — registry issuance needs a CCTS/Verra project developer |
+| G2 | Dual-consent tenant ledger | `██████████` 100 % | ✅ OTP + voice consent both sides, CSC witness, bilingual PDF, auto-splits across mandi / P2P / carbon, revocation |
+| G3 | Green Passport (CBAM) | `██████████` 100 % | ✅ scope 1/2/upstream/transport, per-tonne (CBAM format), benchmark, P2P solar auto-fill, QR + PDF |
+| G4 | P2P solar trading | `█████████░` 90 % | ✅ dynamic band pricing, 5 km matching, contracts, metered/estimated settlement, UPI ref, tenant split — physical wheeling needs DISCOM approval |
+| G5 | Parametric climate trigger | `██████████` 95 % | ✅ pack rules, crop-stage aware, observed data only, signed record, FPO + insurer webhooks, payout tracking |
 | 3.1 | MSME unit profile | `░░░░░░░░░░` 0 % | ⬜ |
 | 3.2 | MSME document OCR | `░░░░░░░░░░` 0 % | ⬜ |
 | 3.3 | Subsidy & compliance matcher | `█░░░░░░░░░` 10 % | 🟡 farm scheme checker exists |
@@ -222,7 +222,7 @@ Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code 
 | 3.6 | GST invoice & billing | `░░░░░░░░░░` 0 % | ⬜ |
 | 3.7 | Green energy for units | `░░░░░░░░░░` 0 % | ⬜ |
 | H.1 | Frequency ladder / home | `░░░░░░░░░░` 0 % | ⬜ |
-| H.2 | FPO/CSC multi-farmer dashboard | `████░░░░░░` 40 % | 🟡 partner portal exists |
+| H.2 | FPO/CSC multi-farmer dashboard | `███████░░░` 70 % | 🟡 partner portal + Programme desk (carbon batches, triggers), storage desk; assisted onboarding pending |
 | H.3 | National scale (pack switcher) | `░░░░░░░░░░` 0 % | ⬜ |
 
-**Overall: 25 / 51 at 100 %** · S0–S3 deployed. · S0, S1, S2 deployed. · S0 Foundation and S1 Hook + Habit deployed.
+**Overall: 27 / 51 at 100 %** · S0–S4 deployed. · S0–S3 deployed. · S0, S1, S2 deployed. · S0 Foundation and S1 Hook + Habit deployed.

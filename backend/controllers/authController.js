@@ -73,8 +73,8 @@ const generateToken = (id) => {
 exports.register = async (req, res) => {
   try {
     const { name, email, password, phone, farmName, farmSize, location, language, soilType, organization } = req.body;
-    const role = ["farmer", "epc", "fpo", "msme", "technician", "csc"].includes(req.body.role) ? req.body.role : "farmer";
-    const isSite = ["msme", "technician"].includes(role);
+    const role = ["farmer", "epc", "fpo", "msme", "technician", "csc", "insurer"].includes(req.body.role) ? req.body.role : "farmer";
+    const isSite = ["msme", "technician", "insurer"].includes(role);
     const agristackId = req.body.agristackId ? String(req.body.agristackId).trim().toUpperCase().slice(0, 32) : undefined;
 
     // Validation
@@ -108,8 +108,8 @@ exports.register = async (req, res) => {
       role,
       ...(agristackId ? { agristackId, agristackVerified: "self_declared" } : {}),
       emailVerified: mailer.isConfigured() ? false : undefined,
-      ...(["epc", "fpo", "csc", "msme"].includes(role) && organization ? { organization: String(organization).slice(0, 120) } : {}),
-      ...(["epc", "fpo", "csc"].includes(role) ? { partnerCode: `${role.toUpperCase()}-${require("crypto").randomBytes(3).toString("hex").toUpperCase()}` } : {})
+      ...(["epc", "fpo", "csc", "msme", "insurer"].includes(role) && organization ? { organization: String(organization).slice(0, 120) } : {}),
+      ...(["epc", "fpo", "csc", "insurer"].includes(role) ? { partnerCode: `${role.toUpperCase()}-${require("crypto").randomBytes(3).toString("hex").toUpperCase()}` } : {})
     });
 
     // Every account gets a farm (defaults are editable in Settings)

@@ -141,6 +141,23 @@ async function runMarket() {
     }
 }
 
+// Daily: parametric climate triggers + P2P settlements + diesel-displacement accruals
+async function runDailyClimate() {
+    const hourIst = new Date(Date.now() + 5.5 * 3600e3).getUTCHours();
+    if (hourIst !== 7) return;
+    state.lastClimateRun = new Date();
+    const farms = await Farm.find({ kind: { $ne: 'site' } }).limit(5000);
+    for (const f of farms) {
+        try {
+            const u = await User.findById(f.userId).select('name language');
+            await require('./parametric').evaluate(f, u);
+            await require('./dmrv').accrueDiesel(f);
+        } catch (e) { console.error('[scheduler] climate', String(f._id), e.message); }
+        await sleep(300);
+    }
+    await require('./p2p').settleAll().catch((e) => console.error('[scheduler] p2p', e.message));
+}
+
 async function runLedgers() {
     state.lastLedgerRun = new Date();
     const ledger = require('./energyLedger');
@@ -178,6 +195,7 @@ function start() {
     every(30 * 60e3, runMarket, 60e3);
     every(6 * 3600e3, runLedgers, 5 * 60e3);
     every(60 * 60e3, runDailyFeed, 3 * 60e3);
+    every(60 * 60e3, runDailyClimate, 4 * 60e3);
     console.log('⏱️  Scheduler started (alerts hourly, market 30 min, ledgers 6 h)');
     return state;
 }

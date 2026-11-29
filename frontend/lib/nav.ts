@@ -5,10 +5,10 @@
 import type { LucideIcon } from 'lucide-react';
 import {
     LayoutDashboard, Wheat, Zap, BarChart3, Leaf, ScanLine, IndianRupee, FileText, Landmark, Settings, Radar, Building2,
-    Calculator, FolderLock, Aperture, Scale, Wrench, Factory, GraduationCap, Handshake, ShieldCheck, Briefcase, Store, Plug, CloudLightning, Stamp,
+    Calculator, FolderLock, Aperture, Scale, Wrench, Layers, Factory, GraduationCap, Handshake, ShieldCheck, Briefcase, Store, Plug, CloudLightning, Stamp,
 } from 'lucide-react';
 
-export type Role = 'farmer' | 'epc' | 'fpo' | 'csc' | 'msme' | 'technician' | 'admin';
+export type Role = 'farmer' | 'epc' | 'fpo' | 'csc' | 'msme' | 'technician' | 'insurer' | 'admin';
 
 export interface NavItem {
     href: string;
@@ -20,7 +20,7 @@ export interface NavItem {
 export interface NavGroup { id: string; label: string; items: NavItem[] }
 
 const FARM: Role[] = ['farmer', 'admin'];
-const PARTNER: Role[] = ['epc', 'fpo', 'csc', 'admin'];
+const PARTNER: Role[] = ['epc', 'fpo', 'csc', 'insurer', 'admin'];
 const GROWERS: Role[] = ['farmer', 'fpo', 'csc', 'admin'];
 
 export const NAV: NavGroup[] = [
@@ -30,6 +30,7 @@ export const NAV: NavGroup[] = [
             { href: '/udyog', icon: Factory, label: 'nav.udyog', short: 'nav.home', roles: ['msme'] },
             { href: '/kaushal', icon: GraduationCap, label: 'nav.kaushal', short: 'nav.home', roles: ['technician'] },
             { href: '/partner', icon: Building2, label: 'nav.partner', short: 'nav.home', roles: PARTNER },
+            { href: '/programme', icon: Layers, label: 'nav.programme', short: 'nav.programmeShort', roles: ['fpo', 'csc', 'epc', 'insurer', 'admin'] },
         ],
     },
     {
@@ -38,6 +39,9 @@ export const NAV: NavGroup[] = [
             { href: '/solar', icon: Zap, label: 'nav.solar', short: 'nav.solarShort', roles: FARM },
             { href: '/crops', icon: Wheat, label: 'nav.crops', short: 'nav.cropsShort', roles: FARM },
             { href: '/carbon', icon: Leaf, label: 'nav.carbon', short: 'nav.carbonShort', roles: [...FARM, 'fpo'] },
+            { href: '/energy', icon: Plug, label: 'nav.energy', short: 'nav.energyShort', roles: ['farmer', 'msme', 'fpo', 'csc', 'admin'] },
+            { href: '/tenancy', icon: Handshake, label: 'nav.tenancy', short: 'nav.tenancyShort', roles: ['farmer', 'admin'] },
+            { href: '/climate', icon: CloudLightning, label: 'nav.climate', short: 'nav.climateShort', roles: FARM },
             { href: '/profit', icon: IndianRupee, label: 'nav.profit', short: 'nav.profitShort', roles: FARM },
             { href: '/reports', icon: FileText, label: 'nav.reports', short: 'nav.reportsShort', roles: FARM },
             { href: '/subsidies', icon: Landmark, label: 'nav.subsidies', roles: FARM },
@@ -58,6 +62,7 @@ export const NAV: NavGroup[] = [
     {
         id: 'comply', label: 'navg.comply', items: [
             { href: '/documents', icon: FolderLock, label: 'nav.documents', short: 'nav.documentsShort' },
+            { href: '/passport', icon: Stamp, label: 'nav.passport', short: 'nav.passportShort', roles: ['farmer', 'msme', 'fpo', 'admin'] },
         ],
     },
     {
@@ -74,8 +79,6 @@ export const NAV: NavGroup[] = [
     },
 ];
 
-// Icons reserved for upcoming loop pages (kept here so imports stay in one place)
-export const LOOP_ICONS = { Handshake, ShieldCheck, Briefcase, Store, Plug, CloudLightning, Stamp };
 
 export function navFor(role: string | undefined): NavGroup[] {
     const r = (role || 'farmer') as Role;
@@ -87,6 +90,7 @@ export function homeFor(role: string | undefined): string {
     if (role === 'msme') return '/udyog';
     if (role === 'technician') return '/kaushal';
     if (role === 'epc' || role === 'fpo' || role === 'csc') return '/partner';
+    if (role === 'insurer') return '/programme';
     return '/dashboard';
 }
 
@@ -95,7 +99,8 @@ export function primaryFor(role: string | undefined): string[] {
     switch (role) {
         case 'msme': return ['/udyog', '/documents', '/lens', '/settings'];
         case 'technician': return ['/kaushal', '/documents', '/lens', '/settings'];
-        case 'epc': case 'fpo': case 'csc': return ['/partner', '/feasibility', '/lens', '/mandi'];
+        case 'epc': case 'fpo': case 'csc': return ['/partner', '/programme', '/lens', '/mandi'];
+        case 'insurer': return ['/programme', '/partner', '/documents', '/settings'];
         default: return ['/dashboard', '/feasibility', '/lens', '/mandi'];
     }
 }

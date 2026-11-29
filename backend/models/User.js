@@ -31,7 +31,7 @@ const UserSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["farmer", "epc", "fpo", "msme", "technician", "csc", "admin"],
+      enum: ["farmer", "epc", "fpo", "msme", "technician", "csc", "insurer", "admin"],
       default: "farmer"
     },
     partnerCode: {

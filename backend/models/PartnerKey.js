@@ -10,7 +10,7 @@ const PartnerKeySchema = new mongoose.Schema(
     scopes: { type: [String], default: ["crop", "diagnostics", "solar", "risk"] },
     webhookUrl: String,
     webhookSecret: String,
-    webhookEvents: { type: [String], default: ["disease.detected", "risk.alert", "soiling.alert"] },
+    webhookEvents: { type: [String], default: ["disease.detected", "risk.alert", "soiling.alert", "climate.trigger"] },
     dailyQuota: { type: Number, default: 2000 },
     usage: { day: String, count: { type: Number, default: 0 }, total: { type: Number, default: 0 } },
     lastUsedAt: Date,

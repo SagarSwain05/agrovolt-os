@@ -10,7 +10,7 @@ const weather = require("../services/weatherService");
 const physics = require("../services/agrivoltaicPhysics");
 
 const sha256 = (s) => crypto.createHash("sha256").update(String(s)).digest("hex");
-const PARTNER_ROLES = ["epc", "fpo", "csc", "admin"];
+const PARTNER_ROLES = ["epc", "fpo", "csc", "insurer", "admin"];
 
 function requirePartner(req, res) {
   if (!PARTNER_ROLES.includes(req.user.role)) { res.status(403).json({ success: false, message: "Partner account required" }); return false; }

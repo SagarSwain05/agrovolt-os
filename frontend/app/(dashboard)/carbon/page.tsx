@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
+import CarbonDmrv from '@/components/CarbonDmrv';
 import StatCard from '@/components/StatCard';
 import MrvPanel from '@/components/MrvPanel';
 import { useI18n } from '@/lib/i18n';
@@ -61,6 +62,7 @@ export default function CarbonPage() {
         <div>
             <Navbar title={t('nav.carbon')} subtitle={intel.data ? t('carbon.subtitle', { id: intel.data.farmer_id }) : t('common.loading')} />
             <div className="page-container" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                <CarbonDmrv />
                 {wallet.loading && !w && <div className="card" style={{ display: 'flex', gap: '0.5rem' }}><Loader2 size={16} className="animate-spin" /> {t('common.loading')}</div>}
                 {w && (
                     <>

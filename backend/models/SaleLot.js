@@ -18,7 +18,7 @@ const SaleLotSchema = new mongoose.Schema(
     soldAt: Date,
     buyer: String,
     payoutInr: Number,
-    splits: [{ party: String, userId: mongoose.Schema.Types.ObjectId, pct: Number, amountInr: Number }],
+    splits: [{ party: String, userId: mongoose.Schema.Types.ObjectId, name: String, pct: Number, amountInr: Number, agreementCode: String }],
   },
   { timestamps: true }
 );

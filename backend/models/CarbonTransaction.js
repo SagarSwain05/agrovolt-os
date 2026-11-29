@@ -37,7 +37,16 @@ const CarbonTransactionSchema = new mongoose.Schema(
       type: String
     },
     sourceDay: {
-      type: String // 'YYYY-MM-DD' for automatic daily accruals from the energy ledger
+      type: String // 'YYYY-MM-DD' for automatic daily accruals from the energy ledger ('D-YYYY-MM-DD' = diesel displacement)
+    },
+    methodology: {
+      type: String // e.g. 'AMS-I.D grid renewable', 'AMS-I.B solar water pumping (diesel displacement)'
+    },
+    verifiable: {
+      type: Boolean // day backed by a metered device reading
+    },
+    batchId: {
+      type: mongoose.Schema.Types.ObjectId, ref: "CarbonBatch" // set when bundled into a Carbon Credit Certificate batch
     },
     timestamp: {
       type: Date,

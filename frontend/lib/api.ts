@@ -339,3 +339,48 @@ export const hiringAPI = {
     apply: (id: string, note?: string) => api.post(`/hiring/${id}/apply`, { note }),
     decide: (id: string, techId: string, status: string) => api.put(`/hiring/${id}/applicants/${techId}`, { status }),
 };
+
+// ── Climate-fintech (S4) ──
+export const dmrvAPI = {
+    wallet: () => api.get('/carbon/dmrv'),
+    tap: () => api.post('/carbon/tap'),
+    batches: () => api.get('/carbon/batches'),
+    createBatch: (b: { from?: string; to?: string; pricePerTInr: number; feePct: number; buyer?: string }) => api.post('/carbon/batches', b),
+    payBatch: (id: string, upiRef: string) => api.post(`/carbon/batches/${id}/pay`, { upiRef }),
+};
+export interface Splits { carbon: { cultivator: number }; solar: { cultivator: number }; mandi: { cultivator: number } }
+export const tenancyAPI = {
+    list: () => api.get('/tenancy'),
+    ledger: () => api.get('/tenancy/ledger'),
+    create: (b: { landowner: { name: string; email?: string; phone?: string }; landRecordId?: string; khasraNumbers?: string[]; village?: string; areaAcres?: number; splits: Splits; endDate?: string }) => api.post('/tenancy', b),
+    consent: (id: string, code: string, voice: { mimeType: string; data: string }) => api.post(`/tenancy/${id}/consent`, { code, voice }, { timeout: 60000 }),
+    resend: (id: string) => api.post(`/tenancy/${id}/resend`),
+    witness: (id: string, voice: { mimeType: string; data: string }) => api.post(`/tenancy/${id}/witness`, { voice }, { timeout: 60000 }),
+    revoke: (id: string, reason?: string) => api.post(`/tenancy/${id}/revoke`, { reason }),
+    pdfPath: (id: string) => `/tenancy/${id}/pdf`,
+    invite: (token: string) => api.get(`/tenancy/invite/${token}`),
+    landownerConsent: (token: string, code: string, voice: { mimeType: string; data: string }) => api.post(`/tenancy/invite/${token}/consent`, { code, voice }, { timeout: 60000 }),
+};
+export const passportAPI = {
+    list: () => api.get('/passport'),
+    create: (b: Record<string, unknown>) => api.post('/passport', b),
+    pdfPath: (id: string) => `/passport/${id}/pdf`,
+    factors: () => api.get('/passport/factors'),
+};
+export const energyAPI = {
+    quote: () => api.get('/energy/quote'),
+    market: () => api.get('/energy/market'),
+    offer: (b: { kwhPerDay: number; pricePerKwh?: number; window?: string }) => api.post('/energy/offers', b),
+    updateOffer: (id: string, b: Record<string, unknown>) => api.put(`/energy/offers/${id}`, b),
+    demand: (b: { buyerType: string; kwhPerDay: number; maxPricePerKwh?: number; currentTariffPerKwh?: number }) => api.post('/energy/demands', b),
+    propose: (b: { offerId: string; kwhPerDay: number; days: number }) => api.post('/energy/contracts', b),
+    decide: (id: string, status: string) => api.put(`/energy/contracts/${id}`, { status }),
+    contracts: () => api.get('/energy/contracts'),
+    pay: (id: string, upiRef: string) => api.put(`/energy/settlements/${id}/pay`, { upiRef }),
+};
+export const climateAPI = {
+    mine: () => api.get('/climate/triggers'),
+    check: () => api.post('/climate/check', {}, { timeout: 60000 }),
+    partner: () => api.get('/climate/partner'),
+    payout: (id: string, b: { status: string; amountInr?: number; ref?: string }) => api.put(`/climate/triggers/${id}/payout`, b),
+};

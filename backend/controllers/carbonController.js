@@ -182,9 +182,11 @@ exports.withdrawCredits = async (req, res) => {
     }
 
     // Check available balance
+    // Credits already bundled into a CCC batch cannot be sold again
     const transactions = await CarbonTransaction.find({
       farmId: farm._id,
-      transactionType: "earned"
+      transactionType: "earned",
+      batchId: { $exists: false }
     });
 
     const totalCredits = transactions.reduce((sum, t) => sum + t.creditsEarned, 0);
@@ -480,4 +482,78 @@ exports.getPoa = async (req, res) => {
     console.error(e);
     res.status(500).json({ success: false, message: "Server error" });
   }
+};
+
+
+// ── dMRV wallet & Carbon Credit Certificate batches (AgroVolt OS) ───────────
+const dmrv = require("../services/dmrv");
+
+// @route GET /api/carbon/dmrv
+exports.getDmrv = async (req, res) => {
+  try {
+    const farm = await Farm.findOne({ userId: req.user._id });
+    if (!farm) return res.status(404).json({ success: false, message: "Farm not found" });
+    const partner = farm.epcPartnerId ? await require("../models/User").findById(farm.epcPartnerId).select("name organization role partnerCode").lean() : null;
+    res.json({ success: true, data: { ...(await dmrv.wallet(farm, req.user)), partner: partner ? { name: partner.organization || partner.name, role: partner.role } : null } });
+  } catch (e) {
+    console.error("[dmrv]", e);
+    res.status(500).json({ success: false, message: "Could not load the carbon wallet" });
+  }
+};
+
+// @route POST /api/carbon/tap  — "Tap to earn": ask my FPO to include my credits in the next batch
+exports.tapToEarn = async (req, res) => {
+  const farm = await Farm.findOne({ userId: req.user._id });
+  if (!farm) return res.status(404).json({ success: false, message: "Farm not found" });
+  const w = await dmrv.wallet(farm, req.user);
+  if (!(w.balanceT > 0)) return res.status(400).json({ success: false, message: "No credits available yet" });
+  if (!farm.epcPartnerId) return res.json({ success: true, data: { status: "link_partner", estimate: w.estimate, balanceT: w.balanceT } });
+  await require("../services/notify").send(farm.epcPartnerId, {
+    type: "carbon", level: "medium", title: "Farmer requests carbon payout",
+    body: `${req.user.name}: ${w.balanceT} tCO₂e ready (≈ ₹${w.valueInr}). Include in your next Carbon Credit batch.`,
+    data: { url: "/partner?tab=carbon" }, dedupeKey: `tap|${farm._id}|${new Date().toISOString().slice(0, 10)}`,
+  }).catch(() => {});
+  res.json({ success: true, data: { status: "requested", estimate: w.estimate, balanceT: w.balanceT } });
+};
+
+const AGGREGATORS = ["fpo", "csc", "epc", "admin"];
+// @route POST /api/carbon/batches { from, to, pricePerTInr, feePct, buyer }
+exports.createBatch = async (req, res) => {
+  if (!AGGREGATORS.includes(req.user.role)) return res.status(403).json({ success: false, message: "Only FPO / CSC / EPC aggregators can create batches" });
+  try {
+    const b = await dmrv.createBatch(req.user, req.body || {});
+    for (const m of b.members) {
+      await require("../services/notify").send(m.userId, { type: "carbon", level: "medium", title: "Your credits are in a carbon batch", body: `${m.tco2e} tCO₂e · ₹${m.netInr} after fee (batch ${b.code}). Payment pending.`, data: { url: "/carbon" }, dedupeKey: `ccc|${b._id}|${m.userId}` }).catch(() => {});
+    }
+    res.status(201).json({ success: true, data: b });
+  } catch (e) {
+    res.status(e.status || 500).json({ success: false, message: e.status ? e.message : "Could not create the batch" });
+  }
+};
+
+// @route GET /api/carbon/batches
+exports.listBatches = async (req, res) => {
+  const CarbonBatch = require("../models/CarbonBatch");
+  res.json({ success: true, data: await CarbonBatch.find({ aggregatorId: req.user._id }).sort({ createdAt: -1 }).limit(30).lean() });
+};
+
+// @route POST /api/carbon/batches/:id/pay { upiRef }  — aggregator records the disbursement
+exports.payBatch = async (req, res) => {
+  const CarbonBatch = require("../models/CarbonBatch");
+  const CarbonPayout = require("../models/CarbonPayout");
+  const b = await CarbonBatch.findOne({ _id: req.params.id, aggregatorId: req.user._id, status: "issued" });
+  if (!b) return res.status(404).json({ success: false, message: "Batch not found" });
+  const ref = String(req.body?.upiRef || "").slice(0, 40);
+  if (!ref) return res.status(400).json({ success: false, message: "Enter the UPI / bank reference" });
+  const payouts = await CarbonPayout.find({ batchId: b._id });
+  for (const p of payouts) {
+    p.status = "paid"; p.upiRef = `${ref}-${String(p._id).slice(-4)}`; p.paidAt = new Date();
+    await p.save();
+    for (const s of p.splits.filter((x) => x.userId)) {
+      await require("../services/notify").send(s.userId, { type: "carbon", level: "high", title: "Carbon payment received", body: `₹${s.amountInr} for ${p.tco2e} tCO₂e (batch ${b.code}) · ref ${p.upiRef}`, data: { url: "/carbon" }, dedupeKey: `cccpaid|${p._id}|${s.userId}` }).catch(() => {});
+    }
+  }
+  b.status = "paid"; b.paidAt = new Date();
+  await b.save();
+  res.json({ success: true, data: b });
 };
