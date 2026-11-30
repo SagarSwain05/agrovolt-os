@@ -14,7 +14,7 @@ AgroVolt OS is now **AgroVolt OS**: four connected loops (Power & Grow, Grade & 
 ---
 
 
-Live: https://agrovolt-os.vercel.app (also https://agrovolt-ai.vercel.app) · API: https://agrovolt-backend.onrender.com/health
+Live: https://agrovolt-os.vercel.app · API: https://agrovolt-backend.onrender.com/health
 
 ## Built and running in production
 

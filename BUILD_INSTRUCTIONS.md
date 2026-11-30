@@ -4,7 +4,7 @@
 
 | Part | Where | Deploys from |
 |---|---|---|
-| Frontend (Next.js 16, PWA) | Vercel project `agrovolt-ai` → https://agrovolt-ai.vercel.app | `main` (git integration), root `frontend/` |
+| Frontend (Next.js 16, PWA) | Vercel → https://agrovolt-os.vercel.app | `main` (git integration), root `frontend/` |
 | Backend (Express 5 + built-in MQTT broker) | Render `agrovolt-backend` → https://agrovolt-backend.onrender.com | `main` (auto-deploy), root `backend/` (`render.yaml`) |
 | Database | MongoDB Atlas (`MONGO_URI` on Render) | — |
 | Keep-alive | GitHub Actions `.github/workflows/keepalive.yml` (pings `/health` every 10 min) | — |

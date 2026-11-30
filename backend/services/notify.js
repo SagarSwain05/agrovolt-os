@@ -2,7 +2,7 @@
 // ═══════════════════════════════════════════════════════════════════════════
 // AgroVolt OS — Notification delivery
 // Always: in-app (MongoDB). Optional per user preference + server config:
-//  • Email via Brevo (verified addresses; BREVO_API_KEY, EMAIL_FROM)
+//  • Email via Brevo — HIGH-risk alerts only (BREVO_API_KEY, EMAIL_FROM)
 //  • Web Push (free, VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY)
 //  • SMS / WhatsApp via Twilio (TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN,
 //    TWILIO_SMS_FROM, TWILIO_WHATSAPP_FROM)
@@ -91,7 +91,8 @@ async function send(userId, { type = 'system', level = 'info', title, body, data
         }
         if (dead.length) { user.pushSubscriptions = user.pushSubscriptions.filter((s) => !dead.includes(s.endpoint)); await user.save(); }
     }
-    if (!skipEmail && prefs.email !== false && avail.email && user.email && user.emailVerified !== false) {
+    // Email is reserved for HIGH-risk alerts; info/medium stay in-app (and push, if enabled).
+    if (!skipEmail && level === 'high' && prefs.email !== false && avail.email && user.email && user.emailVerified !== false) {
         try {
             await require('./email').sendAlert({ to: user.email, name: user.name, title, body, url: data?.url, level, userKey: String(user._id) });
             sent.email = true;

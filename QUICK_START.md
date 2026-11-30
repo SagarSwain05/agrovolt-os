@@ -2,7 +2,7 @@
 
 ## Try it live
 
-https://agrovolt-ai.vercel.app. Log in with a demo account (password `Demo@2026`):
+https://agrovolt-os.vercel.app. Log in with a demo account (password `Demo@2026`):
 
 | Account | Shows |
 |---|---|

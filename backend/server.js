@@ -18,7 +18,7 @@ app.use(cors({
   origin(origin, cb) {
     if (!origin) return cb(null, true);
     const o = origin.replace(/\/+$/, "");
-    if (allowedOrigins.includes(o) || previewRe.test(o) || o === "https://agrovolt-ai.vercel.app") return cb(null, true);
+    if (allowedOrigins.includes(o) || previewRe.test(o) || o === "https://agrovolt-os.vercel.app") return cb(null, true);
     cb(null, false);
   },
   credentials: true,

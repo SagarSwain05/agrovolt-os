@@ -156,7 +156,7 @@ export const P4: Record<string, Triplet> = {
     'otp.forgotSub': ['Enter your account email and we will send you a reset code.', 'अपने खाते का ईमेल डालें, हम रीसेट कोड भेजेंगे।', 'ଆପଣଙ୍କ ଖାତାର ଇମେଲ ଦିଅନ୍ତୁ, ଆମେ ରିସେଟ୍ କୋଡ୍ ପଠାଇବୁ।'],
     'otp.resetSub': ['Enter the code from your email and choose a new password.', 'ईमेल वाला कोड डालें और नया पासवर्ड चुनें।', 'ଇମେଲର କୋଡ୍ ଦିଅନ୍ତୁ ଏବଂ ନୂଆ ପାସୱାର୍ଡ ବାଛନ୍ତୁ।'],
     'otp.sendCode': ['Send reset code', 'रीसेट कोड भेजें', 'ରିସେଟ୍ କୋଡ୍ ପଠାନ୍ତୁ'],
-    'alerts.email': ['Email alerts', 'ईमेल सूचनाएं', 'ଇମେଲ ସୂଚନା'],
+    'alerts.email': ['Email alerts (high risk only)', 'ईमेल सूचनाएं (केवल उच्च जोखिम)', 'ଇମେଲ ସୂଚନା (କେବଳ ଅଧିକ ବିପଦ)'],
     'alerts.emailUnverified': ['Verify your email to receive alerts', 'सूचनाएं पाने के लिए ईमेल सत्यापित करें', 'ସୂଚନା ପାଇବାକୁ ଇମେଲ ଯାଞ୍ଚ କରନ୍ତୁ'],
     'alerts.toEmail': ['Sent to {e} (max 4 per day)', '{e} पर भेजा जाएगा (दिन में अधिकतम 4)', '{e} କୁ ପଠାଯିବ (ଦିନକୁ ସର୍ବାଧିକ 4)'],
 };

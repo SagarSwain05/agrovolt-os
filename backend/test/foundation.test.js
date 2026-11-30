@@ -59,8 +59,8 @@ test('vision routes require login', async () => {
 test('CORS rejects unknown origins but allows the app', async () => {
     const bad = await h.call('GET', '/health', { headers: { Origin: 'https://evil.example' } });
     assert.equal(bad.headers.get('access-control-allow-origin'), null);
-    const good = await h.call('GET', '/health', { headers: { Origin: 'https://agrovolt-ai.vercel.app' } });
-    assert.equal(good.headers.get('access-control-allow-origin'), 'https://agrovolt-ai.vercel.app');
+    const good = await h.call('GET', '/health', { headers: { Origin: 'https://agrovolt-os.vercel.app' } });
+    assert.equal(good.headers.get('access-control-allow-origin'), 'https://agrovolt-os.vercel.app');
 });
 
 test('unknown API route is a JSON 404 and oversized bodies are 413', async () => {

@@ -48,9 +48,10 @@ let n = 0;
 /** Register a user of the given role and return { token, user }. */
 async function user(role = 'farmer', extra = {}) {
     const email = `t${Date.now()}${n++}@agrovolt.test`;
-    const r = await call('POST', '/api/auth/register', {
-        body: { name: `Test ${role}`, email, password: 'Passw0rd!', role, state: 'Madhya Pradesh', district: 'Indore', latitude: 22.72, longitude: 75.86, language: 'hi', ...extra },
-    });
+    const body = { name: `Test ${role}`, email, password: 'Passw0rd!', role, state: 'Madhya Pradesh', district: 'Indore', latitude: 22.72, longitude: 75.86, language: 'hi', ...extra };
+    // Pass coordinates as `location` so registration never geocodes over the network (hermetic CI).
+    body.location = { latitude: body.latitude, longitude: body.longitude, district: body.district, state: body.state, ...(extra.location || {}) };
+    const r = await call('POST', '/api/auth/register', { body });
     if (r.status !== 201) throw new Error(`register ${role} failed: ${r.status} ${JSON.stringify(r.body)}`);
     return { token: r.body.data.token, user: r.body.data, email };
 }

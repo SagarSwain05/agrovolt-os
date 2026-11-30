@@ -184,7 +184,7 @@ export default function SettingsPage() {
                     {farm.isHardwareVerified && <div style={{ display: 'inline-flex', gap: '0.35rem', alignItems: 'center', fontSize: '0.8125rem', color: 'var(--color-green-700)', margin: '0.375rem 0' }}><ShieldCheck size={14} /> {t('settings.hwVerified')}</div>}
                     {farm.calibration && <div style={{ fontSize: '0.75rem', color: 'var(--color-gray-500)' }}>{t('settings.calibration', { f: farm.calibration.irradianceFactor ?? 1, d: farm.calibration.irradianceDays ?? 0, n: farm.calibration.samples ?? 0 })}</div>}
                     <div style={{ fontSize: '0.75rem', color: 'var(--color-gray-600)', marginTop: '0.375rem' }}>
-                        {t('settings.firmware')} <a href="https://github.com/SagarSwain05/agrovolt-ai/tree/main/hardware/esp32-node" target="_blank" rel="noreferrer" style={{ color: 'var(--color-green-700)' }}>hardware/esp32-node</a>
+                        {t('settings.firmware')} <a href="https://github.com/SagarSwain05/agrovolt-os/tree/main/hardware/esp32-node" target="_blank" rel="noreferrer" style={{ color: 'var(--color-green-700)' }}>hardware/esp32-node</a>
                     </div>
                     {devices.map((d) => (
                         <div key={d._id} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.625rem 0', borderBottom: '1px solid var(--color-gray-100)' }}>

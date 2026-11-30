@@ -88,7 +88,7 @@ async function fetchOM(lat, lon, pastDays) {
         return data;
     } catch (e) {
         status.direct.fail++; status.direct.last = `${e.response?.status || e.code} ${new Date().toISOString()}`;
-        const proxy = process.env.WEATHER_PROXY_URL || 'https://agrovolt-ai.vercel.app/api/om';
+        const proxy = process.env.WEATHER_PROXY_URL || 'https://agrovolt-os.vercel.app/api/om';
         if (!proxy || e.response?.status === 400) throw e;
         // Render shares egress IPs that Open-Meteo throttles (429) — retry through the Vercel edge proxy
         try {
