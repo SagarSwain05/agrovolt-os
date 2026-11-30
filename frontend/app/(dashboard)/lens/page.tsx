@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import LensModes from '@/components/LensModes';
 import { useI18n } from '@/lib/i18n';
-import { lensAPI, mandiAPI, fileToBase64, tileImage, apiError, type LensImage, type LensMode } from '@/lib/api';
+import { lensAPI, mandiAPI, verifyCodeAPI, fileToBase64, tileImage, apiError, type LensImage, type LensMode } from '@/lib/api';
 import { speak } from '@/lib/speech';
 import { Camera, ImageUp, Loader2, Plane, SunMedium, Sprout, AlertTriangle, CheckCircle2, XCircle, Award, Volume2, ShieldCheck, RotateCcw } from 'lucide-react';
 
@@ -173,7 +173,11 @@ function LensPage() {
                                             </div>
                                         ) : (
                                             <div style={{ marginTop: '0.75rem', padding: '0.625rem', background: 'var(--color-green-50)', borderRadius: 'var(--radius-lg)', fontSize: '0.8125rem' }}>
-                                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontWeight: 700, color: 'var(--color-green-700)' }}><ShieldCheck size={15} /> {cert.code}</div>
+                                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                                    <img src={verifyCodeAPI.qrUrl(cert.code)} alt={cert.code} width={96} height={96} style={{ background: '#fff', borderRadius: 8, padding: 4, flexShrink: 0 }} />
+                                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontWeight: 700, color: 'var(--color-green-700)' }}><ShieldCheck size={15} /> {cert.code}</div>
+                                                </div>
                                                 <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.375rem', flexWrap: 'wrap' }}>
                                                     <Link href={`/v/${cert.code}`} className="btn-secondary" style={{ fontSize: '0.75rem' }}>{t('feas.verify')}</Link>
                                                     <Link href={`/mandi?crop=${r.commodity}&grade=${r.grade}&tab=hold`} className="btn-primary" style={{ fontSize: '0.75rem' }}>{t('lens.holdOrSell')}</Link>
