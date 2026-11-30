@@ -8,7 +8,7 @@ const mailer = require("../services/email");
 const notify = require("../services/notify");
 const verify = require("../services/verify");
 
-const FRONT = () => (process.env.FRONTEND_URL || "https://agrovolt-ai.vercel.app").replace(/\/+$/, "");
+const FRONT = () => (process.env.FRONTEND_URL || "https://agrovolt-os.vercel.app").replace(/\/+$/, "");
 const pub = (a) => ({
   _id: a._id, status: a.status, landowner: { name: a.landowner?.name }, khasraNumbers: a.khasraNumbers, village: a.village, district: a.district, areaAcres: a.areaAcres,
   splits: a.splits, startDate: a.startDate, endDate: a.endDate, verifyCode: a.verifyCode, consents: (a.consents || []).map((c) => ({ party: c.party, method: c.method, verifiedAt: c.verifiedAt, voice: !!c.voiceHash })),

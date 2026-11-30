@@ -28,7 +28,7 @@ function newCode(kind) {
 }
 
 function frontend() {
-    return (process.env.FRONTEND_URL || 'https://agrovolt-ai.vercel.app').replace(/\/+$/, '');
+    return (process.env.FRONTEND_URL || 'https://agrovolt-os.vercel.app').replace(/\/+$/, '');
 }
 const urlFor = (code) => `${frontend()}/v/${code}`;
 

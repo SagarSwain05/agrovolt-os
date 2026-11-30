@@ -89,7 +89,7 @@ async function sendOtp({ to, name, code, purpose = 'verify', lang = 'en', link }
 
 async function sendAlert({ to, name, title, body, url, level, userKey }) {
     const color = level === 'high' ? '#dc2626' : level === 'medium' ? '#d97706' : '#047857';
-    const link = `${(process.env.FRONTEND_URL || 'https://agrovolt-ai.vercel.app').replace(/\/$/, '')}${url || '/dashboard'}`;
+    const link = `${(process.env.FRONTEND_URL || 'https://agrovolt-os.vercel.app').replace(/\/$/, '')}${url || '/dashboard'}`;
     const html = layout(title, `<p style="border-left:4px solid ${color};padding-left:12px">${esc(body)}</p>
 <p><a href="${esc(link)}" style="display:inline-block;background:#047857;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700">AgroVolt OS →</a></p>`);
     await send({ to, name, subject: `AgroVolt: ${title}`, html, text: `${title}\n${body}\n${link}`, userKey, perUserLimit: PER_USER_ALERTS_PER_DAY });

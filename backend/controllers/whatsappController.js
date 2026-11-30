@@ -14,7 +14,7 @@ const { answerFor } = require("./assistantController");
 const GRAPH = "https://graph.facebook.com/v21.0";
 const configured = () => !!(process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_ID);
 const last10 = (p) => String(p || "").replace(/\D/g, "").slice(-10);
-const FRONT = () => (process.env.FRONTEND_URL || "https://agrovolt-ai.vercel.app").replace(/\/+$/, "");
+const FRONT = () => (process.env.FRONTEND_URL || "https://agrovolt-os.vercel.app").replace(/\/+$/, "");
 
 async function send(to, body) {
   if (!configured()) return false;

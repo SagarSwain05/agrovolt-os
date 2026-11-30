@@ -16,7 +16,7 @@ services:
       - key: MONGO_URI
         sync: false
       - key: FRONTEND_URL
-        value: https://agrovolt-ai.vercel.app
+        value: https://agrovolt-os.vercel.app
       - key: OPENWEATHER_API_KEY
         sync: false
       - key: AGMARKNET_API_KEY
@@ -43,7 +43,7 @@ services:
       - key: EMAIL_FROM_NAME
         value: AgroVolt OS
       - key: WEATHER_PROXY_URL
-        value: https://agrovolt-ai.vercel.app/api/om
+        value: https://agrovolt-os.vercel.app/api/om
       - key: WEATHER_PROXY_KEY
         sync: false
       # Optional: TWILIO_*, WHATSAPP_*, BHASHINI_*, MQTT_URL (see backend/.env.example)
