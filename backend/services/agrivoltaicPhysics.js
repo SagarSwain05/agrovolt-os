@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — Agrivoltaic physics shared by the energy ledger, the virtual
+// AgroVolt OS — Agrivoltaic physics shared by the energy ledger, the virtual
 // sensor node and the assistant. All inputs are real (Open-Meteo / NASA POWER
 // irradiance + temperature, farm configuration); constants are cited inline.
 // ═══════════════════════════════════════════════════════════════════════════

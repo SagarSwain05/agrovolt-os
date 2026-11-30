@@ -1,7 +1,7 @@
 {
   "name": "frontend",
   "version": "1.0.0",
-  "description": "AgroVolt AI Frontend",
+  "description": "AgroVolt OS Frontend",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

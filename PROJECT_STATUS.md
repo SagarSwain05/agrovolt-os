@@ -1,6 +1,6 @@
 # AgroVolt OS — Project Status (November 2026)
 
-AgroVolt AI is now **AgroVolt OS**: four connected loops (Power & Grow, Grade & Sell, Process & Comply, Install & Earn) on three shared engines, with regional packs (Malwa, Eastern India, Western Arid). Item-by-item progress: [docs/AGROVOLT_OS_PLAN.md](docs/AGROVOLT_OS_PLAN.md). Backend: 57 automated tests (`cd backend && npm test`), CI on every push.
+AgroVolt OS is now **AgroVolt OS**: four connected loops (Power & Grow, Grade & Sell, Process & Comply, Install & Earn) on three shared engines, with regional packs (Malwa, Eastern India, Western Arid). Item-by-item progress: [docs/AGROVOLT_OS_PLAN.md](docs/AGROVOLT_OS_PLAN.md). Backend: 57 automated tests (`cd backend && npm test`), CI on every push.
 
 ## Waiting on external partners
 
@@ -14,7 +14,7 @@ AgroVolt AI is now **AgroVolt OS**: four connected loops (Power & Grow, Grade & 
 ---
 
 
-Live: https://agrovolt-ai.vercel.app · API: https://agrovolt-backend.onrender.com/health
+Live: https://agrovolt-os.vercel.app (also https://agrovolt-ai.vercel.app) · API: https://agrovolt-backend.onrender.com/health
 
 ## Built and running in production
 

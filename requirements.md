@@ -1,4 +1,4 @@
-# Software Requirements Specification (SRS) - AgroVolt AI
+# Software Requirements Specification (SRS) - AgroVolt OS
 ## Bio-Solar Intelligence Platform for Agrivoltaic Farming
 
 **Version:** 1.0  
@@ -10,13 +10,13 @@
 
 ## 1. Executive Summary
 
-**AgroVolt AI** is India's first Bio-Solar Intelligence Platform designed to optimize Agrivoltaic farming systems. It functions as a unified operating system that integrates Agriculture (Crop Health), Energy (Solar Generation), and Economics (Carbon Markets) into a single mobile interface.
+**AgroVolt OS** is India's first Bio-Solar Intelligence Platform designed to optimize Agrivoltaic farming systems. It functions as a unified operating system that integrates Agriculture (Crop Health), Energy (Solar Generation), and Economics (Carbon Markets) into a single mobile interface.
 
 The platform enables farmers to generate dual income from crops and solar energy while improving water efficiency, crop yield, and carbon sustainability. By leveraging Physics-Informed AI, the system creates a symbiotic environment where crops cool solar panels (increasing efficiency by 10-18%) and panels shade crops (reducing water usage by 20-30%).
 
 ### Core Value Proposition
 
-AgroVolt AI positions itself at the intersection of:
+AgroVolt OS positions itself at the intersection of:
 - **Food Security:** Optimized crop yields under agrivoltaic conditions
 - **Energy Efficiency:** Enhanced solar panel performance through bio-cooling
 - **Climate Finance:** Carbon credit generation and monetization
@@ -1240,11 +1240,11 @@ CO2 Reduction = Solar Generation (kWh) × Grid Emission Factor (kg CO2/kWh)
 
 ## 15. Conclusion
 
-AgroVolt AI represents a paradigm shift in how agriculture and renewable energy can coexist symbiotically. By integrating advanced AI, edge computing, vernacular interfaces, and carbon finance, the platform addresses the critical challenges faced by Indian farmers while contributing to national sustainability goals.
+AgroVolt OS represents a paradigm shift in how agriculture and renewable energy can coexist symbiotically. By integrating advanced AI, edge computing, vernacular interfaces, and carbon finance, the platform addresses the critical challenges faced by Indian farmers while contributing to national sustainability goals.
 
 ### Strategic Positioning
 
-AgroVolt AI is not merely an agricultural advisory application—it is a unified Bio-Solar Intelligence System designed to redefine how food, energy, and climate sustainability coexist. The platform positions itself at the convergence of:
+AgroVolt OS is not merely an agricultural advisory application—it is a unified Bio-Solar Intelligence System designed to redefine how food, energy, and climate sustainability coexist. The platform positions itself at the convergence of:
 
 - **Agricultural Technology (AgriTech):** Smart farming, precision agriculture
 - **Clean Energy (CleanTech):** Solar optimization, energy management
@@ -1270,14 +1270,14 @@ AgroVolt AI is not merely an agricultural advisory application—it is a unified
 
 ### Call to Action
 
-AgroVolt AI is ready for pilot deployment and seeks partnerships with:
+AgroVolt OS is ready for pilot deployment and seeks partnerships with:
 - **Government Agencies:** For policy support and subsidy integration
 - **Financial Institutions:** For farmer credit and carbon credit trading
 - **Technology Partners:** For IoT, AI, and infrastructure
 - **NGOs and FPOs:** For farmer outreach and training
 - **Research Institutions:** For validation and continuous improvement
 
-By empowering farmers to become data-driven green entrepreneurs, AgroVolt AI contributes to a sustainable, prosperous, and climate-resilient future for Indian agriculture.
+By empowering farmers to become data-driven green entrepreneurs, AgroVolt OS contributes to a sustainable, prosperous, and climate-resilient future for Indian agriculture.
 
 ---
 
@@ -1327,4 +1327,4 @@ By empowering farmers to become data-driven green entrepreneurs, AgroVolt AI con
 
 ---
 
-*This document is confidential and proprietary to AgroVolt AI. Unauthorized distribution is prohibited.*
+*This document is confidential and proprietary to AgroVolt OS. Unauthorized distribution is prohibited.*

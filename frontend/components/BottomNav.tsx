@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useI18n } from '@/lib/i18n';
@@ -11,6 +11,8 @@ import { useAuth } from '@/lib/auth';
 export default function BottomNav() {
     const pathname = usePathname();
     const [showMore, setShowMore] = useState(false);
+    // Lets the floating Sahayak button step aside while the menu is open (small phones)
+    useEffect(() => { document.body.dataset.navDrawer = showMore ? 'open' : ''; return () => { document.body.dataset.navDrawer = ''; }; }, [showMore]);
     const { t } = useI18n();
     const { user } = useAuth();
     const all = navFor(user?.role).flatMap((g) => g.items);

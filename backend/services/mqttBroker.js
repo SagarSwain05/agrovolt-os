@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — built-in MQTT broker (MQTT over secure WebSocket)
+// AgroVolt OS — built-in MQTT broker (MQTT over secure WebSocket)
 // Runs inside the API process at  wss://<backend>/mqtt  (Render exposes HTTP(S)
 // only, so raw TCP 1883/8883 is not available; WebSocket transport works and is
 // supported by ESP-IDF's esp-mqtt client).

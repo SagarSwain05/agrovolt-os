@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — Telemetry ingest (shared by HTTP /api/v1/telemetry, the legacy
+// AgroVolt OS — Telemetry ingest (shared by HTTP /api/v1/telemetry, the legacy
 // /api/iot/telemetry route and the MQTT bridge).
 //
 // Payload (snake_case or camelCase, any subset):

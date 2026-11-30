@@ -1,5 +1,5 @@
 /* ============================================
-   AgroVolt AI — Premium Design System
+   AgroVolt OS — Premium Design System
    ============================================ */
 
 /* === Google Fonts (must come before @import "tailwindcss") === */
@@ -704,3 +704,5 @@ h6 {
 .recharts-tooltip-wrapper {
   outline: none !important;
 }
+/* Hide the floating Sahayak button while the mobile "More" menu is open */
+body[data-nav-drawer="open"] .sahayak-fab { opacity: 0; pointer-events: none; transform: scale(0.8); }

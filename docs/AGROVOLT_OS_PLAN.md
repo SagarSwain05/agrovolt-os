@@ -3,7 +3,7 @@
 **AgroVolt OS: Bharat's Rural Energy-to-Market Operating System.**
 The aim is to turn a one-time solar feasibility tool, which a farmer opens once every 10–15 years, into a platform people use every day. It is piloted in the Indore–Malwa–Pithampur belt and built to scale across India through regional packs.
 
-Source: *Part 1: How to Make AgroVolt AI 10x Stronger for Indore & MP*. Every point in that document maps to a numbered item below.
+Source: *Part 1: How to Make AgroVolt OS 10x Stronger for Indore & MP*. Every point in that document maps to a numbered item below.
 
 Legend: ✅ done & deployed · 🟡 in progress · ⬜ not started · 🔌 code done, needs an external account or key to go live · ❄️ frozen for Phase 2 (waiting on a government / regulator / commercial partner).
 
@@ -261,5 +261,5 @@ Every partner-dependent module shows an **Integration status** pill in the app (
 ## 7. Quality record
 
 - **Backend:** 58 automated tests (`cd backend && npm test`); GitHub Actions CI on every push (tests on MongoDB, frontend typecheck + build).
-- **Mobile audit (29 Nov 2026):** 44 screens × 5 personas + public pages rendered in headless Chrome at 390 × 844 (Hindi): 0 horizontal overflow, 0 runtime errors. Found and fixed: Profit page crash on crops missing from the national yield file, old "AgroVolt AI" branding in the mobile header.
+- **Mobile audit (29 Nov 2026):** 44 screens × 5 personas + public pages rendered in headless Chrome at 390 × 844 (Hindi): 0 horizontal overflow, 0 runtime errors. Found and fixed: Profit page crash on crops missing from the national yield file, old "AgroVolt OS" branding in the mobile header.
 - **Production demo data:** 9 personas seeded (`node backend/scripts/seedDemo.js --apply`).

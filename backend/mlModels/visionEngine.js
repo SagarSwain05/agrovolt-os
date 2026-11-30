@@ -1,5 +1,5 @@
 /**
- * AgroVolt AI — Vision Engine v2.0 (Cascade AI Pipeline)
+ * AgroVolt OS — Vision Engine v2.0 (Cascade AI Pipeline)
  * 
  * Multi-Stage Deep Learning Pipeline Architecture:
  *   Stage 1: Subject Classifier  — "What am I looking at?" (ViT/ResNet-50)

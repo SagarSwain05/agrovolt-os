@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — Farm context
+// AgroVolt OS — Farm context
 // One snapshot of everything live about a farm (weather, sensors, solar
 // ledger, market, carbon, crops, scans) plus prioritised advisory actions.
 // Consumed by the dashboard and by the Sahayak assistant.

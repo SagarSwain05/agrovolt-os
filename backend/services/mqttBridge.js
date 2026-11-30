@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — MQTT bridge (optional; enabled when MQTT_URL is set)
+// AgroVolt OS — MQTT bridge (optional; enabled when MQTT_URL is set)
 // Devices publish JSON to  <prefix>/<deviceName>/telemetry  with the device key
 // in the payload: { "key": "avk_…", "soil_moisture_pct": 31.5, … }.
 // Works with any broker (HiveMQ Cloud, EMQX, Mosquitto). Render web services

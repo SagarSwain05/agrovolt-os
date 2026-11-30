@@ -1,6 +1,6 @@
 'use client';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — Speech I/O for English, Hindi and Odia
+// AgroVolt OS — Speech I/O for English, Hindi and Odia
 //
 // Listening:  Browser SpeechRecognition (Chrome/Edge/Android; en-IN, hi-IN,
 //             or-IN). Elsewhere we record audio and the server transcribes it.

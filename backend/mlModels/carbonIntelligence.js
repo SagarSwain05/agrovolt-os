@@ -1,5 +1,5 @@
 /**
- * AgroVolt AI — Carbon Intelligence Engine v1.0
+ * AgroVolt OS — Carbon Intelligence Engine v1.0
  * 
  * Enterprise-grade ESG analytics with 4 ML models:
  *   1. SOC Estimator — Support Vector Regression on soil + NDVI proxy

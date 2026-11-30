@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — Microclimate disease early warning
+// AgroVolt OS — Microclimate disease early warning
 // Weather-driven infection-risk rules (hourly RH & temperature, 2 days observed
 // + 3 days forecast at the farm; device humidity/leaf wetness override when
 // present). Rules follow published epidemiology thresholds:

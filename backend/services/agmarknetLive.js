@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — Live Agmarknet mandi prices (data.gov.in OGD API)
+// AgroVolt OS — Live Agmarknet mandi prices (data.gov.in OGD API)
 // Resource: "Current daily price of various commodities from various markets"
 // Each successful fetch is persisted to MarketData, so price history for the
 // forecaster accumulates from real arrivals over time.

@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — Virtual sensor node
+// AgroVolt OS — Virtual sensor node
 // Produces the same reading shape a physical ESP32 node would send, computed
 // from live Open-Meteo conditions at the farm + the agrivoltaic physics model.
 // Used whenever no physical device has reported in the last 15 minutes.

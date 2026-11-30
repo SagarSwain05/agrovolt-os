@@ -1,4 +1,4 @@
-# AgroVolt AI — Quick Start
+# AgroVolt OS — Quick Start
 
 ## Try it live
 

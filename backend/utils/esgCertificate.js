@@ -1,5 +1,5 @@
 /**
- * AgroVolt AI — ESG Certificate Generator
+ * AgroVolt OS — ESG Certificate Generator
  * 
  * Generates verifiable ESG (Environmental, Social, Governance) certificates
  * with IPCC-verified carbon savings calculations.

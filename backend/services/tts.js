@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — Text-to-speech provider chain (server side)
+// AgroVolt OS — Text-to-speech provider chain (server side)
 //
 //   Odia (or): Bhashini (Govt. of India, if BHASHINI_* set) → Gemini TTS →
 //              Hindi neural voice reading an Odia→Devanagari transliteration

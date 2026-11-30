@@ -1,4 +1,4 @@
-# System Design Document - AgroVolt AI
+# System Design Document - AgroVolt OS
 
 ## 1. High-Level Architecture
 

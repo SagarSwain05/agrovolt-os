@@ -1,4 +1,4 @@
-# AgroVolt AI — Open-source field node (ESP32 + RS485/Modbus)
+# AgroVolt OS — Open-source field node (ESP32 + RS485/Modbus)
 
 A low-cost node that turns a farm's **virtual sensor** into **hardware-verified** data. It reads a standard RS485 energy meter and soil probe, timestamps every reading, buffers through network outages, and posts to AgroVolt. The first valid reading flips the farm to `is_hardware_verified` and replaces the "Virtual sensor" tag. Metered days count as verifiable in the carbon MRV report.
 

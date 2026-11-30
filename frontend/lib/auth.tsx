@@ -4,7 +4,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, Rea
 import { authAPI, apiError, wakeBackend, TOKEN_KEY, USER_KEY, type Lang } from './api';
 
 // ═══════════════════════════════════════════════
-// AgroVolt AI — Auth (backend JWT only)
+// AgroVolt OS — Auth (backend JWT only)
 // The session is cached in localStorage for instant reloads and re-validated
 // against /api/auth/me in the background.
 // ═══════════════════════════════════════════════

@@ -322,7 +322,7 @@ function ScanPage() {
                 <div style={{ marginBottom: '1rem' }}><LensModes /></div>
                 {/* Mode Toggle + Crop Select */}
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                    <div style={{ display: 'flex', gap: '0.375rem', padding: '0.25rem', borderRadius: 'var(--radius-full)', background: 'var(--color-gray-100)', width: 'max-content' }}>
+                    <div style={{ display: 'none', gap: '0.375rem', padding: '0.25rem', borderRadius: 'var(--radius-full)', background: 'var(--color-gray-100)', width: 'max-content' }}>
                         {[{ key: 'crop', label: t('scan.modeCrop'), icon: <Leaf size={14} /> }, { key: 'panel', label: t('scan.modePanel'), icon: <Sun size={14} /> }].map(tab => (
                             <button key={tab.key} onClick={() => { setMode(tab.key as any); setResult(null); setImage(null); }} style={{ padding: '0.4rem 1rem', borderRadius: 'var(--radius-full)', border: 'none', background: mode === tab.key ? 'white' : 'transparent', color: mode === tab.key ? 'var(--color-green-700)' : 'var(--color-gray-500)', fontWeight: 600, fontSize: '0.8125rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.375rem', fontFamily: 'var(--font-body)', boxShadow: mode === tab.key ? 'var(--shadow-sm)' : 'none' }}>{tab.icon} {tab.label}</button>
                         ))}

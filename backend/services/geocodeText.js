@@ -15,7 +15,7 @@ async function geocode(parts) {
         try {
             const { data } = await axios.get('https://nominatim.openstreetmap.org/search', {
                 params: { q, format: 'json', limit: 1, countrycodes: 'in' },
-                headers: { 'User-Agent': 'AgroVolt-OS/2.0 (agrovolt-ai.vercel.app)' },
+                headers: { 'User-Agent': 'AgroVolt-OS/2.0 (agrovolt-os.vercel.app)' },
                 timeout: 8000,
             });
             const hit = data?.[0] ? { latitude: Number(data[0].lat), longitude: Number(data[0].lon), level: t === tries[0] ? 'village' : t.length === 3 ? 'tehsil' : 'district', query: q } : null;

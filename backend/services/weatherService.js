@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — Weather Service
+// AgroVolt OS — Weather Service
 // Primary source: Open-Meteo (free, no key, real 7-day forecast + irradiance,
 // local timezone). OpenWeather is used for the current-conditions label/city
 // name when OPENWEATHER_API_KEY is configured.
@@ -166,7 +166,7 @@ async function getCityName(lat, lon) {
         try {
             const { data } = await axios.get('https://nominatim.openstreetmap.org/reverse', {
                 params: { lat, lon, format: 'json', zoom: 10 },
-                headers: { 'User-Agent': 'AgroVolt-AI/1.0 (agrovolt-ai.vercel.app)' },
+                headers: { 'User-Agent': 'AgroVolt-OS/2.0 (agrovolt-os.vercel.app)' },
                 timeout: 6000,
             });
             const a = data?.address || {};

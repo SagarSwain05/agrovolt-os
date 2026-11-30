@@ -1,5 +1,5 @@
 /**
- * AgroVolt AI — Price Forecaster v2.0
+ * AgroVolt OS — Price Forecaster v2.0
  * 
  * Powered by real Agmarknet dataset + Holt-Winters Triple Exponential Smoothing.
  * Integrates exogenous variables (festivals, weather, diesel prices).

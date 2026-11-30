@@ -2,7 +2,7 @@
 
 *Powering Fields, Feeding Futures.* One app where the same village **generates energy, grows crops, grades and sells produce, processes goods and employs local youth** — piloted in the Indore–Malwa–Pithampur belt, built to scale across India through regional packs. Every screen works in **English, हिन्दी and ଓଡ଼ିଆ**, by voice, and offline where it matters.
 
-**Live:** https://agrovolt-ai.vercel.app · **API:** https://agrovolt-backend.onrender.com/health · **Plan & progress:** [docs/AGROVOLT_OS_PLAN.md](docs/AGROVOLT_OS_PLAN.md)
+**Live:** https://agrovolt-os.vercel.app (also https://agrovolt-ai.vercel.app) · **API:** https://agrovolt-backend.onrender.com/health · **Plan & progress:** [docs/AGROVOLT_OS_PLAN.md](docs/AGROVOLT_OS_PLAN.md)
 
 Team Quantum Quirtz
 

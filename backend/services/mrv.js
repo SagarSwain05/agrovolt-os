@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — MRV (Measurement, Reporting & Verification) audit dataset
+// AgroVolt OS — MRV (Measurement, Reporting & Verification) audit dataset
 // Produces an auditable record for a farm and period:
 //  • baseline grid emission factor + source, all formulas used
 //  • daily rows with provenance (device-metered vs modelled), irradiance,
@@ -126,7 +126,7 @@ function toPdf(report, stream) {
     const doc = new PDFDocument({ size: 'A4', margin: 40, info: { Title: `AgroVolt MRV ${report.reportId}` } });
     doc.pipe(stream);
     const h = (t) => doc.moveDown(0.6).font('Helvetica-Bold').fontSize(12).fillColor('#064e3b').text(t).moveDown(0.2).font('Helvetica').fontSize(9).fillColor('#111');
-    doc.font('Helvetica-Bold').fontSize(18).fillColor('#047857').text('AgroVolt AI — MRV Audit Report');
+    doc.font('Helvetica-Bold').fontSize(18).fillColor('#047857').text('AgroVolt OS — MRV Audit Report');
     doc.font('Helvetica').fontSize(9).fillColor('#555').text(`${report.reportId} · generated ${report.generatedAt}`);
     h('1. Project');
     const p = report.project;

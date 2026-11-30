@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — Energy & Carbon Ledger
+// AgroVolt OS — Energy & Carbon Ledger
 // Converts real daily irradiance/temperature/ET0 (Open-Meteo) at the farm's
 // coordinates into one SolarData row per day and one idempotent carbon-credit
 // accrual per completed day. Rows written by a physical device are never

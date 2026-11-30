@@ -1,5 +1,5 @@
 /**
- * AgroVolt AI — Shade-Smart Crop Recommender v2.0
+ * AgroVolt OS — Shade-Smart Crop Recommender v2.0
  * 
  * Based on Kaggle "Crop Recommendation Dataset" methodology,
  * extended with agrivoltaic shade tolerance and soil×crop compatibility.

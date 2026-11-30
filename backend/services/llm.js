@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — Gemini client
+// AgroVolt OS — Gemini client
 // - Key pool: GEMINI_API_KEYS (comma-separated) or GEMINI_API_KEY
 // - Model chain, fastest/most available first; a model+key pair that returns
 //   503/429 is put on a short cooldown and the next pair is tried.

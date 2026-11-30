@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — Virtual-sensor calibration
+// AgroVolt OS — Virtual-sensor calibration
 // 1. Soil: rescale Open-Meteo's generic soil moisture into the farm's soil
 //    hydraulic range (FAO-56 field capacity / wilting point) and derive
 //    plant-available water (PAW %).

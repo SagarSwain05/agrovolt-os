@@ -100,7 +100,7 @@ exports.geocode = async (req, res) => {
     if (!q) return res.json({ success: true, data: [] });
     const { data } = await axios.get("https://nominatim.openstreetmap.org/search", {
       params: { q, format: "json", limit: 5, countrycodes: "in", addressdetails: 1 },
-      headers: { "User-Agent": "AgroVolt-AI/1.0 (agrovolt-ai.vercel.app)" },
+      headers: { "User-Agent": "AgroVolt-OS/2.0 (agrovolt-os.vercel.app)" },
       timeout: 8000,
     });
     res.json({

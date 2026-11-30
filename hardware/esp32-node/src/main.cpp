@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — open-source field node
+// AgroVolt OS — open-source field node
 // ESP32 + RS485/Modbus: energy meter + 7-in-1 soil probe, SHT31 ambient,
 // DS18B20 panel temperature. Publishes to AgroVolt's MQTT-over-WSS broker,
 // falling back to HTTPS POST /api/v1/telemetry.

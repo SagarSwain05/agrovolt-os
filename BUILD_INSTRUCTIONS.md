@@ -1,4 +1,4 @@
-# AgroVolt AI — Build, Deploy & Operate
+# AgroVolt OS — Build, Deploy & Operate
 
 ## Topology
 

@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — Scan Controller  (CLEAN REWRITE)
+// AgroVolt OS — Scan Controller  (CLEAN REWRITE)
 // Route: POST /api/scan/crop     → scanCropDisease
 // Route: POST /api/scan/panel    → scanPanelDefect
 // ═══════════════════════════════════════════════════════════════════════════

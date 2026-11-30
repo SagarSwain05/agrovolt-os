@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — background jobs (in-process; the keep-alive ping keeps the
+// AgroVolt OS — background jobs (in-process; the keep-alive ping keeps the
 // Render instance awake so these keep running)
 //  • hourly: disease-risk, weather and nearby-outbreak alerts per farm
 //  • every 30 min: Agmarknet live-feed retry (accumulates real prices)

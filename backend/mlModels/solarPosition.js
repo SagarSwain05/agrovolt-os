@@ -1,5 +1,5 @@
 /**
- * AgroVolt AI — NREL Solar Position Algorithm
+ * AgroVolt OS — NREL Solar Position Algorithm
  * 
  * Implements simplified solar position calculations based on
  * NREL SPA (Solar Position Algorithm) formulas.

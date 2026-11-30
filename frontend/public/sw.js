@@ -1,4 +1,4 @@
-/* AgroVolt AI service worker — offline-first shell, cached data, web push. */
+/* AgroVolt OS service worker — offline-first shell, cached data, web push. */
 const VERSION = 'av-v3';
 const SHELL = `${VERSION}-shell`;
 const STATIC = `${VERSION}-static`;
@@ -79,9 +79,9 @@ self.addEventListener('fetch', (e) => {
 // ── Web push ────────────────────────────────────────────────────────────────
 self.addEventListener('push', (e) => {
     let d = {};
-    try { d = e.data.json(); } catch { d = { title: 'AgroVolt AI', body: e.data?.text() }; }
+    try { d = e.data.json(); } catch { d = { title: 'AgroVolt OS', body: e.data?.text() }; }
     e.waitUntil((async () => {
-        await self.registration.showNotification(d.title || 'AgroVolt AI', {
+        await self.registration.showNotification(d.title || 'AgroVolt OS', {
             body: d.body, tag: d.tag, icon: '/icon-192.png', badge: '/icon-192.png', data: { url: d.url || '/dashboard' },
             vibrate: d.level === 'high' ? [200, 100, 200] : [100], requireInteraction: d.level === 'high',
         });

@@ -10,7 +10,7 @@ async function geocodeDistrict(district, state) {
   try {
     const { data } = await axios.get("https://nominatim.openstreetmap.org/search", {
       params: { q: state ? `${district}, ${state}, India` : `${district}, India`, format: "json", limit: 1, addressdetails: 1 },
-      headers: { "User-Agent": "AgroVolt-AI/1.0 (agrovolt-ai.vercel.app)" },
+      headers: { "User-Agent": "AgroVolt-OS/2.0 (agrovolt-os.vercel.app)" },
       timeout: 8000,
     });
     if (!data?.[0]) return null;

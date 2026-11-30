@@ -1,6 +1,6 @@
 'use strict';
 // ═══════════════════════════════════════════════════════════════════════════
-// AgroVolt AI — Notification delivery
+// AgroVolt OS — Notification delivery
 // Always: in-app (MongoDB). Optional per user preference + server config:
 //  • Email via Brevo (verified addresses; BREVO_API_KEY, EMAIL_FROM)
 //  • Web Push (free, VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY)

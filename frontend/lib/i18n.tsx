@@ -5,7 +5,7 @@ import type { Lang } from './api';
 import { DICT } from './i18n/dict';
 
 // ═══════════════════════════════════════════════
-// AgroVolt AI — UI translations (English / हिन्दी / ଓଡ଼ିଆ)
+// AgroVolt OS — UI translations (English / हिन्दी / ଓଡ଼ିଆ)
 // t('key', { name: 'x' }) → string with {name} replaced.
 // ═══════════════════════════════════════════════
 

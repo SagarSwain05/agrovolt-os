@@ -1,6 +1,6 @@
 import type { Triplet } from './core';
 
-// Landing page for AgroVolt OS (overrides the older AgroVolt AI landing copy)
+// Landing page for AgroVolt OS (overrides the older AgroVolt OS landing copy)
 export const OS8: Record<string, Triplet> = {
     'lens.trySample': ['No drone handy? Load a sample aerial drone image', 'ड्रोन नहीं है? नमूना हवाई ड्रोन फ़ोटो लोड करें', 'ଡ୍ରୋନ୍ ନାହିଁ? ନମୁନା ଡ୍ରୋନ୍ ଫଟୋ ଲୋଡ୍ କରନ୍ତୁ'],
     'lens.sample1': ['Agrivoltaic rows over wheat', 'गेहूं के ऊपर एग्रीवोल्टाइक कतारें', 'ଗହମ ଉପରେ ଏଗ୍ରିଭୋଲ୍ଟାଇକ୍'],
