@@ -5,6 +5,7 @@ import { registerServiceWorker } from '@/lib/pwa';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { LanguageProvider } from '@/lib/i18n';
 import { farmAPI, type Lang } from '@/lib/api';
+import ServerStatusBar from '@/components/ServerStatusBar';
 
 function LanguageBridge({ children }: { children: React.ReactNode }) {
     const { isAuthenticated, updateUser } = useAuth();
@@ -21,7 +22,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     useEffect(() => { registerServiceWorker(); }, []);
     return (
         <AuthProvider>
-            <LanguageBridge>{children}</LanguageBridge>
+            <LanguageBridge><ServerStatusBar />{children}</LanguageBridge>
         </AuthProvider>
     );
 }

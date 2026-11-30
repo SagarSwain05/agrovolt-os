@@ -19,7 +19,7 @@ interface NavbarProps {
 }
 
 export default function Navbar({ title, subtitle, temperature, isNight, weatherIcon }: NavbarProps) {
-    const { user, logout, waking } = useAuth();
+    const { user, logout } = useAuth();
     const { t } = useI18n();
     const { farm } = useFarm();
     const [live, setLive] = useState<{ temp: number; night: boolean } | null>(null);
@@ -71,12 +71,6 @@ export default function Navbar({ title, subtitle, temperature, isNight, weatherI
                     <LanguageSwitcher variant="dark" />
                 </div>
             </div>
-
-            {waking && (
-                <div style={{ background: 'var(--color-solar-50)', color: 'var(--color-solar-700)', fontSize: '0.75rem', padding: '0.375rem 1rem', textAlign: 'center', borderBottom: '1px solid var(--color-solar-200)' }}>
-                    {t('common.waking')}
-                </div>
-            )}
 
             {/* ── Main header ── */}
             <header className="sticky top-0 z-40 flex items-center justify-between border-b border-gray-200"

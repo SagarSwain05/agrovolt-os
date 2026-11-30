@@ -91,12 +91,25 @@ app.get("/", (req, res) => {
 
 // Health check
 app.get("/health", (req, res) => {
+  const db = ["disconnected", "connected", "connecting", "disconnecting"][mongoose.connection.readyState] || "unknown";
+  const broker = require("./services/mqttBroker").status();
+  res.set("Cache-Control", "no-store");
   res.json({
     status: "healthy",
     version: "2.0.0",
-    db: ["disconnected", "connected", "connecting", "disconnecting"][mongoose.connection.readyState] || "unknown",
+    db,
     assistant: require("./services/llm").isConfigured() ? "gemini" : "rules",
-    mqtt: { broker: require("./services/mqttBroker").status(), bridge: require("./services/mqttBridge").status() },
+    mqtt: { broker, bridge: require("./services/mqttBridge").status() },
+    uptimeSec: Math.round(process.uptime()),
+    // Public status page (/status): on/off per dependency — booleans only, never keys.
+    services: {
+      database: db === "connected",
+      assistant: require("./services/llm").isConfigured(),
+      email: require("./services/email").isConfigured(),
+      vision: !!process.env.ROBOFLOW_API_KEY,
+      mandi: !!process.env.AGMARKNET_API_KEY,
+      iot: !!broker?.enabled,
+    },
     timestamp: new Date(),
   });
 });

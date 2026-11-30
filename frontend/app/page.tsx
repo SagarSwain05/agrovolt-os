@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
+import { useServerStatus } from '@/lib/serverStatus';
 import { useI18n } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { wakeBackend } from '@/lib/api';
@@ -48,6 +49,7 @@ export default function Home() {
                     </div>
                     <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.125rem' }}>AgroVolt OS</div>
                     <div style={{ marginLeft: 'auto', display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                        <StatusPill />
                         <LanguageSwitcher variant="dark" />
                         <Link href={isAuthenticated ? home : '/login'} style={navBtn}>{isAuthenticated ? t('nav.dashboard') : t('auth.signIn')}</Link>
                     </div>
@@ -119,6 +121,7 @@ export default function Home() {
             </main>
             <footer style={{ textAlign: 'center', padding: '2rem 1rem', fontSize: '0.75rem', color: 'var(--color-gray-500)' }}>
                 {t('land.footer')}
+                <div style={{ marginTop: '0.5rem' }}><Link href="/status" style={{ color: 'var(--color-green-700)', fontWeight: 600 }}>{t('srv.systemStatus')}</Link></div>
             </footer>
         </div>
     );
@@ -127,3 +130,15 @@ export default function Home() {
 const h2: React.CSSProperties = { fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 800, margin: '2.5rem 0 1rem' };
 const cta: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.75rem 1.375rem', borderRadius: '999px', fontWeight: 700, textDecoration: 'none', fontSize: '0.9375rem' };
 const navBtn: React.CSSProperties = { padding: '0.4rem 0.875rem', borderRadius: '999px', background: 'white', color: 'var(--color-green-800)', fontWeight: 700, fontSize: '0.8125rem', textDecoration: 'none' };
+
+/** Live API dot in the header — opens /status. */
+function StatusPill() {
+    const st = useServerStatus();
+    const { t } = useI18n();
+    const color = st.state === 'up' ? '#34d399' : st.state === 'waking' ? '#60a5fa' : st.state === 'unknown' || st.state === 'checking' ? '#d1d5db' : '#fbbf24';
+    return (
+        <Link href="/status" title={t('srv.systemStatus')} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.3rem 0.6rem', borderRadius: 999, background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.25)', color: 'white', fontSize: '0.75rem', fontWeight: 600, textDecoration: 'none' }}>
+            <span style={{ width: 8, height: 8, borderRadius: 99, background: color, boxShadow: `0 0 0 3px ${color}40` }} />{t('srv.statusLink')}
+        </Link>
+    );
+}

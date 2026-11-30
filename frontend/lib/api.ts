@@ -20,15 +20,26 @@ const api = axios.create({
     headers: { 'Content-Type': 'application/json' },
 });
 
+// Server-status signals (lib/serverStatus listens): a call that is still waiting after 6 s
+// makes the status bar double-check /health; a network failure marks the server unreachable.
+const SLOW_MS = 6000;
+const signal = (name: 'av:api-slow' | 'av:api-ok' | 'av:api-down') => { if (typeof window !== 'undefined') window.dispatchEvent(new Event(name)); };
+type Timed = { _slowTimer?: ReturnType<typeof setTimeout> };
+const done = (config: unknown) => { const c = config as Timed | undefined; if (c?._slowTimer) clearTimeout(c._slowTimer); };
+
 api.interceptors.request.use((config) => {
     const token = getToken();
     if (token) config.headers.Authorization = `Bearer ${token}`;
+    (config as Timed)._slowTimer = setTimeout(() => signal('av:api-slow'), SLOW_MS);
     return config;
 });
 
 api.interceptors.response.use(
-    (response) => response,
+    (response) => { done(response.config); signal('av:api-ok'); return response; },
     (error) => {
+        done(error.config);
+        if (error.response) signal('av:api-ok');
+        else if (error.code !== 'ERR_CANCELED') signal('av:api-down');
         // Expired/invalid session → back to login (only for requests that carried a token)
         if (error.response?.status === 401 && error.config?.headers?.Authorization && typeof window !== 'undefined') {
             try {
